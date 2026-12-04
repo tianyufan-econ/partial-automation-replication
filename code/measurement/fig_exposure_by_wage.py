@@ -24,7 +24,7 @@ Inputs
       national_M2025_dl.xlsx, the file the builder's Stage 1f reads: employment
       (through fig_occupation_map.oews_employment) and mean wages;
     - the revised crosswalk (onet_crosswalk.py) and the released occ1990dd exposure
-      files, style.MEASUREMENT/data/occupation_exposure*_oews.csv, used only for
+      files, style.MEASUREMENT/occupation_exposure*_oews.csv, used only for
       the checks.
 
 Definitions
@@ -130,11 +130,11 @@ FIGS = [
     ("fig_wage_exposure_robeq", "has_rob_equip", None),
     ("fig_wage_exposure_soft", "has_soft", None),
     ("fig_wage_exposure_past", "has_any_automation",
-     style.MEASUREMENT / "data" / "occupation_exposure_oews.csv"),
+     style.MEASUREMENT / "occupation_exposure_oews.csv"),
     ("fig_wage_exposure_ai", "has_ai",
-     style.MEASUREMENT / "data" / "occupation_exposure_current_ai_oews.csv"),
+     style.MEASUREMENT / "occupation_exposure_current_ai_oews.csv"),
     ("fig_wage_exposure_ai_prospective", "prospective_ai",
-     style.MEASUREMENT / "data" / "occupation_exposure_current_plus_capability_tooling_ai_oews.csv"),
+     style.MEASUREMENT / "occupation_exposure_prospective_ai_oews.csv"),
 ]
 FLAGS = ["has_rob", "has_equip", "has_soft", "has_any_automation", "has_ai",
          "prospective_ai"]

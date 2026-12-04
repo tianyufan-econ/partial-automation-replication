@@ -3,9 +3,9 @@
 *
 *  Rebuilds core, peripheral and average exposure for the three technology definitions from the
 *  baseline's task measures (measure/onet_tasks.csv, measure/task_measures.csv), and checks the result against the baseline's occupation
-*  exposure files, which the analysis reads
-*  (measure/models/<baseline>/data/occupation_exposure_*_oews.csv, with the
-*  baseline named in code/baseline_model.txt); it stops if the two differ by 1e-9 or more.
+*  exposure files, which the analysis reads (measure/occupation_exposure_*_oews.csv; with another baseline named in
+*  code/baseline_model.txt, data/alternative_models/task_measures.csv and data/alternative_models/<model>/); it stops
+*  if the two differ by 1e-9 or more.
 *
 *  Within an O*NET occupation o, with task weight w = task time x task value, exposure flag d,
 *  and coreness c in [0, 1]:
@@ -34,7 +34,7 @@ save `crosswalk'
 
 local file_has_any_automation "occupation_exposure_oews.csv"
 local file_has_ai             "occupation_exposure_current_ai_oews.csv"
-local file_prospective_ai     "occupation_exposure_current_plus_capability_tooling_ai_oews.csv"
+local file_prospective_ai     "occupation_exposure_prospective_ai_oews.csv"
 * the baseline measure: the one word of code/baseline_model.txt that is not a comment
 local BASE ""
 tempname bl
@@ -49,7 +49,9 @@ file close `bl'
 assert inlist("`BASE'", "opus", "fable", "sol", "astra")
 global BASELINE "`BASE'"
 display as text "baseline measure: " as result "`BASE'"
-local REL "measure/models/`BASE'/data"  // the baseline's occupation exposure files
+* Claude Fable 5.2 (fable), the paper's measure, is in measure/; the other models in data/alternative_models/
+local REL = cond("`BASE'" == "fable", "measure", "data/alternative_models/`BASE'")  // the baseline's exposure files
+local TASKFILE = cond("`BASE'" == "fable", "measure/task_measures.csv", "data/alternative_models/task_measures.csv")
 
 * the baseline's task measures on the O*NET task list
 import delimited using measure/onet_tasks.csv, clear varnames(1) stringcols(1 2) asdouble
@@ -57,8 +59,13 @@ keep onet_soc_code task_number task_time task_value
 gen double task_weight = task_time * task_value
 tempfile list
 save `list'
-import delimited using measure/task_measures.csv, clear varnames(1) stringcols(1 2 3) asdouble
-keep if model == "`BASE'"
+if "`BASE'" == "fable" {
+    import delimited using `TASKFILE', clear varnames(1) stringcols(1 2) asdouble
+}
+else {
+    import delimited using `TASKFILE', clear varnames(1) stringcols(1 2 3) asdouble
+    keep if model == "`BASE'"
+}
 keep onet_soc_code task_number coreness has_any_automation has_ai prospective_ai
 merge 1:1 onet_soc_code task_number using `list', assert(3) nogenerate
 assert _N == 18796

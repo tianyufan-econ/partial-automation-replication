@@ -45,8 +45,9 @@ Within each occupation, the model ranks the tasks from most core to most periphe
 nothing on technology. The normalized ranking is c = (K − rank)/(K − 1), from 0 for the most peripheral task to 1 for
 the most core, where K is the occupation's number of tasks.
 
-Columns `coreness_rank` and `coreness` of `measure/task_measures.csv`, one row per model (`model`: fable, the
-baseline set in `code/baseline_model.txt`; opus, sol, astra) and task.
+Columns `coreness_rank` and `coreness` of `measure/task_measures.csv` (Claude Fable 5.2, the baseline set in
+`code/baseline_model.txt`), and of `data/alternative_models/task_measures.csv`, one row per model (`model`: opus, sol,
+astra) and task.
 
 ## 3. Technology classification
 
@@ -59,7 +60,7 @@ classes (robotics, dedicated equipment, specialized software, AI) and 36 subclas
 that no technology performs in full, the model names the main bottleneck: capability, embodiment, authority or
 interpersonal.
 
-Flags in `measure/task_measures.csv`, one row per model and task; the counts are the baseline's (Claude Fable 5.2,
+Flags in `measure/task_measures.csv` and `data/alternative_models/task_measures.csv`; the counts are the baseline's (Claude Fable 5.2,
 18,796 tasks):
 
 | Flag | Definition | Tasks |
@@ -100,7 +101,7 @@ the hour) get the employment-weighted mean annual wage of the other matched code
 (`oews_weight`), written by `code/exposure/occupation_exposure.py`, which also writes each model's occupation exposure
 files.
 
-The occupation files in `measure/models/<model>/data/` hold the result. `code/stata/0_exposure.do`
+The occupation files in `measure/` (Claude Fable 5.2) and `data/alternative_models/<model>/` hold the result. `code/stata/0_exposure.do`
 (part of the Stata check, `bash run_all.sh stata`) repeats the aggregation from the baseline's task measures and stops if it differs from them. Variables in `data/panel/occ_level`:
 `inner_core_wp`, `inner_peri_wp`, `avg_exposure_wp` (past automation), `*_ai` (AI) and `*_aip` (prospective AI).
 

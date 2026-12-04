@@ -2,12 +2,13 @@
 
     python3 agreement_all.py <package root> <out dir>
 
-Measures: the four models' task measures in measure/task_measures.csv, the baseline first (code/baseline.py: Claude Fable 5.2,
+Measures: the four models' task measures (measure/task_measures.csv, data/alternative_models/task_measures.csv),
+the baseline first (code/baseline.py: Claude Fable 5.2,
 then Claude Opus 5.5, GPT-6.2 Sol, GPT-6 Astra; each answered the same two prompts), so that every pair with the
 baseline has it as measure a. The definitions:
   coreness       median and mean within-occupation Spearman correlation of the ranks (occupations with 2+ tasks);
   technology     share of tasks with the same flag, and the correlation of the flags, for robotics and equipment
-                 (ROB or EQUIP), software, any non-AI, AI and prospective AI (current plus capability or tooling AI).
+                 (ROB or EQUIP), software, any non-AI, AI and prospective AI.
 Writes agreement_all_pairs.csv.
 """
 import itertools

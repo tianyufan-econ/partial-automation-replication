@@ -3,7 +3,7 @@
     python3 code/exposure/full_automation_screen.py      (run_all.sh, step "exposure", after occupation_exposure.py)
 
 Candidates are the Census occupations whose average exposure to past automation exceeds 0.4 under the baseline
-measure (measure/models/<baseline>/data/occupation_exposure_oews.csv; code/baseline.py): 137 under
+measure (measure/occupation_exposure_oews.csv for Claude Fable 5.2; code/baseline.py): 137 under
 Claude Fable 5.2. The model, Claude Fable 5.2, coded each candidate in two independent passes, one session per
 occupation (prompt and procedure: measure/prompts/full_automation_screen.md). An occupation is on the list, and treated
 as fully automated in Table 3, if both passes code it DIRECT DISPLACEMENT. There is no manual review.
@@ -40,7 +40,7 @@ DONE_BY = ["autonomous systems", "end users", "workers with other skills", "a su
 
 def main() -> None:
     occ = pd.read_csv(PKG / "data" / "panel" / "occ_level.csv", usecols=[OCC, "occ_title", "ipums_pop_1980"])
-    expo = pd.read_csv(baseline.release_dir(baseline.BASELINE) / "data" / "occupation_exposure_oews.csv",
+    expo = pd.read_csv(baseline.release_dir(baseline.BASELINE) / "occupation_exposure_oews.csv",
                        usecols=[OCC, "avg_exposure_wp"])
     cand = expo[expo.avg_exposure_wp > THRESHOLD].merge(occ, on=OCC, how="left", validate="1:1")
     assert cand.occ_title.notna().all() and len(cand) == 137, len(cand)

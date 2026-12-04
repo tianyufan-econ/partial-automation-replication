@@ -12,7 +12,7 @@ PKG=$(cd "$HERE/../.." && pwd)
 [ -f "$PKG/.package-root" ] || { echo "no .package-root in $PKG"; exit 1; }
 PY=${PYTHON:-python3}
 RES="$PKG/output/results/measurement"; LOG="$RES/logs"
-REL="$PKG/measure/models/$("$PY" "$PKG/code/baseline.py" release)"   # the baseline's measurement files
+REL="$("$PY" "$PKG/code/baseline.py" dir)"   # the baseline's measurement files (measure/ for Claude Fable 5.2)
 [ -d "$REL" ] || { echo "no baseline measurement folder $REL"; exit 1; }
 MPL=$(mktemp -d "${TMPDIR:-/tmp}/pa_measurement_mpl.XXXXXX")   # matplotlib and LaTeX caches, removed at the end
 trap 'rm -rf "$MPL"' EXIT

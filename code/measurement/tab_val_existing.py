@@ -63,7 +63,7 @@ import exposure_builder as ax  # noqa: E402
 import onet_crosswalk  # noqa: E402
 
 OCC = "occ1990dd_18"
-OCCUPATIONS = style.MEASUREMENT / "normalized" / "descriptive_occupations_c.csv"
+OCCUPATIONS = style.MEASUREMENT / "descriptive_occupations_c.csv"
 PANEL = style.RAW / "external" / "external_measures_occ1990dd_18.csv"
 AIOE = style.RAW / "external" / "aioe_appendix.xlsx"
 SOC_MAP = style.PKG / "data" / "crosswalks" / "onet_soc_mapping.parquet"
@@ -76,7 +76,7 @@ TD = "tdg_ro33_bea21_t_cd_87_16"  # automation-driven task displacement
 OUT = style.RESULTS / "existing_measures_correlations.csv"
 
 PANELS = [
-    ("Panel A. Non-AI automation", "automation_nonai", [
+    ("Panel A. Past automation", "past_automation", [
         ("rti", "Routine task intensity (Autor and Dorn)"),
         ("task_routine", "Routine task input (Autor and Dorn)"),
         ("ln_aut_patents", "Automation patents, log (Autor et al.)")]),
@@ -202,7 +202,7 @@ def by_class(builder, occ: pd.DataFrame) -> dict[str, pd.DataFrame]:
         b["tilt"] = b.core - b.peripheral
         out[flag] = b
     # Check: the builder reproduces the baseline's exposure files for the two flags they hold.
-    for flag, frontier in [("has_any_automation", "automation_nonai"), ("has_ai", "current_ai")]:
+    for flag, frontier in [("has_any_automation", "past_automation"), ("has_ai", "current_ai")]:
         j = occ[occ.technology_frontier == frontier].merge(out[flag], on=OCC, suffixes=("", "_b"),
                                                            validate="1:1")
         assert len(j) == 306
@@ -259,9 +259,9 @@ def main() -> None:
             add_row(d, frontier, col, label)
         if i == 0:  # Panel A2: Webb by class, against our exposure to the same class
             body += [r"\addlinespace",
-                     r"\multicolumn{6}{@{}l}{\textit{Panel A2. Non-AI automation, by technology class}} \\"]
+                     r"\multicolumn{6}{@{}l}{\textit{Panel A2. Past automation, by technology class}} \\"]
             for col, flag, label in WEBB_CLASS:
-                d = (occ[occ.technology_frontier == "automation_nonai"][[OCC, "ipums_pop_1980"]]
+                d = (occ[occ.technology_frontier == "past_automation"][[OCC, "ipums_pop_1980"]]
                      .merge(classes[flag], on=OCC, how="left", validate="1:1")
                      .merge(ext[[OCC, col]], on=OCC, how="left", validate="1:1"))
                 assert len(d) == 306 and d[["overall", "core", "peripheral"]].notna().all().all()

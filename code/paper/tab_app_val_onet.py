@@ -3,9 +3,8 @@
     python3 tab_app_val_onet.py
 
 Starts from output/results/measurement/tab_val_onet_ratings.tex (code/measurement/val_onet_table.py: coreness against
-O*NET's importance, relevance and frequency ratings, its core label and the exposure flags), relabels "Non-AI
-automation" "Past automation", and drops the share-positive column and the exposure panel, which the paper does not
-show. Writes output/tables/tab_app_val_onet_ratings.tex.
+O*NET's importance, relevance and frequency ratings, its core label and the exposure flags) and drops the
+share-positive column and the exposure panel, which the paper does not show. Writes output/tables/tab_app_val_onet_ratings.tex.
 
 The paper's Table A6 has a further panel with Autor and Thompson's task-level expertise measure, which was shared with
 the authors privately and is not part of this package; that panel is not reproduced here.
@@ -42,12 +41,11 @@ def drop_share_positive(body: str) -> str:
 
 def main() -> None:
     body = "\n".join(l for l in SRC.read_text().splitlines() if not l.startswith("%")) + "\n"
-    body = body.replace("Non-AI automation", "Past automation")
     i = body.index(r"\addlinespace" + "\n" + r"\multicolumn{6}{@{}l}{\textit{Panel C. Exposure to technology}}")
     body = body[:i] + body[body.index(r"\bottomrule"):]   # the paper drops the exposure panel
     body = drop_share_positive(body)
-    OUT.write_text(head("tab_app_val_onet.py") + "% Source: output/results/measurement/tab_val_onet_ratings.tex; \"Non-AI automation\"\n"
-                   "% relabelled \"Past automation\"; the share-positive column and the exposure panel dropped.\n" + body)
+    OUT.write_text(head("tab_app_val_onet.py") + "% Source: output/results/measurement/tab_val_onet_ratings.tex; the share-positive column\n"
+                   "% and the exposure panel dropped.\n" + body)
     print(f"wrote {OUT}")
 
 

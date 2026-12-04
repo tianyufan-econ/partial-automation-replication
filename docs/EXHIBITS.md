@@ -7,7 +7,7 @@ earlier steps' outputs. Each folder under `code/` has a README listing its scrip
 
 | Step | Script | What it does |
 |---|---|---|
-| `exposure` | `code/exposure/occupation_exposure.py`, `full_automation_screen.py` | Occupation exposure under each model's measure (`measure/models/<model>/data/`, `data/exposure/`, the OEWS weights in `data/crosswalks/`); the full-automation list (`output/results/full_automation_*.csv`) |
+| `exposure` | `code/exposure/occupation_exposure.py`, `full_automation_screen.py` | Occupation exposure under each model's measure (`measure/`, `data/alternative_models/<model>/`, `data/exposure/`, the OEWS weights in `data/crosswalks/`); the full-automation list (`output/results/full_automation_*.csv`) |
 | `regressions` | `code/regressions/regressions.py` | The regressions: Tables 2 and 3 (`output/tables/`), the estimates behind Figures 13–14 and Tables A9 and A12–A15 (`output/results/`) |
 | `measurement` | `code/measurement/run_measurement.sh` | Figures 8–12 and 15–18, Tables 1, 4 and A7, and the measurement statistics (`output/results/measurement/`) |
 | `paper` | `code/paper/run_paper.sh` | The remaining tables and figures, and the numbers in the text that no table shows (`output/results/text_numbers.csv`) |
@@ -57,15 +57,20 @@ code/                            the scripts, one folder per step
 data/                            the data the estimates use
   panel/                           occupation panel and demographic-cell panels, 1980 to 2017-19
   exposure/                        exposure to past automation under each combination of the models' measures (.dta)
+  alternative_models/              Claude Opus 5.5, GPT-6.2 Sol and GPT-6 Astra (README.md)
+    task_measures.csv                their coreness and technology flags, one row per model and task
+    opus/, sol/, astra/              each model's occupation exposure, written by the exposure step
   crosswalks/                      O*NET-to-Census occupation crosswalk, OEWS wage-bill weights, O*NET-to-SOC codes
   layout/                          positions of the occupations on the occupation map
   raw/                             third-party files: O*NET, OEWS, comparison measures, a Census crosswalk (README.md)
-measure/                         the language-model measures
+measure/                         the paper's measure, Claude Fable 5.2, and the prompts
   prompts/                         the coreness, technology and full-automation prompts, and the output schema
   onet_tasks.csv                   the 18,796 O*NET tasks: text and task weights
-  task_measures.csv                each model's coreness and technology flags, one row per model and task
+  task_measures.csv                coreness and technology flags, one row per task
+  occupation_exposure_*_oews.csv   occupation exposure (past automation, AI, prospective AI), written by the exposure step
+  occupation_exposure_ntasks.csv   the same with equal task weights (a check of the exposure step)
+  descriptive_occupations_c.csv    the three exposure measures in one long table (Table A7)
   full_automation.csv              the full-automation coding: one row per candidate, the decision of each pass
-  models/<model>/                  each model's occupation exposure, written by the exposure step (fable is the baseline)
   codebook/                        the technology families' dates
   examples/                        the model's answer for software developers, and Figure 7
 output/                          the paper's exhibits and estimates, rewritten by run_all.sh

@@ -1,9 +1,9 @@
 -------------------------------------------------------------------------------
       name:  <unnamed>
-       log:  /private/var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T/stata_che
-> ck.AP2bnK/output/results/run_all_stata.log
+       log:  /private/var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T/stata_che
+> ck.G1oNAD/output/results/run_all_stata.log
   log type:  text
- opened on:   4 Dec 2026, 09:27:31
+ opened on:   4 Dec 2026, 10:43:53
 
 . do code/stata/0_exposure.do
 
@@ -15,10 +15,11 @@
 > finitions from the
 . *  baseline's task measures (measure/onet_tasks.csv, measure/task_measures.cs
 > v), and checks the result against the baseline's occupation
-. *  exposure files, which the analysis reads
-. *  (measure/models/<baseline>/data/occupation_exposure_*_oews.csv, with the
-. *  baseline named in code/baseline_model.txt); it stops if the two differ by 
-> 1e-9 or more.
+. *  exposure files, which the analysis reads (measure/occupation_exposure_*_oe
+> ws.csv; with another baseline named in
+. *  code/baseline_model.txt, data/alternative_models/task_measures.csv and dat
+> a/alternative_models/<model>/); it stops
+. *  if the two differ by 1e-9 or more.
 . *
 . *  Within an O*NET occupation o, with task weight w = task time x task value,
 >  exposure flag d,
@@ -44,7 +45,7 @@
 . if "$PKG" == "" global PKG "`c(pwd)'"
 
 . cd "$PKG"
-/private/var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T/stata_check.AP2bnK
+/private/var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T/stata_check.G1oNAD
 
 . cap mkdir output/results
 
@@ -57,8 +58,8 @@
 . tempfile oews
 
 . save `oews'
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000001
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000001 saved
+    as .dta format
 
 . import delimited using data/crosswalks/onet_to_occ1990dd.csv, clear varnames(
 > 1) ///
@@ -69,16 +70,15 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000001
 . tempfile crosswalk
 
 . save `crosswalk'
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000002
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000002 saved
+    as .dta format
 
 . 
 . local file_has_any_automation "occupation_exposure_oews.csv"
 
 . local file_has_ai             "occupation_exposure_current_ai_oews.csv"
 
-. local file_prospective_ai     "occupation_exposure_current_plus_capability_to
-> oling_ai_oews.csv"
+. local file_prospective_ai     "occupation_exposure_prospective_ai_oews.csv"
 
 . * the baseline measure: the one word of code/baseline_model.txt that is not a
 >  comment
@@ -106,8 +106,13 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000002
 . display as text "baseline measure: " as result "`BASE'"
 baseline measure: fable
 
-. local REL "measure/models/`BASE'/data"  // the baseline's occupation exposure
->  files
+. * Claude Fable 5.2 (fable), the paper's measure, is in measure/; the other mo
+> dels in data/alternative_models/
+. local REL = cond("`BASE'" == "fable", "measure", "data/alternative_models/`BA
+> SE'")  // the baseline's exposure files
+
+. local TASKFILE = cond("`BASE'" == "fable", "measure/task_measures.csv", "data
+> /alternative_models/task_measures.csv")
 
 . 
 . * the baseline's task measures on the O*NET task list
@@ -123,16 +128,21 @@ baseline measure: fable
 . tempfile list
 
 . save `list'
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000003
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000003 saved
+    as .dta format
 
-. import delimited using measure/task_measures.csv, clear varnames(1) stringcol
-> s(1 2 3) asdouble
+. if "`BASE'" == "fable" {
+.     import delimited using `TASKFILE', clear varnames(1) stringcols(1 2) asdo
+> uble
 (encoding automatically selected: ISO-8859-1)
-(13 vars, 75,184 obs)
+(12 vars, 18,796 obs)
+. }
 
-. keep if model == "`BASE'"
-(56,388 observations deleted)
+. else {
+.     import delimited using `TASKFILE', clear varnames(1) stringcols(1 2 3) as
+> double
+.     keep if model == "`BASE'"
+. }
 
 . keep onet_soc_code task_number coreness has_any_automation has_ai prospective
 > _ai
@@ -150,8 +160,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000003
 . tempfile tasks
 
 . save `tasks'
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000004
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000004 saved
+    as .dta format
 
 . 
 . tempfile all
@@ -206,8 +216,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000004
 (0 observations deleted)
 (encoding automatically selected: ISO-8859-1)
 (17 vars, 306 obs)
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000007
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000007 saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -217,10 +227,10 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000007
 has_any_automation core: max |rebuilt - exposure file| = 4.441e-16
 has_any_automation peri: max |rebuilt - exposure file| = 6.661e-16
 has_any_automation avg: max |rebuilt - exposure file| = 5.551e-16
-(file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000005
-    not found)
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000005
-    saved as .dta format
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000005 not
+    found)
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000005 saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -230,8 +240,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000005
 (0 observations deleted)
 (encoding automatically selected: ISO-8859-1)
 (17 vars, 306 obs)
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000009
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000009 saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -241,8 +251,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000009
 has_ai core: max |rebuilt - exposure file| = 2.220e-16
 has_ai peri: max |rebuilt - exposure file| = 2.220e-16
 has_ai avg: max |rebuilt - exposure file| = 2.220e-16
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000005
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000005 saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -252,8 +262,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000005
 (0 observations deleted)
 (encoding automatically selected: ISO-8859-1)
 (17 vars, 306 obs)
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000b
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.00000b saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -263,8 +273,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000b
 prospective_ai core: max |rebuilt - exposure file| = 4.441e-16
 prospective_ai peri: max |rebuilt - exposure file| = 3.331e-16
 prospective_ai avg: max |rebuilt - exposure file| = 4.441e-16
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000005
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000005 saved
+    as .dta format
 
 . use `all', clear
 
@@ -336,7 +346,7 @@ end of do-file
 . if "$PKG" == "" global PKG "`c(pwd)'"
 
 . cd "$PKG"
-/private/var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T/stata_check.AP2bnK
+/private/var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T/stata_check.G1oNAD
 
 . do code/stata/programs.do
 
@@ -453,8 +463,8 @@ end of do-file
 . postfile `pf' str10 panel str24 outcome str2 spec double(b_core se_core p_cor
 > e b_peri se_peri p_peri r2) ///
 >     long n using `res', replace
-(file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000001
-    not found)
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000001 not
+    found)
 
 . 
 . *--- Panel 1: occupation level ----------------------------------------------
@@ -755,7 +765,7 @@ end of do-file
 . if "$PKG" == "" global PKG "`c(pwd)'"
 
 . cd "$PKG"
-/private/var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T/stata_check.AP2bnK
+/private/var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T/stata_check.G1oNAD
 
 . do code/stata/programs.do
 
@@ -923,8 +933,8 @@ end of do-file
 . postfile `pf' str6 list int n_full double share_full str10 panel str24 outcom
 > e str2 spec double(b_fr se_fr p_fr b_core se_core p_core ///
 >     b_peri se_peri p_peri) long n using `res', replace
-(file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000002
-    not found)
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000002 not
+    found)
 
 . 
 . foreach L in main either sec xnamed {
@@ -1260,7 +1270,7 @@ end of do-file
 . if "$PKG" == "" global PKG "`c(pwd)'"
 
 . cd "$PKG"
-/private/var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T/stata_check.AP2bnK
+/private/var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T/stata_check.G1oNAD
 
 . do code/stata/programs.do
 
@@ -1376,8 +1386,8 @@ end of do-file
 
 . postfile `pf' str4 profile str2 spec int percentile double(b_core se_core p_c
 > ore b_peri se_peri p_peri) long n using `res', replace
-(file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000001
-    not found)
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000001 not
+    found)
 
 . foreach prof in lev {
   2.     forvalues q = 5(5)95 {
@@ -1426,7 +1436,7 @@ end of do-file
 . if "$PKG" == "" global PKG "`c(pwd)'"
 
 . cd "$PKG"
-/private/var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T/stata_check.AP2bnK
+/private/var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T/stata_check.G1oNAD
 
 . cap mkdir output/results
 
@@ -1448,8 +1458,8 @@ end of do-file
 
 . postfile `pf' str10 panel str24 outcome str2 spec double(b_avg se_avg p_avg) 
 > long n using `res', replace
-(file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000001
-    not found)
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000001 not
+    found)
 
 . use data/panel/occ_level`S'.dta, clear
 
@@ -1469,8 +1479,8 @@ end of do-file
 . tempfile av
 
 . save `av'
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000002
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000002 saved
+    as .dta format
 
 . use data/panel/occ_group`S'.dta, clear
 
@@ -1525,7 +1535,7 @@ end of do-file
 . if "$PKG" == "" global PKG "`c(pwd)'"
 
 . cd "$PKG"
-/private/var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T/stata_check.AP2bnK
+/private/var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T/stata_check.G1oNAD
 
 . cap mkdir output/results
 
@@ -1546,8 +1556,8 @@ end of do-file
 
 . postfile `pf' str2 spec double(b_core se_core p_core b_peri se_peri p_peri) l
 > ong n using `res', replace
-(file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000001
-    not found)
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000001 not
+    found)
 
 . foreach k in C1 C4 {
   2.     local cv = cond("`k'" == "C1", "", "`C4'")
@@ -1586,7 +1596,7 @@ end of do-file
 . if "$PKG" == "" global PKG "`c(pwd)'"
 
 . cd "$PKG"
-/private/var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T/stata_check.AP2bnK
+/private/var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T/stata_check.G1oNAD
 
 . cap mkdir output/results
 
@@ -1617,8 +1627,8 @@ end of do-file
 
 . postfile `pf' str24 outcome str2 spec double(b_core se_core p_core b_peri se_
 > peri p_peri) long n using `res', replace
-(file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000001
-    not found)
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000001 not
+    found)
 
 . foreach y in change_var_lnwage change_wage change_cell_p75 change_occ_pop {
   2.     foreach k in 1 2 3 4 {
@@ -1687,7 +1697,7 @@ end of do-file
 . if "$PKG" == "" global PKG "`c(pwd)'"
 
 . cd "$PKG"
-/private/var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T/stata_check.AP2bnK
+/private/var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T/stata_check.G1oNAD
 
 . cap mkdir output/results
 
@@ -1715,8 +1725,8 @@ end of do-file
 . postfile `pf' str10 table str4 level str24 outcome str2 spec double(b_core se
 > _core p_core b_peri se_peri p_peri) ///
 >     long n using `res', replace
-(file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000001
-    not found)
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000001 not
+    found)
 
 . 
 . *--- Table A13: cells -------------------------------------------------------
@@ -1802,7 +1812,7 @@ end of do-file
 . if "$PKG" == "" global PKG "`c(pwd)'"
 
 . cd "$PKG"
-/private/var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T/stata_check.AP2bnK
+/private/var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T/stata_check.G1oNAD
 
 . cap mkdir output/results
 
@@ -1825,8 +1835,8 @@ end of do-file
 . tempfile base
 
 . save `base'
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000001
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000001 saved
+    as .dta format
 
 . tempname pf
 
@@ -1835,8 +1845,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000001
 . postfile `pf' str20 version str10 panel str24 outcome double(b_core se_core p
 > _core b_peri se_peri p_peri ///
 >     corr_core corr_peri) long n using `res', replace
-(file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000002
-    not found)
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000002 not
+    found)
 
 . foreach v of local VERSIONS {
   2.     use data/exposure/occ_exposure_models.dta, clear
@@ -1883,8 +1893,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000001
  28.     }
  29. }
 (2,754 observations deleted)
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000003
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000003 saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -1897,8 +1907,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000003
     Not matched                             0
     Matched                               306  
     -----------------------------------------
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000004
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000004 saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -1906,8 +1916,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000004
     Matched                             1,223  
     -----------------------------------------
 (2,754 observations deleted)
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000005
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000005 saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -1920,8 +1930,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000005
     Not matched                             0
     Matched                               306  
     -----------------------------------------
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000006
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000006 saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -1929,8 +1939,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000006
     Matched                             1,223  
     -----------------------------------------
 (2,754 observations deleted)
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000007
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000007 saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -1943,8 +1953,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000007
     Not matched                             0
     Matched                               306  
     -----------------------------------------
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000008
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000008 saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -1952,8 +1962,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000008
     Matched                             1,223  
     -----------------------------------------
 (2,754 observations deleted)
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000009
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.000009 saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -1966,8 +1976,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.000009
     Not matched                             0
     Matched                               306  
     -----------------------------------------
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000a
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.00000a saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -1975,8 +1985,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000a
     Matched                             1,223  
     -----------------------------------------
 (2,754 observations deleted)
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000b
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.00000b saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -1989,8 +1999,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000b
     Not matched                             0
     Matched                               306  
     -----------------------------------------
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000c
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.00000c saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -1998,8 +2008,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000c
     Matched                             1,223  
     -----------------------------------------
 (2,754 observations deleted)
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000d
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.00000d saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -2012,8 +2022,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000d
     Not matched                             0
     Matched                               306  
     -----------------------------------------
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000e
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.00000e saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -2021,8 +2031,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000e
     Matched                             1,223  
     -----------------------------------------
 (2,754 observations deleted)
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000f
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.00000f saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -2035,8 +2045,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000f
     Not matched                             0
     Matched                               306  
     -----------------------------------------
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000g
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.00000g saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -2044,8 +2054,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000g
     Matched                             1,223  
     -----------------------------------------
 (2,754 observations deleted)
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000h
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.00000h saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -2058,8 +2068,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000h
     Not matched                             0
     Matched                               306  
     -----------------------------------------
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000i
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.00000i saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -2067,8 +2077,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000i
     Matched                             1,223  
     -----------------------------------------
 (2,754 observations deleted)
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000j
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.00000j saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -2081,8 +2091,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000j
     Not matched                             0
     Matched                               306  
     -----------------------------------------
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000k
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.00000k saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -2090,8 +2100,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000k
     Matched                             1,223  
     -----------------------------------------
 (2,754 observations deleted)
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000l
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.00000l saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -2104,8 +2114,8 @@ file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000l
     Not matched                             0
     Matched                               306  
     -----------------------------------------
-file /var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T//St18997_9dg6.00000m
-    saved as .dta format
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St20666.00000m saved
+    as .dta format
 
     Result                      Number of obs
     -----------------------------------------
@@ -2126,8 +2136,8 @@ end of do-file
 
 . log close
       name:  <unnamed>
-       log:  /private/var/folders/mt/4k8cmfvs47ngqkf_zfbd4t8r0000gn/T/stata_che
-> ck.AP2bnK/output/results/run_all_stata.log
+       log:  /private/var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T/stata_che
+> ck.G1oNAD/output/results/run_all_stata.log
   log type:  text
- closed on:   4 Dec 2026, 09:27:33
+ closed on:   4 Dec 2026, 10:43:55
 -------------------------------------------------------------------------------

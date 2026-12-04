@@ -1,0 +1,919 @@
+technology_frontier,frontier_label,occ1990dd_18,occ_title,broad_category,ipums_pop_1980,core,peripheral,overall,tilt
+past_automation,Past automation,4,Chief executives,Management & Business,45080.0,0.015219654809943917,0.05654356335613481,0.03588160908303936,-0.04132390854619089
+past_automation,Past automation,7,Financial managers,Management & Business,395280.0,0.311638889406933,0.36962898749700085,0.34063393845196693,-0.05799009809006783
+past_automation,Past automation,8,Compensation and benefits managers,Management & Business,203480.0,0.0657213047348418,0.14140784279743573,0.10356457376613874,-0.07568653806259393
+past_automation,Past automation,13,Advertising and promotions managers,Management & Business,748760.0,0.0157995505333695,0.09383557046252099,0.05481756049794524,-0.07803601992915149
+past_automation,Past automation,14,Education administrators,Management & Business,384940.0,0.04905717606044258,0.104513388332801,0.07678528219662178,-0.05545621227235841
+past_automation,Past automation,15,Medical and health services managers,Management & Business,106440.0,0.09239565642772835,0.11567412122855714,0.10403488882814274,-0.02327846480082879
+past_automation,Past automation,18,"Property, real estate, and community association managers",Management & Business,153240.0,0.3609034835603794,0.49057046649725133,0.42573697502881525,-0.12966698293687196
+past_automation,Past automation,19,"Morticians, undertakers, and funeral directors",Service,22440.0,0.28993571561579806,0.35065389707827016,0.3202948063470341,-0.0607181814624721
+past_automation,Past automation,22,General and operations managers,Management & Business,4435960.0,0.12717795398626128,0.38192436746147423,0.25455116072386774,-0.254746413475213
+past_automation,Past automation,23,Accountants and auditors,Management & Business,906860.0,0.5062998050496411,0.569395035511392,0.5378474202805168,-0.06309523046175092
+past_automation,Past automation,24,Insurance underwriters,Management & Business,18400.0,0.2172590979004808,0.6858642625739987,0.45156168023723975,-0.46860516467351787
+past_automation,Past automation,25,Budget analysts,Management & Business,383880.0,0.3115352631557792,0.32222538436659104,0.31688032376118513,-0.010690121210811865
+past_automation,Past automation,26,Management analysts,Management & Business,73620.0,0.0,0.22116577494078465,0.11058288747039233,-0.22116577494078465
+past_automation,Past automation,27,Human resources workers,Management & Business,411780.0,0.2153572815652344,0.4283444249935687,0.32185085327940155,-0.21298714342833427
+past_automation,Past automation,28,"Buyers and purchasing agents, farm products",Management & Business,13400.0,0.24218305129369724,0.6001844429868226,0.4211837471402599,-0.3580013916931254
+past_automation,Past automation,29,"Wholesale and retail buyers, except farm products",Management & Business,148220.0,0.6457118826306899,0.23105944107934073,0.43838566185501526,0.41465244155134917
+past_automation,Past automation,33,Purchasing managers,Management & Business,260680.0,0.08530915767585737,0.41786150770289615,0.2515853326893767,-0.33255235002703876
+past_automation,Past automation,34,"Agents and business managers of artists, performers, and athletes",Management & Business,17160.0,0.11466583106544394,0.4554964291578692,0.28508113011165653,-0.3408305980924253
+past_automation,Past automation,35,Construction and building inspectors,"Construction, Repair & Install",48560.0,0.37504051336031846,0.5125684482877217,0.44380448082402013,-0.13752793492740328
+past_automation,Past automation,36,Compliance officers,Management & Business,155860.0,0.2763558348493498,0.24325909969862436,0.25980746727398707,0.03309673515072542
+past_automation,Past automation,37,"Business operations specialists, all other",Management & Business,30840.0,0.20328891528666965,0.43457381964911146,0.3189313674678905,-0.2312849043624418
+past_automation,Past automation,43,"Architects, except naval",STEM Professional,67240.0,0.6389345567289536,0.5145511600478788,0.5767428583884161,0.12438339668107479
+past_automation,Past automation,44,Aerospace engineers,STEM Professional,86500.0,0.11822837631798827,0.06839367146155975,0.09331102388977401,0.04983470485642852
+past_automation,Past automation,45,Materials engineers,STEM Professional,24340.0,0.2049732670884382,0.2222671670886202,0.21362021708852919,-0.017293900000182022
+past_automation,Past automation,47,Petroleum engineers,STEM Professional,32500.0,0.185807331352645,0.2443097306616073,0.21505853100712616,-0.05850239930896231
+past_automation,Past automation,48,Chemical engineers,STEM Professional,58400.0,0.2612562350901056,0.9395852527357477,0.6004207439129267,-0.678329017645642
+past_automation,Past automation,53,Civil engineers,STEM Professional,192280.0,0.47427545788242376,0.09200650694705428,0.283140982414739,0.3822689509353695
+past_automation,Past automation,55,Computer hardware engineers,STEM Professional,318920.0,0.1890922713304622,0.19289566700662916,0.19099396916854566,-0.0038033956761669707
+past_automation,Past automation,56,"Industrial engineers, including health and safety",STEM Professional,195060.0,0.1816576631306283,0.20842523078116854,0.19504144695589842,-0.026767567650540225
+past_automation,Past automation,57,Mechanical engineers,STEM Professional,196160.0,0.3392915134834705,0.1250773595477976,0.23218443651563403,0.21421415393567286
+past_automation,Past automation,59,Biomedical engineers,STEM Professional,262640.0,0.19542554051321728,0.26299744582450824,0.22921149316886277,-0.06757190531129095
+past_automation,Past automation,64,"Computer occupations, all other",STEM Professional,198580.0,0.45869406794269324,0.40999143165601837,0.4343427497993558,0.04870263628667487
+past_automation,Past automation,65,Logisticians,Management & Business,81180.0,0.1448690631613834,0.2946787991770794,0.2197739311692314,-0.149809736015696
+past_automation,Past automation,66,Actuaries,STEM Professional,9880.0,1.1136676873393168,0.08854254048163276,0.6011051139104747,1.025125146857684
+past_automation,Past automation,68,Miscellaneous mathematical science occupations,STEM Professional,37020.0,0.4203028054750932,0.43092200593284846,0.4256124057039708,-0.010619200457755273
+past_automation,Past automation,69,Astronomers and physicists,STEM Professional,21780.0,0.2331659202956244,0.2670984720363494,0.25013219616598686,-0.03393255174072499
+past_automation,Past automation,73,Chemists and materials scientists,STEM Professional,101980.0,0.507138659341365,0.3919421858209493,0.4495404225811572,0.11519647352041573
+past_automation,Past automation,74,Atmospheric and space scientists,STEM Professional,8440.0,0.3700921432835677,0.5175829485398851,0.4438375459117264,-0.14749080525631736
+past_automation,Past automation,75,Environmental scientists and geoscientists,STEM Professional,41560.0,0.13488224311728472,0.09329849862224379,0.11409037086976426,0.04158374449504093
+past_automation,Past automation,76,"Physical scientists, all other",STEM Professional,8880.0,0.18927793970704024,0.3092328060040309,0.2492553728555356,-0.11995486629699068
+past_automation,Past automation,77,Agricultural and food scientists,STEM Professional,23100.0,0.09319217771136815,0.18012589431382653,0.13665903601259738,-0.08693371660245838
+past_automation,Past automation,78,Biological scientists,STEM Professional,46660.0,0.19991351000039462,0.28146418348995783,0.24068884674517624,-0.08155067348956321
+past_automation,Past automation,79,Conservation scientists and foresters,STEM Professional,36020.0,0.06287548420193463,0.056891362870689084,0.05988342353631185,0.005984121331245547
+past_automation,Past automation,83,Medical scientists,STEM Professional,18680.0,0.08329552344995897,0.12191733032066172,0.10260642688531035,-0.038621806870702755
+past_automation,Past automation,84,Physicians and surgeons,"Education, Health & Creative",211980.0,0.1021160765185754,0.15433762126829392,0.12822684889343466,-0.05222154474971852
+past_automation,Past automation,85,Dentists,"Education, Health & Creative",22560.0,0.06267073939887241,0.12802045140345916,0.09534559540116579,-0.06534971200458675
+past_automation,Past automation,86,Veterinarians,"Education, Health & Creative",15320.0,0.0,0.04135300490815358,0.02067650245407679,-0.04135300490815358
+past_automation,Past automation,87,Optometrists,"Education, Health & Creative",5820.0,0.4935939266693287,0.0,0.24679696333466436,0.4935939266693287
+past_automation,Past automation,88,Podiatrists,"Education, Health & Creative",1120.0,0.005221636806663174,0.0874368211758726,0.04632922899126789,-0.08221518436920944
+past_automation,Past automation,89,Chiropractors,"Education, Health & Creative",3800.0,0.10964421550385856,0.3443818680819692,0.22701304179291384,-0.23473765257811063
+past_automation,Past automation,95,Registered nurses,"Education, Health & Creative",1316820.0,0.17559622542215145,0.18861957168447435,0.1821078985533129,-0.013023346262322905
+past_automation,Past automation,96,Pharmacists,"Education, Health & Creative",113740.0,0.4356476605042832,0.44788592443969716,0.4417667924719902,-0.01223826393541394
+past_automation,Past automation,97,Dietitians and nutritionists,"Education, Health & Creative",65860.0,0.2064135970456653,0.02442849597344228,0.1154210465095538,0.18198510107222304
+past_automation,Past automation,98,Respiratory therapists,"Education, Health & Creative",51500.0,0.6447027362967089,0.5006246870808089,0.5726637116887588,0.14407804921590006
+past_automation,Past automation,99,Occupational therapists,"Education, Health & Creative",17460.0,0.03857209564686791,0.23657899234142923,0.13757554399414856,-0.19800689669456134
+past_automation,Past automation,103,Physical therapists,"Education, Health & Creative",40920.0,0.24777352824284954,0.04295564089418819,0.14536458456851886,0.20481788734866135
+past_automation,Past automation,104,Speech-language pathologists,"Education, Health & Creative",41080.0,0.07821440396156473,0.32262377304165785,0.2004190885016113,-0.24440936908009311
+past_automation,Past automation,105,Radiation therapists,"Education, Health & Creative",42740.0,0.1359244702322004,0.15444673008490706,0.14518560015855375,-0.01852225985270667
+past_automation,Past automation,106,Physician assistants,"Education, Health & Creative",29440.0,0.5352153019578196,0.4848732450822294,0.5100442735200246,0.050342056875590235
+past_automation,Past automation,154,Postsecondary teachers,"Education, Health & Creative",650420.0,0.1563939589135436,0.23797627221669818,0.1971851155651209,-0.08158231330315457
+past_automation,Past automation,155,Preschool and kindergarten teachers,"Education, Health & Creative",193920.0,0.01143911660324457,0.07375614828551917,0.04259763244438187,-0.0623170316822746
+past_automation,Past automation,156,Elementary and middle school teachers,"Education, Health & Creative",2431280.0,0.08887531489394582,0.09974364177842202,0.0943094783361839,-0.010868326884476198
+past_automation,Past automation,157,Secondary school teachers,"Education, Health & Creative",885680.0,0.11109223324149975,0.14229910023888268,0.12669566674019123,-0.031206866997382926
+past_automation,Past automation,158,Special education teachers,"Education, Health & Creative",29780.0,0.058584210224062315,0.10904191911933277,0.08381306467169755,-0.05045770889527045
+past_automation,Past automation,159,Other teachers and instructors,"Education, Health & Creative",261900.0,0.0511934591365416,0.1878938005623379,0.11954362984943975,-0.1367003414257963
+past_automation,Past automation,163,Counselors,"Education, Health & Creative",203880.0,0.08285947282871414,0.2569386085175332,0.16989904067312367,-0.17407913568881905
+past_automation,Past automation,164,Librarians,"Education, Health & Creative",190320.0,0.21396860913786395,0.5344527238406188,0.37421066648924134,-0.32048411470275484
+past_automation,Past automation,165,"Archivists, curators, and museum technicians","Education, Health & Creative",14800.0,0.2588990381435127,0.3917880801350673,0.32534355913929,-0.13288904199155455
+past_automation,Past automation,166,Market research analysts and marketing specialists,Management & Business,94980.0,0.42549815913569766,0.23584178242937448,0.3306699707825361,0.18965637670632318
+past_automation,Past automation,167,Psychologists,STEM Professional,78140.0,0.1951072042695311,0.31756546660173635,0.2563363354356338,-0.12245826233220525
+past_automation,Past automation,169,Miscellaneous social scientists and related workers,STEM Professional,15440.0,0.0906865896707139,0.20026200615847947,0.14547429791459668,-0.10957541648776557
+past_automation,Past automation,173,Urban and regional planners,STEM Professional,11960.0,0.07326694150497581,0.6182319782344914,0.3457494598697336,-0.5449650367295156
+past_automation,Past automation,174,Social workers,"Education, Health & Creative",465860.0,0.03044620938653631,0.17197036339363875,0.10120828639008753,-0.14152415400710244
+past_automation,Past automation,176,Clergy,"Education, Health & Creative",241880.0,0.0034480364569833923,0.18249176496112793,0.09296990070905568,-0.17904372850414454
+past_automation,Past automation,177,"Miscellaneous community and social service specialists, including health educators and community health workers","Education, Health & Creative",60900.0,0.07346476117877032,0.3294076965274531,0.20143622885311172,-0.2559429353486828
+past_automation,Past automation,178,Lawyers,"Education, Health & Creative",291980.0,0.08280675651902314,0.11374690673518185,0.09827683162710249,-0.030940150216158716
+past_automation,Past automation,183,Writers and authors,"Education, Health & Creative",11960.0,0.0045639148554307615,0.0754652189284324,0.040014566891931586,-0.07090130407300164
+past_automation,Past automation,184,Technical writers,"Education, Health & Creative",46680.0,0.043931103157517866,0.4233397747610524,0.2336354389592851,-0.37940867160353453
+past_automation,Past automation,185,Designers,"Education, Health & Creative",278200.0,0.19624692526209445,0.36495048663395396,0.2805987059480242,-0.16870356137185952
+past_automation,Past automation,186,"Musicians, singers, and related workers","Education, Health & Creative",87840.0,0.026428885594091147,0.0943957736948948,0.06041232964449297,-0.06796688810080365
+past_automation,Past automation,187,Actors,"Education, Health & Creative",60100.0,0.33034303606904747,0.31638405783520074,0.3233635469521241,0.01395897823384673
+past_automation,Past automation,188,Artists and related workers,"Education, Health & Creative",88420.0,0.0523951224645821,0.17171802559215418,0.11205657402836815,-0.11932290312757209
+past_automation,Past automation,189,Photographers,"Education, Health & Creative",65800.0,0.36756120606741405,0.3621035645786638,0.3648323853230389,0.0054576414887502755
+past_automation,Past automation,193,Dancers and choreographers,"Education, Health & Creative",12480.0,0.0,0.0,0.0,0.0
+past_automation,Past automation,194,"Entertainers and performers, sports and related workers, all other","Education, Health & Creative",35760.0,0.13333074863752797,0.24670713679838485,0.19001894271795644,-0.11337638816085688
+past_automation,Past automation,195,"News analysts, reporters and correspondents","Education, Health & Creative",198800.0,0.08202968739490556,0.05213966971477717,0.06708467855484136,0.02989001768012839
+past_automation,Past automation,198,Announcers,"Education, Health & Creative",45380.0,0.4227987093217562,0.5726621094288834,0.49773040937531976,-0.14986340010712718
+past_automation,Past automation,199,"Athletes, coaches, umpires, and related workers","Education, Health & Creative",53840.0,0.054384369655590854,0.06203872836118371,0.05821154900838728,-0.007654358705592855
+past_automation,Past automation,203,Clinical laboratory technologists and technicians,"Education, Health & Creative",256340.0,0.7994669724055173,0.3801677710230498,0.5898173717142836,0.4192992013824675
+past_automation,Past automation,204,Dental hygienists,"Education, Health & Creative",50380.0,0.31183513577389016,0.5027371544040438,0.4072861450889669,-0.1909020186301536
+past_automation,Past automation,205,Medical records and health information technicians,"Education, Health & Creative",15520.0,0.5424034993319123,0.7793715394126907,0.6608875193723016,-0.23696804008077832
+past_automation,Past automation,206,Diagnostic related technologists and technicians,"Education, Health & Creative",98820.0,0.552450022237603,0.44894668855899095,0.5006983553982969,0.10350333367861203
+past_automation,Past automation,207,Licensed practical and licensed vocational nurses,"Education, Health & Creative",442240.0,0.2753192887899767,0.30200846141987764,0.28866387510492714,-0.026689172629900948
+past_automation,Past automation,208,Other healthcare practitioners and technical occupations,"Education, Health & Creative",157620.0,0.1767851817282309,0.22508185329076805,0.20093351750949948,-0.04829667156253714
+past_automation,Past automation,214,"Engineering technicians, except drafters",STEM Professional,571740.0,0.4877540872327337,0.3873378095406499,0.43754594838669186,0.10041627769208383
+past_automation,Past automation,217,Drafters,STEM Professional,335900.0,0.9913302064079831,0.35031494663284446,0.670822576520414,0.6410152597751386
+past_automation,Past automation,218,"Surveyors, cartographers, and photogrammetrists",STEM Professional,106560.0,0.6916539194562887,0.4931740261655445,0.5924139728109167,0.19847989329074422
+past_automation,Past automation,223,Agricultural and food science technicians,STEM Professional,48320.0,0.376322999238461,0.5683975263716436,0.4723602628050524,-0.19207452713318263
+past_automation,Past automation,224,Chemical technicians,STEM Professional,75080.0,1.0667284717551662,0.5121327923874102,0.7894306320712882,0.554595679367756
+past_automation,Past automation,226,Aircraft pilots and flight engineers,"Production, Transport & Farming",71800.0,0.8773747910450258,0.3663421853751144,0.6218584882100702,0.5110326056699114
+past_automation,Past automation,227,Air traffic controllers and airfield operations specialists,"Production, Transport & Farming",40060.0,0.42422116385523195,0.5570741156647671,0.4906476397599995,-0.1328529518095351
+past_automation,Past automation,228,Broadcast and sound engineering technicians and radio operators,"Education, Health & Creative",74060.0,0.5214177344498161,0.40415924375222023,0.46278848910101816,0.11725849069759586
+past_automation,Past automation,229,Computer programmers,STEM Professional,316360.0,0.1497088029203281,0.2679382526431389,0.20882352778173352,-0.11822944972281083
+past_automation,Past automation,233,Computer control programmers and operators,"Production, Transport & Farming",8780.0,1.0027036436205838,0.7936043050886407,0.8981539743546123,0.20909933853194318
+past_automation,Past automation,234,Paralegals and legal assistants,"Education, Health & Creative",78200.0,0.692890605701803,0.42128965725929085,0.5570901314805471,0.2716009484425122
+past_automation,Past automation,235,"Miscellaneous life, physical, and social science technicians",STEM Professional,419260.0,0.6198606256339536,0.3939073526032513,0.5068839891186024,0.22595327303070228
+past_automation,Past automation,243,First-line supervisors of retail sales workers,Sales & Office,951060.0,0.1542863405380024,0.19299005349213366,0.17363819701506797,-0.038703712954131275
+past_automation,Past automation,253,Insurance sales agents,Sales & Office,451660.0,0.7424759650020946,0.58103064119848,0.6617533031002872,0.16144532380361454
+past_automation,Past automation,254,Appraisers and assessors of real estate,Management & Business,429500.0,0.43210064892166183,0.39015919286329154,0.41112992089247663,0.0419414560583703
+past_automation,Past automation,255,"Securities, commodities, and financial services sales agents",Sales & Office,105200.0,0.5974219243766306,0.7732185395392719,0.6853202319579516,-0.17579661516264133
+past_automation,Past automation,256,Advertising sales agents,Sales & Office,104120.0,0.15384483666570348,0.4889674034474079,0.3214061200565557,-0.33512256678170443
+past_automation,Past automation,258,Sales engineers,Sales & Office,38900.0,0.11739244023163785,0.2944862254710344,0.20593933285133617,-0.17709378523939656
+past_automation,Past automation,274,"Sales representatives, wholesale and manufacturing",Sales & Office,1434260.0,0.2645920592793496,0.4661026359938746,0.36534734763661214,-0.201510576714525
+past_automation,Past automation,275,Counter and rental clerks,Sales & Office,3298580.0,0.2631681294662227,0.5300856530249022,0.3966268912455624,-0.2669175235586795
+past_automation,Past automation,276,Cashiers,Sales & Office,2129320.0,0.8565230768390809,0.44527466836360863,0.6508988726013446,0.4112484084754723
+past_automation,Past automation,277,"Door-to-door sales workers, news and street vendors, and related workers",Sales & Office,287280.0,0.09280310880639597,0.18771516400641294,0.14025913640640447,-0.09491205520001697
+past_automation,Past automation,283,"Models, demonstrators, and product promoters",Sales & Office,16720.0,0.11295968774219313,0.16049287388579114,0.13672628081399216,-0.047533186143598014
+past_automation,Past automation,303,First-line supervisors of office and administrative support workers,Sales & Office,802840.0,0.1813744503085132,0.28751640856615174,0.2344454294373325,-0.10614195825763853
+past_automation,Past automation,313,Secretaries and administrative assistants,Sales & Office,4230580.0,0.6982620113799369,0.7471301589028376,0.7226960851413873,-0.048868147522900696
+past_automation,Past automation,315,Word processors and typists,Sales & Office,785360.0,0.5236479985397411,1.0207536831277972,0.7722008408337692,-0.49710568458805615
+past_automation,Past automation,316,"Credit authorizers, checkers, and clerks",Sales & Office,156300.0,0.8640257557290593,0.7759557392398732,0.8199907474844664,0.08807001648918611
+past_automation,Past automation,317,"Hotel, motel, and resort desk clerks",Sales & Office,68660.0,1.0293904760731545,0.7540623803385651,0.8917264282058599,0.2753280957345894
+past_automation,Past automation,318,Travel agents,Sales & Office,101480.0,0.6734255623538073,0.6676491045596261,0.6705373334567167,0.005776457794181233
+past_automation,Past automation,319,Receptionists and information clerks,Sales & Office,675680.0,1.0235702485906037,0.6549865633917868,0.8392784059911954,0.3685836851988169
+past_automation,Past automation,326,Order clerks,Sales & Office,355040.0,0.7788524137017258,0.5729232044744905,0.6758878090881082,0.20592920922723523
+past_automation,Past automation,328,"Human resources assistants, except payroll and timekeeping",Sales & Office,79200.0,0.8558534487641648,0.49280243181102606,0.6743279402875954,0.36305101695313874
+past_automation,Past automation,329,Library technicians,"Education, Health & Creative",157720.0,0.5917203748575229,0.5585531938879946,0.5751367843727587,0.03316718096952831
+past_automation,Past automation,335,File clerks,Sales & Office,334040.0,0.5310595482348751,0.7948289651846063,0.6629442567097408,-0.2637694169497312
+past_automation,Past automation,336,Brokerage clerks,Sales & Office,153160.0,0.35212059247414035,0.6991808747101348,0.5256507335921375,-0.34706028223599444
+past_automation,Past automation,337,"Bookkeeping, accounting, and auditing clerks",Sales & Office,1797140.0,0.6087695232374212,1.1051748244766462,0.8569721738570336,-0.496405301239225
+past_automation,Past automation,338,Payroll and timekeeping clerks,Sales & Office,171520.0,0.8951007122092837,0.8781254497321432,0.8866130809707135,0.01697526247714043
+past_automation,Past automation,344,Billing and posting clerks ,Sales & Office,290020.0,0.9879243894830834,0.7803782395237425,0.8841513145034128,0.20754614995934084
+past_automation,Past automation,346,"Postal service mail sorters, processors, and processing machine operators",Sales & Office,7900.0,0.4797791266185249,0.3148398018617571,0.39730946424014096,0.1649393247567678
+past_automation,Past automation,347,Computer operators,STEM Professional,550340.0,0.3354011327405666,0.3484875656123939,0.34194434917648026,-0.013086432871827314
+past_automation,Past automation,348,"Switchboard operators, including answering service",Sales & Office,388120.0,0.9337413556568938,0.558873253677395,0.7463073046671443,0.3748681019794987
+past_automation,Past automation,354,Postal service clerks,Sales & Office,276200.0,0.9225381940828948,0.5212722952037073,0.7219052446433012,0.4012658988791875
+past_automation,Past automation,355,Postal service mail carriers,Sales & Office,263440.0,0.3228834272512354,0.20784699867035214,0.26536521296079374,0.11503642858088328
+past_automation,Past automation,356,"Mail clerks and mail machine operators, except postal service",Sales & Office,184740.0,0.6655325412990907,0.7415690798462716,0.7035508105726813,-0.07603653854718095
+past_automation,Past automation,357,Couriers and messengers,Sales & Office,92960.0,1.1972572504184886,0.674919757106583,0.9360885037625358,0.5223374933119056
+past_automation,Past automation,359,Dispatchers,Sales & Office,98620.0,0.9581637274652026,0.5736317486551853,0.765897738060194,0.3845319788100173
+past_automation,Past automation,364,Cargo and freight agents,Sales & Office,692360.0,0.9228518115964149,0.8153993462711681,0.8691255789337913,0.10745246532524688
+past_automation,Past automation,365,Procurement clerks,Sales & Office,645080.0,0.6485731631181716,0.7041600985011278,0.6763666308096496,-0.055586935382956226
+past_automation,Past automation,366,"Meter readers, utilities",Sales & Office,43200.0,1.264520607988909,0.5598746309675522,0.9121976194782306,0.7046459770213569
+past_automation,Past automation,368,"Weighers, measurers, checkers, and samplers, recordkeeping",Sales & Office,82100.0,1.119315007141461,0.5196167166399399,0.8194658618907006,0.5996982905015211
+past_automation,Past automation,373,"Transportation, storage, and distribution managers",Management & Business,382660.0,0.5130810606783429,0.5004558141791163,0.5067684374287296,0.012625246499226583
+past_automation,Past automation,375,"Claims adjusters, appraisers, examiners, and investigators",Management & Business,165760.0,0.5868330795824469,0.6054679261435042,0.5961505028629756,-0.018634846561057294
+past_automation,Past automation,376,Customer service representatives,Sales & Office,256440.0,0.75895940939927,0.8380241959704938,0.798491802684882,-0.07906478657122384
+past_automation,Past automation,377,"Eligibility interviewers, government programs",Sales & Office,24940.0,0.7535231314211999,0.47192330943071564,0.612723220425958,0.2815998219904842
+past_automation,Past automation,378,Bill and account collectors,Sales & Office,87720.0,0.5105035348062352,0.650692640960417,0.5805980878833262,-0.1401891061541818
+past_automation,Past automation,379,"Office clerks, general",Sales & Office,1808040.0,0.5257939987941234,0.4615267323929368,0.49366036559353,0.06426726640118657
+past_automation,Past automation,383,Tellers,Sales & Office,556620.0,0.9232337275138001,0.7882449317696509,0.8557393296417256,0.13498879574414913
+past_automation,Past automation,384,Proofreaders and copy markers,Sales & Office,29900.0,0.29635619339056785,0.4059469813859549,0.35115158738826135,-0.10959078799538707
+past_automation,Past automation,385,Data entry keyers,Sales & Office,416420.0,0.9977735269763163,0.3535582215819975,0.6756658742791568,0.6442153053943187
+past_automation,Past automation,386,Statistical assistants,Sales & Office,146180.0,1.090570246111012,0.6110201581401488,0.8507952021255806,0.4795500879708633
+past_automation,Past automation,387,Teacher assistants,"Education, Health & Creative",230640.0,0.029956781499651818,0.12011478563250103,0.07503578356607643,-0.0901580041328492
+past_automation,Past automation,389,"Court, municipal, and license clerks",Sales & Office,464520.0,0.8380152733714049,0.846389128489492,0.8422022009304485,-0.008373855118087081
+past_automation,Past automation,405,Maids and housekeeping cleaners,Service,1093400.0,0.669745121955166,0.48709097404182367,0.5784180479984948,0.18265414791334234
+past_automation,Past automation,408,Laundry and dry-cleaning workers,"Production, Transport & Farming",171560.0,0.32709304304593,0.8309974928226003,0.5790452679342651,-0.5039044497766703
+past_automation,Past automation,415,"First-line supervisors of protective service workers, all other",Service,22760.0,0.35053627058580544,0.7055271901205562,0.528031730353181,-0.35499091953475076
+past_automation,Past automation,417,First-line supervisors of fire fighting and prevention workers,Service,241500.0,0.14521586573090253,0.20529974053858738,0.17525780313474493,-0.060083874807684845
+past_automation,Past automation,418,First-line supervisors of police and detectives,Service,500880.0,0.3901175220890562,0.21394487297984724,0.3020311975344517,0.17617264910920896
+past_automation,Past automation,423,First-line supervisors of correctional officers,Service,150120.0,0.3590086919270748,0.33918465831327665,0.34909667512017567,0.019824033613798142
+past_automation,Past automation,425,Crossing guards,Service,38080.0,0.9581066713537055,0.23815885541492,0.5981327633843128,0.7199478159387855
+past_automation,Past automation,426,Private detectives and investigators,Service,539620.0,0.6003855029572791,0.7164366601920394,0.6584110815746593,-0.11605115723476034
+past_automation,Past automation,427,Animal control workers,Service,98320.0,0.11230227346972843,0.3128013259479761,0.21255179970885227,-0.20049905247824767
+past_automation,Past automation,433,First-line supervisors of food preparation and serving workers,Service,250940.0,0.35409838813314426,0.5918031641486547,0.4729507761408994,-0.2377047760155105
+past_automation,Past automation,434,Bartenders,Service,291740.0,0.6631827230431437,0.5882753357263201,0.625729029384732,0.07490738731682367
+past_automation,Past automation,435,Waiters and waitresses,Service,1804660.0,0.5766064076206533,0.5088810901320237,0.5427437488763385,0.06772531748862964
+past_automation,Past automation,436,Chefs and head cooks,Service,1527060.0,0.5557506063674051,0.4727149138550365,0.5142327601112208,0.08303569251236864
+past_automation,Past automation,439,Food preparation workers,Service,117760.0,0.45359710933613173,0.3878871702098454,0.42074213977298863,0.06570993912628631
+past_automation,Past automation,444,"Combined food preparation and serving workers, including fast food",Service,1382580.0,0.5952140534006846,0.38377699474041144,0.48949552407054797,0.21143705866027313
+past_automation,Past automation,445,Dental assistants,Service,175460.0,0.5487601546070358,0.6513486665039857,0.6000544105555109,-0.10258851189694995
+past_automation,Past automation,447,"Nursing, psychiatric, and home health aides",Service,1787580.0,0.3335925253280097,0.3158184169108185,0.3247054711194141,0.01777410841719118
+past_automation,Past automation,448,First-line supervisors of housekeeping and janitorial workers,Service,112340.0,0.10864475354039256,0.38512588590417307,0.2468853197222828,-0.2764811323637805
+past_automation,Past automation,450,"First-line supervisors of landscaping, lawn service, and groundskeeping workers",Service,20700.0,0.20955662682205525,0.33352941928792523,0.27154302305499023,-0.12397279246586998
+past_automation,Past automation,451,Grounds maintenance workers,Service,411000.0,0.18398673929018947,0.24401872358437543,0.21400273143728243,-0.060031984294185964
+past_automation,Past automation,453,Janitors and building cleaners,Service,2070360.0,0.33884014072830826,0.22434507214441962,0.28159260643636386,0.11449506858388864
+past_automation,Past automation,455,Pest control workers,Service,30940.0,0.1433161169417248,0.534783999686614,0.33905005831416946,-0.39146788274488925
+past_automation,Past automation,457,Barbers,Service,31880.0,0.1362278133427122,0.6661870518513839,0.40120743259704805,-0.5299592385086718
+past_automation,Past automation,458,"Hairdressers, hairstylists, and cosmetologists",Service,357900.0,0.04207129962589589,0.4400348107376048,0.24105305518175038,-0.3979635111117089
+past_automation,Past automation,459,First-line supervisors of gaming workers,Service,158240.0,0.2985503236235725,0.4985709906716013,0.3985606571475869,-0.20002066704802884
+past_automation,Past automation,461,Tour and travel guides,Service,29600.0,0.4062123094969421,0.4089168950485103,0.4075646022727262,-0.002704585551568217
+past_automation,Past automation,462,"Ushers, lobby attendants, and ticket takers",Service,29820.0,0.36262607628097915,0.3753725446783337,0.36899931047965645,-0.012746468397354549
+past_automation,Past automation,464,"Baggage porters, bellhops, and concierges",Service,21420.0,0.5325350394735516,0.47042959699662695,0.5014823182350894,0.06210544247692468
+past_automation,Past automation,466,Recreation and fitness workers,Service,62540.0,0.011068361169116926,0.09842684125010774,0.05474760120961234,-0.08735848008099081
+past_automation,Past automation,468,Childcare workers,Service,703400.0,0.05202394399839209,0.30864125810798804,0.18033260105319007,-0.25661731410959593
+past_automation,Past automation,469,Embalmers and funeral attendants,Service,197140.0,0.14245453732012134,0.3825963411646582,0.26252543924238975,-0.24014180384453684
+past_automation,Past automation,470,First-line supervisors of personal service workers,Service,25360.0,0.17713606974596904,0.23832341717838842,0.20772974346217873,-0.06118734743241938
+past_automation,Past automation,471,Flight attendants,"Production, Transport & Farming",69820.0,0.18677361452874705,0.40531153005935183,0.2960425722940494,-0.21853791553060478
+past_automation,Past automation,472,Animal trainers,Service,64700.0,0.3474035555886385,0.5390429127667066,0.4432232341776725,-0.19163935717806807
+past_automation,Past automation,473,"Farmers, ranchers, and other agricultural managers",Management & Business,220.0,0.2698619140594186,0.1732696265906726,0.2215657703250456,0.09659228746874601
+past_automation,Past automation,479,Miscellaneous agricultural workers ,"Production, Transport & Farming",1070620.0,0.5176887582682053,0.4557503685932719,0.48671956343073847,0.06193838967493337
+past_automation,Past automation,488,"Graders and sorters, agricultural products","Production, Transport & Farming",28800.0,1.1817204467858553,0.8182795532141446,1.0,0.3634408935717107
+past_automation,Past automation,489,Agricultural inspectors,"Production, Transport & Farming",1240.0,0.25057134723591434,0.17224901420938457,0.21141018072264944,0.07832233302652977
+past_automation,Past automation,496,"First-line supervisors of farming, fishing, and forestry workers","Production, Transport & Farming",117440.0,0.22059099604856464,0.15624845517562114,0.1884197256120929,0.0643425408729435
+past_automation,Past automation,498,Fishers and related fishing workers,"Production, Transport & Farming",29500.0,0.6051648752832068,0.20752167832419802,0.4063432768037024,0.39764319695900885
+past_automation,Past automation,503,"First-line supervisors of mechanics, installers, and repairers","Construction, Repair & Install",151620.0,0.3995867800352236,0.4315455450306994,0.41556616253296147,-0.03195876499547584
+past_automation,Past automation,505,Automotive service technicians and mechanics,"Construction, Repair & Install",795220.0,0.3953979709701528,0.27960147501545307,0.3374997229928029,0.11579649595469971
+past_automation,Past automation,507,Bus and truck mechanics and diesel engine specialists,"Construction, Repair & Install",145040.0,0.17878549594691004,0.1565405472961962,0.16766302162155308,0.02224494865071383
+past_automation,Past automation,508,Aircraft mechanics and service technicians,"Construction, Repair & Install",108980.0,0.16641028026416926,0.3016134966968694,0.23401188848051926,-0.1352032164327001
+past_automation,Past automation,509,Small engine mechanics,"Construction, Repair & Install",30220.0,0.32166012057406396,0.489974215242842,0.40581716790845296,-0.16831409466877806
+past_automation,Past automation,514,Automotive body and related repairers,"Construction, Repair & Install",165740.0,0.13740073519264936,0.08912890064198763,0.1132648179173185,0.04827183455066174
+past_automation,Past automation,516,Heavy vehicle and mobile equipment service technicians and mechanics,"Construction, Repair & Install",194840.0,0.2775070899101569,0.3902074374623707,0.3338572636862639,-0.11270034755221381
+past_automation,Past automation,518,Industrial and refractory machinery mechanics,"Construction, Repair & Install",484200.0,0.24637424527312735,0.4979738430782803,0.3721740441757039,-0.25159959780515295
+past_automation,Past automation,519,"Maintenance workers, machinery","Construction, Repair & Install",46800.0,0.4473887975678672,0.4402115293763106,0.44380016347208884,0.007177268191556618
+past_automation,Past automation,523,"Electrical and electronics repairers, industrial and utility","Construction, Repair & Install",136580.0,0.32799634058552274,0.31894131812770876,0.32346882935661575,0.009055022457813977
+past_automation,Past automation,525,"Computer, automated teller, and office machine repairers","Construction, Repair & Install",46320.0,0.42360424398429397,0.47333603353802156,0.4484701387611578,-0.04973178955372759
+past_automation,Past automation,526,Home appliance repairers,"Construction, Repair & Install",64680.0,0.1392982714557503,0.40245403171838123,0.2708761515870658,-0.26315576026263093
+past_automation,Past automation,527,Radio and telecommunications equipment installers and repairers,"Construction, Repair & Install",320440.0,0.4502108276021377,0.2132564420890664,0.33173363484560203,0.2369543855130713
+past_automation,Past automation,533,Avionics technicians,"Construction, Repair & Install",65680.0,0.34060878208209966,0.3086211363478386,0.32461495921496913,0.03198764573426105
+past_automation,Past automation,534,"Heating, air conditioning, and refrigeration mechanics and installers","Construction, Repair & Install",125780.0,0.15325000457336546,0.26993553361635514,0.2115927690948603,-0.11668552904298968
+past_automation,Past automation,535,Precision instrument and equipment repairers,"Construction, Repair & Install",52080.0,0.6603287010368397,0.37894447851988766,0.5196365897783637,0.28138422251695205
+past_automation,Past automation,536,Locksmiths and safe repairers,"Construction, Repair & Install",12680.0,0.3563964110463713,0.6535513064601353,0.5049738587532532,-0.29715489541376394
+past_automation,Past automation,539,Control and valve installers and repairers,"Construction, Repair & Install",28540.0,0.20741461542636924,0.4443836220346494,0.3258991187305093,-0.23696900660828013
+past_automation,Past automation,543,Elevator installers and repairers,"Construction, Repair & Install",20060.0,0.0919202312541374,0.4470706489030074,0.26949544007857246,-0.35515041764887
+past_automation,Past automation,544,Millwrights,"Construction, Repair & Install",135360.0,0.17898020916188398,0.16792684595571777,0.1734535275588009,0.011053363206166206
+past_automation,Past automation,549,"Maintenance and repair workers, general","Construction, Repair & Install",524840.0,0.23998132683738288,0.5147055710760042,0.37734344895669353,-0.27472424423862135
+past_automation,Past automation,558,First-line supervisors of construction trades and extraction workers,"Construction, Repair & Install",547580.0,0.3028420762138121,0.3148679683579499,0.308855022285881,-0.012025892144137795
+past_automation,Past automation,563,"Brickmasons, blockmasons, and stonemasons","Construction, Repair & Install",248160.0,0.14200789398598568,0.08991197180304396,0.11595993289451481,0.05209592218294172
+past_automation,Past automation,567,Carpenters,"Construction, Repair & Install",1010920.0,0.3851955055767911,0.19343091077235847,0.2893132081745748,0.19176459480443264
+past_automation,Past automation,573,"Drywall installers, ceiling tile installers, and tapers","Construction, Repair & Install",81160.0,0.17002172216363148,0.007084238423484651,0.08855298029355806,0.16293748374014683
+past_automation,Past automation,575,Electricians,"Construction, Repair & Install",581220.0,0.1121024265007297,0.0793821268866369,0.09574227669368329,0.0327202996140928
+past_automation,Past automation,577,"Electric motor, power tool, and related repairers","Construction, Repair & Install",103300.0,0.20491218051883028,0.1059455085905412,0.15542884455468575,0.09896667192828909
+past_automation,Past automation,579,"Painters, construction and maintenance","Construction, Repair & Install",323380.0,0.02833371008271177,0.02346342906275309,0.02589856957273243,0.004870281019958681
+past_automation,Past automation,584,Plasterers and stucco masons,"Construction, Repair & Install",22620.0,0.29010104277016413,0.19464388194859628,0.24237246235938026,0.09545716082156785
+past_automation,Past automation,585,"Pipelayers, plumbers, pipefitters, and steamfitters","Construction, Repair & Install",435160.0,0.3269717186923739,0.15952570091959975,0.24324870980598684,0.16744601777277415
+past_automation,Past automation,588,"Cement masons, concrete finishers, and terrazzo workers","Construction, Repair & Install",67160.0,0.1516415861929341,0.10374304740939676,0.1276923168011654,0.04789853878353735
+past_automation,Past automation,589,Glaziers,"Construction, Repair & Install",29540.0,0.48158641667298707,0.18649102960919056,0.33403872314108884,0.2950953870637965
+past_automation,Past automation,593,Insulation workers,"Construction, Repair & Install",54960.0,0.11642532113889596,0.1303641089401297,0.12339471503951283,-0.01393878780123374
+past_automation,Past automation,595,Roofers,"Construction, Repair & Install",108060.0,0.037564088717216136,0.05122375734164224,0.044393923029429176,-0.013659668624426101
+past_automation,Past automation,597,Reinforcing iron and rebar workers,"Construction, Repair & Install",89700.0,0.3999065768248898,0.2365999664341628,0.3182532716295263,0.16330661039072697
+past_automation,Past automation,598,"Earth drillers, except oil and gas","Construction, Repair & Install",19660.0,0.8851666307852705,0.5877580172048482,0.7364623239950593,0.29740861358042225
+past_automation,Past automation,599,"Paving, surfacing, and tamping equipment operators","Construction, Repair & Install",252560.0,0.3966355728233054,0.24850172912637908,0.3225686509748422,0.14813384369692634
+past_automation,Past automation,614,"Derrick, rotary drill, and service unit operators, oil, gas, and mining","Construction, Repair & Install",74340.0,0.551773018920477,0.44137259210937657,0.4965728055149268,0.11040042681110046
+past_automation,Past automation,615,"Explosives workers, ordnance handling experts, and blasters","Construction, Repair & Install",10880.0,0.19887503601089096,0.14228556041390586,0.1705802982123984,0.0565894755969851
+past_automation,Past automation,616,Mining machine operators,"Construction, Repair & Install",92280.0,0.4431703758834102,0.24052673874754057,0.34184855731547537,0.2026436371358696
+past_automation,Past automation,617,Other extraction workers,"Construction, Repair & Install",51960.0,0.5565281976220429,0.30592623887544035,0.4312272182487416,0.2506019587466025
+past_automation,Past automation,628,First-line supervisors of production and operating workers,"Production, Transport & Farming",1917860.0,0.35553149172851634,0.4141302181732992,0.38483085495090774,-0.05859872644478287
+past_automation,Past automation,634,Tool and die makers,"Production, Transport & Farming",193400.0,0.4602389151879567,0.5226800251999046,0.49145947019393066,-0.062441110011947965
+past_automation,Past automation,637,Machinists,"Production, Transport & Farming",519260.0,0.8998411783584086,0.4163710562795245,0.6581061173189666,0.4834701220788841
+past_automation,Past automation,643,Boilermakers,"Construction, Repair & Install",37500.0,0.48907821757615344,0.24527649015591735,0.36717735386603534,0.2438017274202361
+past_automation,Past automation,649,Etchers and engravers,"Production, Transport & Farming",13740.0,0.6506756115586178,0.514420264729022,0.5825479381438199,0.13625534682959572
+past_automation,Past automation,653,Sheet metal workers,"Construction, Repair & Install",152820.0,0.5944887214210893,0.3741979032249388,0.48434331232301403,0.22029081819615054
+past_automation,Past automation,657,Cabinetmakers and bench carpenters,"Production, Transport & Farming",54160.0,0.8008023633214574,0.45297223179043905,0.6268872975559482,0.3478301315310183
+past_automation,Past automation,658,Furniture finishers,"Production, Transport & Farming",31140.0,0.47960331101048237,0.12035347159022114,0.2999783913003518,0.35924983942026123
+past_automation,Past automation,666,"Tailors, dressmakers, and sewers","Production, Transport & Farming",129740.0,0.1802256675076153,0.24170577565816612,0.21096572158289076,-0.06148010815055083
+past_automation,Past automation,668,Upholsterers,"Production, Transport & Farming",44360.0,0.17749084136200297,0.19460808932532753,0.18604946534366526,-0.01711724796332456
+past_automation,Past automation,669,Shoe and leather workers and repairers,"Production, Transport & Farming",27560.0,0.22676590501128305,0.1809743332186786,0.20387011911498085,0.04579157179260446
+past_automation,Past automation,675,"Molders, shapers, and casters, except metal and plastic","Production, Transport & Farming",99340.0,0.6267295783357174,0.5578951620629151,0.5923123701993163,0.06883441627280229
+past_automation,Past automation,677,"Opticians, dispensing","Education, Health & Creative",43840.0,0.5039905850342429,0.5757412511387291,0.5398659180864859,-0.07175066610448622
+past_automation,Past automation,678,Health practitioner support technologists and technicians,"Education, Health & Creative",38520.0,0.5684711380004113,0.5036741538686462,0.5360726459345289,0.06479698413176505
+past_automation,Past automation,679,Print binding and finishing workers,"Production, Transport & Farming",31460.0,0.8562297301703364,1.05684842140777,0.9565390757890534,-0.2006186912374336
+past_automation,Past automation,684,"Model makers and patternmakers, metal and plastic","Production, Transport & Farming",93580.0,0.6765677721487792,0.5483213929301313,0.6124445825394552,0.1282463792186479
+past_automation,Past automation,686,"Butchers and other meat, poultry, and fish processing workers","Production, Transport & Farming",275540.0,0.8102096554070238,0.6499311532369734,0.7300704043219985,0.16027850217005046
+past_automation,Past automation,687,Bakers,"Production, Transport & Farming",106960.0,1.09600170828134,0.7623072985059381,0.9291545033936389,0.3336944097754019
+past_automation,Past automation,688,Food batchmakers,"Production, Transport & Farming",27840.0,0.7198688338402722,0.8699692698564815,0.7949190518483769,-0.15010043601620926
+past_automation,Past automation,694,Water and wastewater treatment plant and system operators,"Production, Transport & Farming",32640.0,1.0262810561441058,0.7150596185088072,0.8706703373264565,0.31122143763529864
+past_automation,Past automation,695,"Power plant operators, distributors, and dispatchers","Production, Transport & Farming",27520.0,0.9923725760834657,0.5626067111225134,0.7774896436029896,0.42976586496095237
+past_automation,Past automation,696,Stationary engineers and boiler operators,"Production, Transport & Farming",129340.0,1.0759156974876043,0.5002942776307331,0.7881049875591688,0.5756214198568712
+past_automation,Past automation,699,Miscellaneous plant and system operators,"Production, Transport & Farming",52060.0,0.9983315385931945,0.5482974562829012,0.7733144974380476,0.4500340823102933
+past_automation,Past automation,703,"Lathe and turning machine tool setters, operators, and tenders, metal and plastic","Production, Transport & Farming",198460.0,0.7549937392694611,0.6678339562692183,0.7114138477693398,0.08715978300024285
+past_automation,Past automation,706,"Cutting, punching, and press machine setters, operators, and tenders, metal and plastic","Production, Transport & Farming",182580.0,0.9320793646314579,0.7243040137403569,0.8281916891859075,0.207775350891101
+past_automation,Past automation,719,"Molders and molding machine setters, operators, and tenders, metal and plastic","Production, Transport & Farming",162960.0,0.8659358396178374,0.6022544345862778,0.7340951371020575,0.26368140503155957
+past_automation,Past automation,727,"Sawing machine setters, operators, and tenders, wood","Production, Transport & Farming",103520.0,0.9101767965163642,0.7069980461378141,0.8085874213270889,0.20317875037855004
+past_automation,Past automation,729,"Woodworking machine setters, operators, and tenders, except sawing","Production, Transport & Farming",13980.0,0.5985778813310388,0.6280313158747663,0.6133045986029027,-0.029453434543727508
+past_automation,Past automation,733,"Woodworkers, all other","Production, Transport & Farming",36220.0,0.5955430899031945,0.6219230612807146,0.6087330755919546,-0.02637997137752013
+past_automation,Past automation,736,Prepress technicians and workers,"Production, Transport & Farming",428840.0,1.0686796828142728,0.6981725582325947,0.8834261205234339,0.3705071245816781
+past_automation,Past automation,744,Sewing machine operators,"Production, Transport & Farming",944840.0,0.469762420072416,0.42597059697667283,0.44786650852454435,0.04379182309574314
+past_automation,Past automation,747,"Pressers, textile, garment, and related materials","Production, Transport & Farming",105800.0,0.23765303818854525,0.3154914674709612,0.27657225282975323,-0.07783842928241594
+past_automation,Past automation,749,"Textile knitting and weaving machine setters, operators, and tenders","Production, Transport & Farming",343400.0,0.7807070419753449,0.6207976822906749,0.70075236213301,0.15990935968467002
+past_automation,Past automation,753,Adhesive bonding machine operators and tenders,"Production, Transport & Farming",38420.0,0.8196991210802289,0.8350472434846014,0.8273731822824152,-0.015348122404372444
+past_automation,Past automation,754,Packaging and filling machine operators and tenders,"Production, Transport & Farming",129760.0,0.8709615981086982,0.9317595478458427,0.9013605729772702,-0.060797949737144474
+past_automation,Past automation,755,"Extruding and drawing machine setters, operators, and tenders, metal and plastic","Production, Transport & Farming",50320.0,0.7754145945031831,0.6160870587190156,0.6957508266110994,0.15932753578416747
+past_automation,Past automation,756,"Crushing, grinding, polishing, mixing, and blending workers","Production, Transport & Farming",113280.0,0.9515613567310799,0.8254682963781136,0.8885148265545968,0.1260930603529663
+past_automation,Past automation,757,"Chemical processing machine setters, operators, and tenders","Production, Transport & Farming",73260.0,0.818654954294697,0.5333424574867397,0.6759987058907184,0.28531249680795734
+past_automation,Past automation,763,"Food and tobacco roasting, baking, and drying machine operators and tenders","Production, Transport & Farming",7180.0,0.9565507443478771,0.8158810181503805,0.8862158812491289,0.14066972619749663
+past_automation,Past automation,765,"Paper goods machine setters, operators, and tenders","Production, Transport & Farming",35500.0,1.0368310828120633,0.7487325905852321,0.8927818366986477,0.28809849222683115
+past_automation,Past automation,766,"Metal furnace operators, tenders, pourers, and casters","Production, Transport & Farming",154960.0,0.940764061290722,0.7497350461245388,0.8452495537076304,0.1910290151661832
+past_automation,Past automation,769,Food cooking machine operators and tenders,"Production, Transport & Farming",265320.0,0.8760074733487652,0.8196576151491416,0.8478325442489533,0.05634985819962357
+past_automation,Past automation,774,Photographic process workers and processing machine operators,"Production, Transport & Farming",93920.0,0.6973914950736996,0.8739466267232989,0.7856690608984991,-0.17655513164959935
+past_automation,Past automation,779,"Forging machine setters, operators, and tenders, metal and plastic","Production, Transport & Farming",2961980.0,0.9110344306454692,0.6705989841046595,0.7908167073750643,0.24043544654080973
+past_automation,Past automation,783,"Welding, soldering, and brazing workers","Production, Transport & Farming",792160.0,0.7204384015536409,0.48778711656788565,0.6041127590607633,0.23265128498575527
+past_automation,Past automation,785,"Aircraft structure, surfaces, rigging, and systems assemblers","Production, Transport & Farming",1904400.0,0.5007322277158315,0.4511221194351676,0.4759271735754996,0.04961010828066387
+past_automation,Past automation,789,Painting workers,"Production, Transport & Farming",33640.0,0.8443699699351825,0.41970996670608224,0.6320399683206324,0.4246600032291003
+past_automation,Past automation,799,"Inspectors, testers, sorters, samplers, and weighers","Production, Transport & Farming",1046920.0,0.8253870017853352,0.6788510679991128,0.7521190348922239,0.14653593378622243
+past_automation,Past automation,803,Supervisors of transportation and material moving workers,"Production, Transport & Farming",30640.0,0.4574825844066372,0.44501013791431004,0.4512463611604736,0.01247244649232715
+past_automation,Past automation,804,Driver/sales workers and truck drivers,"Production, Transport & Farming",2906160.0,0.571916042627663,0.5479323210289644,0.5599241818283138,0.02398372159869866
+past_automation,Past automation,808,Bus drivers,"Production, Transport & Farming",388220.0,0.3628328663525698,0.48261922432180127,0.42272604533718555,-0.11978635796923148
+past_automation,Past automation,809,"Ambulance drivers and attendants, except emergency medical technicians","Production, Transport & Farming",158260.0,0.8594450709484446,0.506005555658901,0.682725313303673,0.35343951528954354
+past_automation,Past automation,813,Parking lot attendants,"Production, Transport & Farming",35620.0,0.777111898451433,0.31971723908519845,0.5484145687683157,0.4573946593662346
+past_automation,Past automation,823,Railroad conductors and yardmasters,"Production, Transport & Farming",48740.0,0.13030469869842168,0.3273567274779178,0.2288307130881697,-0.1970520287794961
+past_automation,Past automation,824,Locomotive engineers and operators,"Production, Transport & Farming",84960.0,0.6737956028980722,0.18204979311881989,0.427922698008446,0.4917458097792523
+past_automation,Past automation,829,Sailors and marine oilers,"Production, Transport & Farming",76820.0,0.33030435013645393,0.33927844988610645,0.3347914000112802,-0.00897409974965252
+past_automation,Past automation,834,"Railroad brake, signal, and switch operators","Production, Transport & Farming",88260.0,0.23673029957550618,0.28747271110034717,0.2621015053379267,-0.05074241152484099
+past_automation,Past automation,844,Operating engineers and other construction equipment operators,"Construction, Repair & Install",227220.0,0.4046608592737069,0.13578960006067664,0.2702252296671918,0.26887125921303023
+past_automation,Past automation,848,Crane and tower operators,"Production, Transport & Farming",167040.0,1.1551699427361908,0.3300696301320042,0.7426197864340974,0.8251003126041866
+past_automation,Past automation,859,"Dredge, excavating, and loading machine operators","Production, Transport & Farming",339900.0,0.6404565061554169,0.321717370714599,0.481086938435008,0.31873913544081794
+past_automation,Past automation,865,"Helpers—installation, maintenance, and repair workers ","Construction, Repair & Install",139680.0,0.21143267856803677,0.4842869352861032,0.34785980692706997,-0.27285425671806646
+past_automation,Past automation,866,"Helpers, construction trades","Construction, Repair & Install",13360.0,0.07035096766282638,0.10548044617971886,0.0879157069212726,-0.03512947851689248
+past_automation,Past automation,869,Construction laborers,"Construction, Repair & Install",936720.0,0.20130848579549981,0.46513593464460506,0.33322221022005244,-0.26382744884910525
+past_automation,Past automation,873,Helpers—production workers,"Production, Transport & Farming",125100.0,0.8449081234623195,0.7984642536732334,0.8216861885677762,0.0464438697890861
+past_automation,Past automation,875,Refuse and recyclable material collectors,"Production, Transport & Farming",69620.0,0.6910364597236034,0.3282211852796366,0.5096288225016199,0.3628152744439668
+past_automation,Past automation,878,Machine feeders and offbearers,"Production, Transport & Farming",119160.0,0.82035382091235,0.7834596122507929,0.8019067165815715,0.036894208661557126
+past_automation,Past automation,887,Automotive and watercraft service attendants   ,"Production, Transport & Farming",499440.0,0.5891299904992869,0.3473639858239795,0.46824698816163324,0.24176600467530746
+past_automation,Past automation,888,"Packers and packagers, hand","Production, Transport & Farming",677360.0,1.1903671536798637,0.7599365660119698,0.9751518598459166,0.4304305876678939
+past_automation,Past automation,889,Rail-track laying and maintenance equipment operators,"Production, Transport & Farming",2751660.0,0.7674313337476402,0.3674298239425262,0.5674305788450831,0.40000150980511395
+current_ai,Current AI,4,Chief executives,Management & Business,45080.0,0.06436093013114821,0.12676047949224098,0.0955607048116946,-0.062399549361092765
+current_ai,Current AI,7,Financial managers,Management & Business,395280.0,0.1737931717088722,0.2177709710018947,0.19578207135538342,-0.04397779929302248
+current_ai,Current AI,8,Compensation and benefits managers,Management & Business,203480.0,0.39408007331773476,0.20899023069310277,0.30153515200541875,0.185089842624632
+current_ai,Current AI,13,Advertising and promotions managers,Management & Business,748760.0,0.13041238010187678,0.08489411460750192,0.10765324735468935,0.04551826549437486
+current_ai,Current AI,14,Education administrators,Management & Business,384940.0,0.015074943303581195,0.04358679474812236,0.029330869025851775,-0.028511851444541166
+current_ai,Current AI,15,Medical and health services managers,Management & Business,106440.0,0.009988860220570014,0.09834521110806646,0.05416703566431823,-0.08835635088749645
+current_ai,Current AI,18,"Property, real estate, and community association managers",Management & Business,153240.0,0.03170935302999537,0.04797934286540578,0.03984434794770057,-0.016269989835410413
+current_ai,Current AI,19,"Morticians, undertakers, and funeral directors",Service,22440.0,0.06558037891013661,0.05961852628182856,0.06259945259598258,0.005961852628308055
+current_ai,Current AI,22,General and operations managers,Management & Business,4435960.0,0.09343578205463873,0.2464346570407334,0.16993521954768603,-0.15299887498609466
+current_ai,Current AI,23,Accountants and auditors,Management & Business,906860.0,0.12092239796480382,0.38274362872543477,0.25183301334511926,-0.26182123076063096
+current_ai,Current AI,24,Insurance underwriters,Management & Business,18400.0,0.0,0.43441529004876683,0.21720764502438342,-0.43441529004876683
+current_ai,Current AI,25,Budget analysts,Management & Business,383880.0,0.24319536601836925,0.2026616885816759,0.22292852730002255,0.04053367743669334
+current_ai,Current AI,26,Management analysts,Management & Business,73620.0,0.03079823880593564,0.08772869729254572,0.05926346804924068,-0.056930458486610075
+current_ai,Current AI,27,Human resources workers,Management & Business,411780.0,0.3756345861155638,0.16609432478667346,0.27086445545111865,0.2095402613288903
+current_ai,Current AI,28,"Buyers and purchasing agents, farm products",Management & Business,13400.0,0.06255360343528982,0.0,0.03127680171764491,0.06255360343528982
+current_ai,Current AI,29,"Wholesale and retail buyers, except farm products",Management & Business,148220.0,0.6199159189743801,0.09769842350493549,0.3588071712396578,0.5222174954694446
+current_ai,Current AI,33,Purchasing managers,Management & Business,260680.0,0.07090102743891259,0.04750814015899807,0.059204583798955324,0.023392887279914523
+current_ai,Current AI,34,"Agents and business managers of artists, performers, and athletes",Management & Business,17160.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,35,Construction and building inspectors,"Construction, Repair & Install",48560.0,0.057202492674769796,0.13476122158149553,0.09598185712813265,-0.07755872890672574
+current_ai,Current AI,36,Compliance officers,Management & Business,155860.0,0.21794818046322031,0.13819300759866582,0.17807059403094308,0.0797551728645545
+current_ai,Current AI,37,"Business operations specialists, all other",Management & Business,30840.0,0.15302900000680442,0.34596650317269084,0.2494977515897476,-0.19293750316588643
+current_ai,Current AI,43,"Architects, except naval",STEM Professional,67240.0,0.014828637966273407,0.015959335264567266,0.01539398661542034,-0.0011306972982938583
+current_ai,Current AI,44,Aerospace engineers,STEM Professional,86500.0,0.0052924522931093515,0.03440093990531002,0.019846696099209686,-0.029108487612200667
+current_ai,Current AI,45,Materials engineers,STEM Professional,24340.0,0.005513551921470867,0.12511909445241187,0.06531632318694136,-0.11960554253094101
+current_ai,Current AI,47,Petroleum engineers,STEM Professional,32500.0,0.015109514939129967,0.11067365865468956,0.06289158679690977,-0.09556414371555959
+current_ai,Current AI,48,Chemical engineers,STEM Professional,58400.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,53,Civil engineers,STEM Professional,192280.0,0.007283069697186555,0.03937884132324187,0.023330955510214208,-0.032095771626055314
+current_ai,Current AI,55,Computer hardware engineers,STEM Professional,318920.0,0.11767481148204757,0.16156225021475426,0.13961853084840092,-0.04388743873270669
+current_ai,Current AI,56,"Industrial engineers, including health and safety",STEM Professional,195060.0,0.08102932876245014,0.08905013577276533,0.08503973226760773,-0.008020807010315184
+current_ai,Current AI,57,Mechanical engineers,STEM Professional,196160.0,0.005784469043171439,0.08121816113125228,0.04350131508721186,-0.07543369208808084
+current_ai,Current AI,59,Biomedical engineers,STEM Professional,262640.0,0.08428430297808019,0.1073069859895186,0.0957956444837994,-0.023022683011438408
+current_ai,Current AI,64,"Computer occupations, all other",STEM Professional,198580.0,0.28897938025769876,0.2907204457031536,0.28984991298042617,-0.0017410654454548258
+current_ai,Current AI,65,Logisticians,Management & Business,81180.0,0.06945020115821526,0.10058286001710122,0.08501653058765823,-0.031132658858885956
+current_ai,Current AI,66,Actuaries,STEM Professional,9880.0,0.0,0.0017820895802944834,0.0008910447901472417,-0.0017820895802944834
+current_ai,Current AI,68,Miscellaneous mathematical science occupations,STEM Professional,37020.0,0.326171317954383,0.2578448175546768,0.2920080677545299,0.06832650039970617
+current_ai,Current AI,69,Astronomers and physicists,STEM Professional,21780.0,0.018707070745927503,0.07459518024657524,0.04665112549625136,-0.05588810950064774
+current_ai,Current AI,73,Chemists and materials scientists,STEM Professional,101980.0,0.06498504681998832,0.061047206579619206,0.06301612669980376,0.0039378402403691115
+current_ai,Current AI,74,Atmospheric and space scientists,STEM Professional,8440.0,0.87492010138966,0.14279647619864025,0.5088582887941503,0.7321236251910198
+current_ai,Current AI,75,Environmental scientists and geoscientists,STEM Professional,41560.0,0.09723387628238259,0.14480848799618043,0.1210211821392815,-0.04757461171379784
+current_ai,Current AI,76,"Physical scientists, all other",STEM Professional,8880.0,0.15064411358873334,0.15213000310272276,0.15138705834572805,-0.0014858895139894246
+current_ai,Current AI,77,Agricultural and food scientists,STEM Professional,23100.0,0.017788096515922325,0.04104307759252224,0.029415587054222283,-0.02325498107659991
+current_ai,Current AI,78,Biological scientists,STEM Professional,46660.0,0.08788991741525551,0.134826403735979,0.11135816057561725,-0.0469364863207235
+current_ai,Current AI,79,Conservation scientists and foresters,STEM Professional,36020.0,0.08776794792002561,0.14511326688015255,0.11644060740008907,-0.05734531896012694
+current_ai,Current AI,83,Medical scientists,STEM Professional,18680.0,0.05128477906242219,0.04006032367904083,0.04567255137073152,0.011224455383381356
+current_ai,Current AI,84,Physicians and surgeons,"Education, Health & Creative",211980.0,0.11748200285649585,0.1811692298962951,0.1493256163763955,-0.06368722703979926
+current_ai,Current AI,85,Dentists,"Education, Health & Creative",22560.0,0.20871492814266507,0.03670279560437035,0.12270886187351773,0.17201213253829473
+current_ai,Current AI,86,Veterinarians,"Education, Health & Creative",15320.0,0.09346301176359116,0.05173778399299704,0.07260039787829412,0.04172522777059412
+current_ai,Current AI,87,Optometrists,"Education, Health & Creative",5820.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,88,Podiatrists,"Education, Health & Creative",1120.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,89,Chiropractors,"Education, Health & Creative",3800.0,0.21162887545757522,0.33549933498621,0.2735641052218926,-0.12387045952863476
+current_ai,Current AI,95,Registered nurses,"Education, Health & Creative",1316820.0,0.07094620342427499,0.10447617669733678,0.08771119006080587,-0.033529973273061786
+current_ai,Current AI,96,Pharmacists,"Education, Health & Creative",113740.0,0.16336991890206418,0.03435132554931077,0.09886062222568746,0.1290185933527534
+current_ai,Current AI,97,Dietitians and nutritionists,"Education, Health & Creative",65860.0,0.21689796100883932,0.021867430773631166,0.11938269589123526,0.19503053023520817
+current_ai,Current AI,98,Respiratory therapists,"Education, Health & Creative",51500.0,0.011690427557377248,0.018996944780768715,0.015343686169072982,-0.007306517223391467
+current_ai,Current AI,99,Occupational therapists,"Education, Health & Creative",17460.0,0.07936115641859712,0.25220854543001714,0.16578485092430714,-0.17284738901142002
+current_ai,Current AI,103,Physical therapists,"Education, Health & Creative",40920.0,0.22825414895754026,0.205836929013351,0.21704553898544565,0.02241721994418927
+current_ai,Current AI,104,Speech-language pathologists,"Education, Health & Creative",41080.0,0.034987861489102254,0.37467639354754106,0.20483212751832167,-0.3396885320584388
+current_ai,Current AI,105,Radiation therapists,"Education, Health & Creative",42740.0,0.07376226103279263,0.10143629334089603,0.08759927718684435,-0.027674032308103405
+current_ai,Current AI,106,Physician assistants,"Education, Health & Creative",29440.0,0.18154586909339834,0.19271580250544632,0.18713083579942233,-0.011169933412047972
+current_ai,Current AI,154,Postsecondary teachers,"Education, Health & Creative",650420.0,0.28291774567455863,0.06921870970381766,0.17606822768918812,0.21369903597074097
+current_ai,Current AI,155,Preschool and kindergarten teachers,"Education, Health & Creative",193920.0,0.018537496068982428,0.02186091552257031,0.020199205795776366,-0.0033234194535878836
+current_ai,Current AI,156,Elementary and middle school teachers,"Education, Health & Creative",2431280.0,0.25730478052733463,0.10193955743359935,0.17962216898046698,0.1553652230937353
+current_ai,Current AI,157,Secondary school teachers,"Education, Health & Creative",885680.0,0.2202808491272323,0.08396688015528025,0.1521238646412563,0.13631396897195205
+current_ai,Current AI,158,Special education teachers,"Education, Health & Creative",29780.0,0.09282300584088045,0.07523251963882069,0.08402776273985056,0.01759048620205976
+current_ai,Current AI,159,Other teachers and instructors,"Education, Health & Creative",261900.0,0.2989196692573799,0.14041888328267826,0.21966927627002908,0.15850078597470163
+current_ai,Current AI,163,Counselors,"Education, Health & Creative",203880.0,0.04902451853279659,0.26409970898183754,0.15656211375731707,-0.21507519044904094
+current_ai,Current AI,164,Librarians,"Education, Health & Creative",190320.0,0.2741912435651003,0.09535838809494934,0.18477481583002475,0.17883285547015093
+current_ai,Current AI,165,"Archivists, curators, and museum technicians","Education, Health & Creative",14800.0,0.15573832674225138,0.20358601266655946,0.1796621697044054,-0.047847685924308075
+current_ai,Current AI,166,Market research analysts and marketing specialists,Management & Business,94980.0,0.40503375946509196,0.20263022795067684,0.3038319937078844,0.20240353151441512
+current_ai,Current AI,167,Psychologists,STEM Professional,78140.0,0.07651901180723876,0.22335232748469705,0.14993566964596794,-0.14683331567745828
+current_ai,Current AI,169,Miscellaneous social scientists and related workers,STEM Professional,15440.0,0.1179111639736965,0.12871472777970358,0.12331294587670004,-0.010803563806007083
+current_ai,Current AI,173,Urban and regional planners,STEM Professional,11960.0,0.06421168801137107,0.4099611478812351,0.23708641794630309,-0.34574945986986405
+current_ai,Current AI,174,Social workers,"Education, Health & Creative",465860.0,0.10187469763175973,0.255654904869617,0.17876480125068833,-0.1537802072378573
+current_ai,Current AI,176,Clergy,"Education, Health & Creative",241880.0,0.08295394720639813,0.06413307183145676,0.07354350951892746,0.01882087537494137
+current_ai,Current AI,177,"Miscellaneous community and social service specialists, including health educators and community health workers","Education, Health & Creative",60900.0,0.1656520303220616,0.1994219077216999,0.18253696902188074,-0.0337698773996383
+current_ai,Current AI,178,Lawyers,"Education, Health & Creative",291980.0,0.09494804162452497,0.0750484986607916,0.08499827014265827,0.019899542963733377
+current_ai,Current AI,183,Writers and authors,"Education, Health & Creative",11960.0,0.7333452178820922,0.20725088572526223,0.47029805180367723,0.5260943321568299
+current_ai,Current AI,184,Technical writers,"Education, Health & Creative",46680.0,0.7931512773517166,0.060433323108795844,0.42679230023025627,0.7327179542429207
+current_ai,Current AI,185,Designers,"Education, Health & Creative",278200.0,0.5177031350971455,0.2242362734364087,0.3709697042667771,0.29346686166073677
+current_ai,Current AI,186,"Musicians, singers, and related workers","Education, Health & Creative",87840.0,0.09087538528455309,0.08376612603058065,0.08732075565756689,0.007109259253972447
+current_ai,Current AI,187,Actors,"Education, Health & Creative",60100.0,0.05820327520588794,0.14042249162935844,0.09931288341762322,-0.08221921642347049
+current_ai,Current AI,188,Artists and related workers,"Education, Health & Creative",88420.0,0.24735273027004637,0.21013206790501127,0.2287423990875288,0.0372206623650351
+current_ai,Current AI,189,Photographers,"Education, Health & Creative",65800.0,0.27290635697544985,0.08672882074106902,0.17981758885825944,0.18617753623438082
+current_ai,Current AI,193,Dancers and choreographers,"Education, Health & Creative",12480.0,0.020755793074775684,0.023350267209133666,0.022053030141954675,-0.0025944741343579825
+current_ai,Current AI,194,"Entertainers and performers, sports and related workers, all other","Education, Health & Creative",35760.0,0.5774420745292704,0.1801317882127241,0.3787869313709973,0.3973102863165463
+current_ai,Current AI,195,"News analysts, reporters and correspondents","Education, Health & Creative",198800.0,0.5061581891266635,0.23808818189194164,0.37212318550930257,0.2680700072347219
+current_ai,Current AI,198,Announcers,"Education, Health & Creative",45380.0,0.7949707472540184,0.3653136676668754,0.580142207460447,0.429657079587143
+current_ai,Current AI,199,"Athletes, coaches, umpires, and related workers","Education, Health & Creative",53840.0,0.05071210526503709,0.07059750408294972,0.060654804673993416,-0.019885398817912632
+current_ai,Current AI,203,Clinical laboratory technologists and technicians,"Education, Health & Creative",256340.0,0.20761538927769435,0.028639042234097734,0.11812721575589605,0.1789763470435966
+current_ai,Current AI,204,Dental hygienists,"Education, Health & Creative",50380.0,0.10805151220612062,0.0720343414707471,0.09004292683843386,0.03601717073537353
+current_ai,Current AI,205,Medical records and health information technicians,"Education, Health & Creative",15520.0,0.23062446608392573,0.3475185289154691,0.28907149749969735,-0.11689406283154335
+current_ai,Current AI,206,Diagnostic related technologists and technicians,"Education, Health & Creative",98820.0,0.0829421457094744,0.05986678040714041,0.0714044630583074,0.02307536530233399
+current_ai,Current AI,207,Licensed practical and licensed vocational nurses,"Education, Health & Creative",442240.0,0.003346903615831269,0.06693807231669566,0.035142487966263465,-0.06359116870086438
+current_ai,Current AI,208,Other healthcare practitioners and technical occupations,"Education, Health & Creative",157620.0,0.11379130038248704,0.1393335115239975,0.12656240595324228,-0.025542211141510465
+current_ai,Current AI,214,"Engineering technicians, except drafters",STEM Professional,571740.0,0.04861040674668115,0.11548369669861026,0.08204705172264572,-0.06687328995192912
+current_ai,Current AI,217,Drafters,STEM Professional,335900.0,0.002557743796658032,0.0033186471964278606,0.0029381954965429467,-0.0007609033997698286
+current_ai,Current AI,218,"Surveyors, cartographers, and photogrammetrists",STEM Professional,106560.0,0.1350417465505036,0.1174061830220413,0.12622396478627246,0.01763556352846231
+current_ai,Current AI,223,Agricultural and food science technicians,STEM Professional,48320.0,0.06451243239322134,0.03338223909119441,0.04894733574220787,0.03113019330202693
+current_ai,Current AI,224,Chemical technicians,STEM Professional,75080.0,0.031237298601041817,0.06247459720217734,0.046855947901609574,-0.03123729860113552
+current_ai,Current AI,226,Aircraft pilots and flight engineers,"Production, Transport & Farming",71800.0,0.0007523485067815017,0.0050156567118632206,0.002884002609322361,-0.004263308205081719
+current_ai,Current AI,227,Air traffic controllers and airfield operations specialists,"Production, Transport & Farming",40060.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,228,Broadcast and sound engineering technicians and radio operators,"Education, Health & Creative",74060.0,0.199858875132788,0.1020478340319882,0.1509533545823881,0.0978110411007998
+current_ai,Current AI,229,Computer programmers,STEM Professional,316360.0,0.585983049353427,0.13702901492209588,0.36150603213776145,0.4489540344313312
+current_ai,Current AI,233,Computer control programmers and operators,"Production, Transport & Farming",8780.0,0.018107047807481944,0.011728103106933105,0.014917575457207522,0.006378944700548839
+current_ai,Current AI,234,Paralegals and legal assistants,"Education, Health & Creative",78200.0,0.7962883703501967,0.35199775916974524,0.574143064759971,0.4442906111804515
+current_ai,Current AI,235,"Miscellaneous life, physical, and social science technicians",STEM Professional,419260.0,0.16099488996265968,0.2166452786470446,0.18882008430485214,-0.05565038868438493
+current_ai,Current AI,243,First-line supervisors of retail sales workers,Sales & Office,951060.0,0.10918408262473764,0.10684232844121949,0.10801320553297857,0.0023417541835181466
+current_ai,Current AI,253,Insurance sales agents,Sales & Office,451660.0,0.39752719272726067,0.12023202171690377,0.25887960722208225,0.2772951710103569
+current_ai,Current AI,254,Appraisers and assessors of real estate,Management & Business,429500.0,0.40260839614835314,0.18068391679845205,0.2916461564734026,0.2219244793499011
+current_ai,Current AI,255,"Securities, commodities, and financial services sales agents",Sales & Office,105200.0,0.2066079283912912,0.17161521241713878,0.18911157040421495,0.034992715974152405
+current_ai,Current AI,256,Advertising sales agents,Sales & Office,104120.0,0.38861845515868293,0.46107980153463257,0.4248491283466577,-0.07246134637594964
+current_ai,Current AI,258,Sales engineers,Sales & Office,38900.0,0.44962613567213067,0.3389974819442714,0.394311808808201,0.1106286537278593
+current_ai,Current AI,274,"Sales representatives, wholesale and manufacturing",Sales & Office,1434260.0,0.383137191322469,0.20406858805239048,0.2936028896874298,0.1790686032700785
+current_ai,Current AI,275,Counter and rental clerks,Sales & Office,3298580.0,0.28630676827271473,0.22933263717745014,0.2578197027250825,0.056974131095264585
+current_ai,Current AI,276,Cashiers,Sales & Office,2129320.0,0.25106211133222933,0.2904937474060738,0.2707779293691516,-0.03943163607384448
+current_ai,Current AI,277,"Door-to-door sales workers, news and street vendors, and related workers",Sales & Office,287280.0,0.3779351266094124,0.15580494352937577,0.2668700350693941,0.22213018308003665
+current_ai,Current AI,283,"Models, demonstrators, and product promoters",Sales & Office,16720.0,0.06683161979178916,0.0024934770149784512,0.03466254840338381,0.0643381427768107
+current_ai,Current AI,303,First-line supervisors of office and administrative support workers,Sales & Office,802840.0,0.14091336656162423,0.1564730681836392,0.14869321737263172,-0.015559701622014976
+current_ai,Current AI,313,Secretaries and administrative assistants,Sales & Office,4230580.0,0.6866512628352064,0.5193349281705237,0.6029930955028651,0.16731633466468265
+current_ai,Current AI,315,Word processors and typists,Sales & Office,785360.0,0.4696636489949531,0.5165118465961731,0.49308774779556297,-0.04684819760122
+current_ai,Current AI,316,"Credit authorizers, checkers, and clerks",Sales & Office,156300.0,0.6061276650952045,0.5277926996226288,0.5669601823589167,0.07833496547257579
+current_ai,Current AI,317,"Hotel, motel, and resort desk clerks",Sales & Office,68660.0,0.20183400687106448,0.09742776794378782,0.14963088740742617,0.10440623892727666
+current_ai,Current AI,318,Travel agents,Sales & Office,101480.0,0.3578271440373557,0.11756434728577177,0.23769574566156376,0.24026279675158396
+current_ai,Current AI,319,Receptionists and information clerks,Sales & Office,675680.0,0.4894404075777583,0.19205519250026942,0.3407478000390139,0.2973852150774889
+current_ai,Current AI,326,Order clerks,Sales & Office,355040.0,0.3104927379055399,0.0805997153692394,0.19554622663738966,0.22989302253630048
+current_ai,Current AI,328,"Human resources assistants, except payroll and timekeeping",Sales & Office,79200.0,0.4609447278287825,0.22142721857468844,0.34118597320173544,0.23951750925409404
+current_ai,Current AI,329,Library technicians,"Education, Health & Creative",157720.0,0.18648984541181074,0.12260737944125423,0.1545486124265325,0.06388246597055651
+current_ai,Current AI,335,File clerks,Sales & Office,334040.0,0.42356107004642196,0.6196416265187671,0.5216013482825945,-0.19608055647234512
+current_ai,Current AI,336,Brokerage clerks,Sales & Office,153160.0,0.28301186347496765,0.720235466302742,0.5016236648888549,-0.4372236028277744
+current_ai,Current AI,337,"Bookkeeping, accounting, and auditing clerks",Sales & Office,1797140.0,0.13899535012201603,0.3672300777831464,0.2531127139525812,-0.2282347276611304
+current_ai,Current AI,338,Payroll and timekeeping clerks,Sales & Office,171520.0,0.05440757546443824,0.03627171697629216,0.0453396462203652,0.018135858488146077
+current_ai,Current AI,344,Billing and posting clerks ,Sales & Office,290020.0,0.26504511566204647,0.1777252786765239,0.2213851971692852,0.08731983698552256
+current_ai,Current AI,346,"Postal service mail sorters, processors, and processing machine operators",Sales & Office,7900.0,0.2997532170869863,0.07724539047884599,0.18849930378291616,0.22250782660814034
+current_ai,Current AI,347,Computer operators,STEM Professional,550340.0,0.20615173302978945,0.28773951745365434,0.24694562524172192,-0.08158778442386488
+current_ai,Current AI,348,"Switchboard operators, including answering service",Sales & Office,388120.0,0.7162584826015981,0.1872107386625991,0.45173461063209863,0.529047743938999
+current_ai,Current AI,354,Postal service clerks,Sales & Office,276200.0,0.14545975635745165,0.02909195127156016,0.08727585381450591,0.11636780508589148
+current_ai,Current AI,355,Postal service mail carriers,Sales & Office,263440.0,0.03085356480003711,0.03085356480003711,0.03085356480003711,0.0
+current_ai,Current AI,356,"Mail clerks and mail machine operators, except postal service",Sales & Office,184740.0,0.2666031641349072,0.07231739466894833,0.16946027940192776,0.19428576946595888
+current_ai,Current AI,357,Couriers and messengers,Sales & Office,92960.0,0.20442047607064848,0.04064122935711488,0.12253085271388169,0.1637792467135336
+current_ai,Current AI,359,Dispatchers,Sales & Office,98620.0,0.35747836485803813,0.16910712648492562,0.2632927456714819,0.1883712383731125
+current_ai,Current AI,364,Cargo and freight agents,Sales & Office,692360.0,0.016240185419776728,0.014546759071100401,0.015393472245438565,0.001693426348676327
+current_ai,Current AI,365,Procurement clerks,Sales & Office,645080.0,0.20629703641537547,0.21307930629505364,0.20968817135521456,-0.006782269879678171
+current_ai,Current AI,366,"Meter readers, utilities",Sales & Office,43200.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,368,"Weighers, measurers, checkers, and samplers, recordkeeping",Sales & Office,82100.0,0.33014523147891583,0.05072196914929604,0.19043360031410597,0.2794232623296198
+current_ai,Current AI,373,"Transportation, storage, and distribution managers",Management & Business,382660.0,0.10614622254969536,0.03691145024213129,0.07152883639591333,0.06923477230756406
+current_ai,Current AI,375,"Claims adjusters, appraisers, examiners, and investigators",Management & Business,165760.0,0.49226684227563033,0.28459901784673725,0.3884329300611838,0.2076678244288931
+current_ai,Current AI,376,Customer service representatives,Sales & Office,256440.0,0.7108249513771999,0.4928812351742239,0.601853093275712,0.21794371620297603
+current_ai,Current AI,377,"Eligibility interviewers, government programs",Sales & Office,24940.0,0.4490719091504896,0.23368519504174665,0.34137855209611817,0.21538671410874297
+current_ai,Current AI,378,Bill and account collectors,Sales & Office,87720.0,0.4266362182539641,0.49312221634734305,0.4598792173006536,-0.06648599809337896
+current_ai,Current AI,379,"Office clerks, general",Sales & Office,1808040.0,0.6403598406333987,0.5481578041483889,0.5942588223908938,0.0922020364850098
+current_ai,Current AI,383,Tellers,Sales & Office,556620.0,0.6209620235964334,0.20921070984204687,0.41508636671924015,0.4117513137543865
+current_ai,Current AI,384,Proofreaders and copy markers,Sales & Office,29900.0,0.8054621930677989,0.29249015086680935,0.5489761719673041,0.5129720422009896
+current_ai,Current AI,385,Data entry keyers,Sales & Office,416420.0,0.5316238855364851,0.038772814069223865,0.28519834980285447,0.49285107146726126
+current_ai,Current AI,386,Statistical assistants,Sales & Office,146180.0,0.509252347646401,0.39602538842930657,0.45263886803785386,0.11322695921709447
+current_ai,Current AI,387,Teacher assistants,"Education, Health & Creative",230640.0,0.14470282274844148,0.01795965235623099,0.08133123755233625,0.1267431703922105
+current_ai,Current AI,389,"Court, municipal, and license clerks",Sales & Office,464520.0,0.32949932964860745,0.7331594855931216,0.5313294076208646,-0.40366015594451415
+current_ai,Current AI,405,Maids and housekeeping cleaners,Service,1093400.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,408,Laundry and dry-cleaning workers,"Production, Transport & Farming",171560.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,415,"First-line supervisors of protective service workers, all other",Service,22760.0,0.19740407134523358,0.5566549599892947,0.37702951566726406,-0.35925088864406113
+current_ai,Current AI,417,First-line supervisors of fire fighting and prevention workers,Service,241500.0,0.03616026632096117,0.08263792729711679,0.05939909680903897,-0.04647766097615562
+current_ai,Current AI,418,First-line supervisors of police and detectives,Service,500880.0,0.33387060858034695,0.23413018912728387,0.2840003988538154,0.09974041945306308
+current_ai,Current AI,423,First-line supervisors of correctional officers,Service,150120.0,0.026775725448148654,0.05664831900303391,0.041712022225591276,-0.029872593554885255
+current_ai,Current AI,425,Crossing guards,Service,38080.0,0.0,0.04461141567165919,0.022305707835829594,-0.04461141567165919
+current_ai,Current AI,426,Private detectives and investigators,Service,539620.0,0.34912482042089266,0.47449920214754104,0.4118120112842169,-0.1253743817266484
+current_ai,Current AI,427,Animal control workers,Service,98320.0,0.025810766307783048,0.04697872474261727,0.03639474552520016,-0.021167958434834225
+current_ai,Current AI,433,First-line supervisors of food preparation and serving workers,Service,250940.0,0.08908909364493338,0.06619887044475874,0.07764398204484606,0.022890223200174642
+current_ai,Current AI,434,Bartenders,Service,291740.0,0.054217848139892735,0.07454954119233642,0.06438369466611457,-0.020331693052443686
+current_ai,Current AI,435,Waiters and waitresses,Service,1804660.0,0.1997718130878405,0.08765645373400277,0.14371413341092162,0.11211535935383773
+current_ai,Current AI,436,Chefs and head cooks,Service,1527060.0,0.010408099751197268,0.043496107886380135,0.026952103818788705,-0.03308800813518287
+current_ai,Current AI,439,Food preparation workers,Service,117760.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,444,"Combined food preparation and serving workers, including fast food",Service,1382580.0,0.236257859429347,0.05487049476499124,0.14556417709716912,0.18138736466435573
+current_ai,Current AI,445,Dental assistants,Service,175460.0,0.05507326737455946,0.22029306949823785,0.13768316843639863,-0.16521980212367837
+current_ai,Current AI,447,"Nursing, psychiatric, and home health aides",Service,1787580.0,0.058710297229342026,0.14597083909368025,0.10234056816151114,-0.08726054186433822
+current_ai,Current AI,448,First-line supervisors of housekeeping and janitorial workers,Service,112340.0,0.09119622160715285,0.10248426218804914,0.096840241897601,-0.011288040580896289
+current_ai,Current AI,450,"First-line supervisors of landscaping, lawn service, and groundskeeping workers",Service,20700.0,0.02023361867973658,0.02529202334971625,0.022762821014726417,-0.005058404669979668
+current_ai,Current AI,451,Grounds maintenance workers,Service,411000.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,453,Janitors and building cleaners,Service,2070360.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,455,Pest control workers,Service,30940.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,457,Barbers,Service,31880.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,458,"Hairdressers, hairstylists, and cosmetologists",Service,357900.0,0.005923748049528494,0.10620299702862415,0.056063372539076325,-0.10027924897909565
+current_ai,Current AI,459,First-line supervisors of gaming workers,Service,158240.0,0.1053002321609542,0.13428707159796172,0.11979365187945798,-0.028986839437007514
+current_ai,Current AI,461,Tour and travel guides,Service,29600.0,0.3188788272196021,0.11309296904179945,0.21598589813070074,0.20578585817780265
+current_ai,Current AI,462,"Ushers, lobby attendants, and ticket takers",Service,29820.0,0.10623639543921727,0.09773494804298756,0.10198567174110242,0.008501447396229711
+current_ai,Current AI,464,"Baggage porters, bellhops, and concierges",Service,21420.0,0.37822371031532376,0.07495806250974692,0.22659088641253539,0.30326564780557685
+current_ai,Current AI,466,Recreation and fitness workers,Service,62540.0,0.21477492069684087,0.08362849385131475,0.1492017072740778,0.13114642684552613
+current_ai,Current AI,468,Childcare workers,Service,703400.0,0.024974187798038623,0.0494500343696387,0.037212111083838664,-0.024475846571600075
+current_ai,Current AI,469,Embalmers and funeral attendants,Service,197140.0,0.023358903635026632,0.203961291559188,0.11366009759710732,-0.18060238792416136
+current_ai,Current AI,470,First-line supervisors of personal service workers,Service,25360.0,0.08073979740061368,0.13720917446146078,0.10897448593103722,-0.05646937706084709
+current_ai,Current AI,471,Flight attendants,"Production, Transport & Farming",69820.0,0.056999956113926054,0.09189891904005554,0.0744494375769908,-0.034898962926129484
+current_ai,Current AI,472,Animal trainers,Service,64700.0,0.05950264028746933,0.24691719500600304,0.15320991764673617,-0.18741455471853372
+current_ai,Current AI,473,"Farmers, ranchers, and other agricultural managers",Management & Business,220.0,0.015472197412205797,0.09670123382608993,0.05608671561914786,-0.08122903641388413
+current_ai,Current AI,479,Miscellaneous agricultural workers ,"Production, Transport & Farming",1070620.0,0.15103686647143508,0.1061582646332608,0.12859756555234794,0.044878601838174284
+current_ai,Current AI,488,"Graders and sorters, agricultural products","Production, Transport & Farming",28800.0,0.4971431100533579,0.0,0.24857155502667894,0.4971431100533579
+current_ai,Current AI,489,Agricultural inspectors,"Production, Transport & Farming",1240.0,0.14748562393713144,0.1057454944723175,0.12661555920472445,0.04174012946481394
+current_ai,Current AI,496,"First-line supervisors of farming, fishing, and forestry workers","Production, Transport & Farming",117440.0,0.017652990622785976,0.00794384578024601,0.012798418201515992,0.009709144842539966
+current_ai,Current AI,498,Fishers and related fishing workers,"Production, Transport & Farming",29500.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,503,"First-line supervisors of mechanics, installers, and repairers","Construction, Repair & Install",151620.0,0.1978309198010772,0.014884999147248683,0.10635795947416293,0.1829459206538285
+current_ai,Current AI,505,Automotive service technicians and mechanics,"Construction, Repair & Install",795220.0,0.0700801295402768,0.15573362120076564,0.1129068753705212,-0.08565349166048884
+current_ai,Current AI,507,Bus and truck mechanics and diesel engine specialists,"Construction, Repair & Install",145040.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,508,Aircraft mechanics and service technicians,"Construction, Repair & Install",108980.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,509,Small engine mechanics,"Construction, Repair & Install",30220.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,514,Automotive body and related repairers,"Construction, Repair & Install",165740.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,516,Heavy vehicle and mobile equipment service technicians and mechanics,"Construction, Repair & Install",194840.0,0.0024682208200319145,0.04442797476054632,0.02344809779028912,-0.041959753940514405
+current_ai,Current AI,518,Industrial and refractory machinery mechanics,"Construction, Repair & Install",484200.0,0.1537364951561295,0.053918695544583575,0.1038275953503565,0.09981779961154592
+current_ai,Current AI,519,"Maintenance workers, machinery","Construction, Repair & Install",46800.0,0.16267227833352102,0.0,0.08133613916676051,0.16267227833352102
+current_ai,Current AI,523,"Electrical and electronics repairers, industrial and utility","Construction, Repair & Install",136580.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,525,"Computer, automated teller, and office machine repairers","Construction, Repair & Install",46320.0,0.17572299179470793,0.06807027663304252,0.12189663421387524,0.10765271516166541
+current_ai,Current AI,526,Home appliance repairers,"Construction, Repair & Install",64680.0,0.013130930477105127,0.07878558286272268,0.045958256669913905,-0.06565465238561755
+current_ai,Current AI,527,Radio and telecommunications equipment installers and repairers,"Construction, Repair & Install",320440.0,0.0169818197209338,0.060399291958057925,0.03869055583949586,-0.043417472237124125
+current_ai,Current AI,533,Avionics technicians,"Construction, Repair & Install",65680.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,534,"Heating, air conditioning, and refrigeration mechanics and installers","Construction, Repair & Install",125780.0,0.0,0.05903052723126509,0.029515263615632545,-0.05903052723126509
+current_ai,Current AI,535,Precision instrument and equipment repairers,"Construction, Repair & Install",52080.0,0.026663106073210447,0.014452555257952563,0.020557830665581502,0.012210550815257884
+current_ai,Current AI,536,Locksmiths and safe repairers,"Construction, Repair & Install",12680.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,539,Control and valve installers and repairers,"Construction, Repair & Install",28540.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,543,Elevator installers and repairers,"Construction, Repair & Install",20060.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,544,Millwrights,"Construction, Repair & Install",135360.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,549,"Maintenance and repair workers, general","Construction, Repair & Install",524840.0,4.075212931616742e-05,1.5282048493541773e-05,2.801708890485459e-05,2.5470080822625646e-05
+current_ai,Current AI,558,First-line supervisors of construction trades and extraction workers,"Construction, Repair & Install",547580.0,0.044144186618265135,0.033108139963640905,0.03862616329095302,0.01103604665462423
+current_ai,Current AI,563,"Brickmasons, blockmasons, and stonemasons","Construction, Repair & Install",248160.0,0.03660363652840126,0.03509051186397782,0.035847074196189536,0.0015131246644234445
+current_ai,Current AI,567,Carpenters,"Construction, Repair & Install",1010920.0,0.12130082112187608,0.06569031547579088,0.09349556829883349,0.055610505646085204
+current_ai,Current AI,573,"Drywall installers, ceiling tile installers, and tapers","Construction, Repair & Install",81160.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,575,Electricians,"Construction, Repair & Install",581220.0,0.007202389769033059,0.04081354202452067,0.02400796589677687,-0.033611152255487615
+current_ai,Current AI,577,"Electric motor, power tool, and related repairers","Construction, Repair & Install",103300.0,0.02219824453007184,0.05919531874693962,0.040696781638505736,-0.03699707421686778
+current_ai,Current AI,579,"Painters, construction and maintenance","Construction, Repair & Install",323380.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,584,Plasterers and stucco masons,"Construction, Repair & Install",22620.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,585,"Pipelayers, plumbers, pipefitters, and steamfitters","Construction, Repair & Install",435160.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,588,"Cement masons, concrete finishers, and terrazzo workers","Construction, Repair & Install",67160.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,589,Glaziers,"Construction, Repair & Install",29540.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,593,Insulation workers,"Construction, Repair & Install",54960.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,595,Roofers,"Construction, Repair & Install",108060.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,597,Reinforcing iron and rebar workers,"Construction, Repair & Install",89700.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,598,"Earth drillers, except oil and gas","Construction, Repair & Install",19660.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,599,"Paving, surfacing, and tamping equipment operators","Construction, Repair & Install",252560.0,0.009157355318334538,0.023956251490934874,0.016556803404634706,-0.014798896172600336
+current_ai,Current AI,614,"Derrick, rotary drill, and service unit operators, oil, gas, and mining","Construction, Repair & Install",74340.0,0.12396933176728218,0.05367526834177046,0.08882230005452633,0.07029406342551173
+current_ai,Current AI,615,"Explosives workers, ordnance handling experts, and blasters","Construction, Repair & Install",10880.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,616,Mining machine operators,"Construction, Repair & Install",92280.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,617,Other extraction workers,"Construction, Repair & Install",51960.0,0.15372643969818803,0.027950261763273882,0.09083835073073097,0.12577617793491414
+current_ai,Current AI,628,First-line supervisors of production and operating workers,"Production, Transport & Farming",1917860.0,0.07730677210982534,0.10629681165098688,0.0918017918804061,-0.02899003954116154
+current_ai,Current AI,634,Tool and die makers,"Production, Transport & Farming",193400.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,637,Machinists,"Production, Transport & Farming",519260.0,0.0018882016293579787,0.01132920977616109,0.006608705702759534,-0.009441008146803112
+current_ai,Current AI,643,Boilermakers,"Construction, Repair & Install",37500.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,649,Etchers and engravers,"Production, Transport & Farming",13740.0,0.05555212096868256,0.05127888089416851,0.05341550093142553,0.004273240074514052
+current_ai,Current AI,653,Sheet metal workers,"Construction, Repair & Install",152820.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,657,Cabinetmakers and bench carpenters,"Production, Transport & Farming",54160.0,0.05690675544684919,0.026264656360058654,0.04158570590345392,0.03064209908679054
+current_ai,Current AI,658,Furniture finishers,"Production, Transport & Farming",31140.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,666,"Tailors, dressmakers, and sewers","Production, Transport & Farming",129740.0,0.04220445327241647,0.03165333995425695,0.036928896613336704,0.01055111331815952
+current_ai,Current AI,668,Upholsterers,"Production, Transport & Farming",44360.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,669,Shoe and leather workers and repairers,"Production, Transport & Farming",27560.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,675,"Molders, shapers, and casters, except metal and plastic","Production, Transport & Farming",99340.0,0.0029613873606709022,0.0035536648328115972,0.0032575260967412497,-0.000592277472140695
+current_ai,Current AI,677,"Opticians, dispensing","Education, Health & Creative",43840.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,678,Health practitioner support technologists and technicians,"Education, Health & Creative",38520.0,0.06438387026495362,0.0826504479928719,0.07351715912891277,-0.018266577727918273
+current_ai,Current AI,679,Print binding and finishing workers,"Production, Transport & Farming",31460.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,684,"Model makers and patternmakers, metal and plastic","Production, Transport & Farming",93580.0,0.14785679095272508,0.026092374874010314,0.0869745829133677,0.12176441607871477
+current_ai,Current AI,686,"Butchers and other meat, poultry, and fish processing workers","Production, Transport & Farming",275540.0,0.07979420698110604,0.05881275467082755,0.0693034808259668,0.020981452310278488
+current_ai,Current AI,687,Bakers,"Production, Transport & Farming",106960.0,0.03787936687077624,0.0909104804897857,0.06439492368028096,-0.05303111361900946
+current_ai,Current AI,688,Food batchmakers,"Production, Transport & Farming",27840.0,0.03974841468747883,0.12614076568399463,0.08294459018573672,-0.0863923509965158
+current_ai,Current AI,694,Water and wastewater treatment plant and system operators,"Production, Transport & Farming",32640.0,0.17992346849927715,0.02998724474984455,0.10495535662456086,0.1499362237494326
+current_ai,Current AI,695,"Power plant operators, distributors, and dispatchers","Production, Transport & Farming",27520.0,0.09097243270082281,0.03478075700625507,0.06287659485353893,0.05619167569456774
+current_ai,Current AI,696,Stationary engineers and boiler operators,"Production, Transport & Farming",129340.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,699,Miscellaneous plant and system operators,"Production, Transport & Farming",52060.0,0.10333748016318949,0.028283114926581105,0.0658102975448853,0.07505436523660838
+current_ai,Current AI,703,"Lathe and turning machine tool setters, operators, and tenders, metal and plastic","Production, Transport & Farming",198460.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,706,"Cutting, punching, and press machine setters, operators, and tenders, metal and plastic","Production, Transport & Farming",182580.0,0.07710641092290249,0.06746810955763005,0.07228726024026627,0.00963830136527244
+current_ai,Current AI,719,"Molders and molding machine setters, operators, and tenders, metal and plastic","Production, Transport & Farming",162960.0,0.15204971407217654,0.04146810383793669,0.09675890895505661,0.11058161023423985
+current_ai,Current AI,727,"Sawing machine setters, operators, and tenders, wood","Production, Transport & Farming",103520.0,0.1162225262411563,0.027346476762591228,0.07178450150187378,0.08887604947856506
+current_ai,Current AI,729,"Woodworking machine setters, operators, and tenders, except sawing","Production, Transport & Farming",13980.0,0.15870971948574364,0.13332544273345207,0.14601758110959784,0.025384276752291574
+current_ai,Current AI,733,"Woodworkers, all other","Production, Transport & Farming",36220.0,0.15525652336317855,0.13042455611240433,0.14284053973779143,0.024831967250774217
+current_ai,Current AI,736,Prepress technicians and workers,"Production, Transport & Farming",428840.0,0.031157978940766277,0.025389069198251644,0.028273524069508955,0.005768909742514632
+current_ai,Current AI,744,Sewing machine operators,"Production, Transport & Farming",944840.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,747,"Pressers, textile, garment, and related materials","Production, Transport & Farming",105800.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,749,"Textile knitting and weaving machine setters, operators, and tenders","Production, Transport & Farming",343400.0,0.018542365754438492,0.023177957193089835,0.020860161473764165,-0.004635591438651342
+current_ai,Current AI,753,Adhesive bonding machine operators and tenders,"Production, Transport & Farming",38420.0,0.20129312917180264,0.03096817371864954,0.1161306514452261,0.1703249554531531
+current_ai,Current AI,754,Packaging and filling machine operators and tenders,"Production, Transport & Farming",129760.0,0.2788795382803673,0.19830849773108308,0.2385940180057252,0.08057104054928424
+current_ai,Current AI,755,"Extruding and drawing machine setters, operators, and tenders, metal and plastic","Production, Transport & Farming",50320.0,0.06142809978238794,0.01939834729970145,0.040413223541044686,0.04202975248268649
+current_ai,Current AI,756,"Crushing, grinding, polishing, mixing, and blending workers","Production, Transport & Farming",113280.0,0.17119841545098935,0.04152571088821818,0.10636206316960374,0.12967270456277116
+current_ai,Current AI,757,"Chemical processing machine setters, operators, and tenders","Production, Transport & Farming",73260.0,0.021930979783150673,0.007832492779703047,0.01488173628142686,0.014098487003447626
+current_ai,Current AI,763,"Food and tobacco roasting, baking, and drying machine operators and tenders","Production, Transport & Farming",7180.0,0.19003158625212355,0.01117832860316078,0.10060495742764217,0.17885325764896276
+current_ai,Current AI,765,"Paper goods machine setters, operators, and tenders","Production, Transport & Farming",35500.0,0.334998436149721,0.06090880657260456,0.1979536213611628,0.27408962957711647
+current_ai,Current AI,766,"Metal furnace operators, tenders, pourers, and casters","Production, Transport & Farming",154960.0,0.1060598400832937,0.02653808258431207,0.06629896133380286,0.07952175749898163
+current_ai,Current AI,769,Food cooking machine operators and tenders,"Production, Transport & Farming",265320.0,0.004176377756339055,0.0029234644294330783,0.003549921092886066,0.0012529133269059767
+current_ai,Current AI,774,Photographic process workers and processing machine operators,"Production, Transport & Farming",93920.0,0.1133707685764408,0.05038700825612312,0.08187888841628196,0.06298376032031767
+current_ai,Current AI,779,"Forging machine setters, operators, and tenders, metal and plastic","Production, Transport & Farming",2961980.0,0.03728905720570122,0.016702493842434808,0.026995775524068014,0.020586563363266412
+current_ai,Current AI,783,"Welding, soldering, and brazing workers","Production, Transport & Farming",792160.0,0.05708994096510358,0.04519514637503378,0.05114254367006867,0.011894794590069799
+current_ai,Current AI,785,"Aircraft structure, surfaces, rigging, and systems assemblers","Production, Transport & Farming",1904400.0,0.30343289027078846,0.07613064551171042,0.18978176789124945,0.22730224475907804
+current_ai,Current AI,789,Painting workers,"Production, Transport & Farming",33640.0,0.18449411132812246,0.014089875289427251,0.09929199330877485,0.1704042360386952
+current_ai,Current AI,799,"Inspectors, testers, sorters, samplers, and weighers","Production, Transport & Farming",1046920.0,0.27232052363995674,0.03949946585742999,0.15590999474869335,0.23282105778252674
+current_ai,Current AI,803,Supervisors of transportation and material moving workers,"Production, Transport & Farming",30640.0,0.19550919040433468,0.06199917512953615,0.1287541827669354,0.13351001527479853
+current_ai,Current AI,804,Driver/sales workers and truck drivers,"Production, Transport & Farming",2906160.0,0.04062948069922983,0.04795932557115154,0.04429440313519068,-0.0073298448719217105
+current_ai,Current AI,808,Bus drivers,"Production, Transport & Farming",388220.0,0.030991493666549737,0.02088821133539002,0.02593985250096988,0.010103282331159716
+current_ai,Current AI,809,"Ambulance drivers and attendants, except emergency medical technicians","Production, Transport & Farming",158260.0,0.038167798405023684,0.02048784950621368,0.029327823955618684,0.017679948898810003
+current_ai,Current AI,813,Parking lot attendants,"Production, Transport & Farming",35620.0,0.4064642304001188,0.0885904130250887,0.2475273217126038,0.3178738173750301
+current_ai,Current AI,823,Railroad conductors and yardmasters,"Production, Transport & Farming",48740.0,0.010025580908489259,0.0852174377219206,0.047621509315204924,-0.07519185681343134
+current_ai,Current AI,824,Locomotive engineers and operators,"Production, Transport & Farming",84960.0,0.01295674119499599,0.056235885300837105,0.03459631324791655,-0.04327914410584111
+current_ai,Current AI,829,Sailors and marine oilers,"Production, Transport & Farming",76820.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,834,"Railroad brake, signal, and switch operators","Production, Transport & Farming",88260.0,0.011020188448947895,0.033061663839988785,0.02204092614446834,-0.022041475391040892
+current_ai,Current AI,844,Operating engineers and other construction equipment operators,"Construction, Repair & Install",227220.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,848,Crane and tower operators,"Production, Transport & Farming",167040.0,0.022771968238088334,0.01051013918679976,0.016641053712444048,0.012261829051288574
+current_ai,Current AI,859,"Dredge, excavating, and loading machine operators","Production, Transport & Farming",339900.0,0.010086164818143555,0.012607706022702139,0.011346935420422847,-0.002521541204558584
+current_ai,Current AI,865,"Helpers—installation, maintenance, and repair workers ","Construction, Repair & Install",139680.0,0.04897368909509796,0.09794737819034285,0.07346053364272039,-0.048973689095244896
+current_ai,Current AI,866,"Helpers, construction trades","Construction, Repair & Install",13360.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,869,Construction laborers,"Construction, Repair & Install",936720.0,0.0,0.0,0.0,0.0
+current_ai,Current AI,873,Helpers—production workers,"Production, Transport & Farming",125100.0,0.24686415534167094,0.014221963755900175,0.13054305954878556,0.23264219158577076
+current_ai,Current AI,875,Refuse and recyclable material collectors,"Production, Transport & Farming",69620.0,0.046454832308537905,0.029034270192789015,0.037744551250663456,0.01742056211574889
+current_ai,Current AI,878,Machine feeders and offbearers,"Production, Transport & Farming",119160.0,0.24835859892771417,0.022578054447875483,0.13546832668779482,0.2257805444798387
+current_ai,Current AI,887,Automotive and watercraft service attendants   ,"Production, Transport & Farming",499440.0,0.001053663566257291,0.0031509865387870754,0.0021023250525221836,-0.0020973229725297846
+current_ai,Current AI,888,"Packers and packagers, hand","Production, Transport & Farming",677360.0,0.31425987757811025,0.06983552835060582,0.19204770296435802,0.24442434922750444
+current_ai,Current AI,889,Rail-track laying and maintenance equipment operators,"Production, Transport & Farming",2751660.0,0.09994080837161938,0.019591791410721048,0.059766299891170216,0.08034901696089833
+prospective_ai,Prospective AI,4,Chief executives,Management & Business,45080.0,0.24359180710473274,0.28535937021880226,0.26447558866176746,-0.04176756311406951
+prospective_ai,Prospective AI,7,Financial managers,Management & Business,395280.0,0.5122216441689453,0.3868950760475624,0.449558360108254,0.12532656812138293
+prospective_ai,Prospective AI,8,Compensation and benefits managers,Management & Business,203480.0,0.6772857581358093,0.3593462579180897,0.5183160080269495,0.31793950021771955
+prospective_ai,Prospective AI,13,Advertising and promotions managers,Management & Business,748760.0,0.5776855921980449,0.3402583281540986,0.4589719601760718,0.23742726404394632
+prospective_ai,Prospective AI,14,Education administrators,Management & Business,384940.0,0.16362232846122632,0.10789565404383802,0.13575899125253219,0.055726674417388294
+prospective_ai,Prospective AI,15,Medical and health services managers,Management & Business,106440.0,0.17074524606991634,0.5220577338891514,0.34640148997953396,-0.3513124878192351
+prospective_ai,Prospective AI,18,"Property, real estate, and community association managers",Management & Business,153240.0,0.40819917602543454,0.1714601597347563,0.2898296678800954,0.23673901629067823
+prospective_ai,Prospective AI,19,"Morticians, undertakers, and funeral directors",Service,22440.0,0.3547138752115615,0.30892071627892576,0.3318172957452436,0.04579315893263575
+prospective_ai,Prospective AI,22,General and operations managers,Management & Business,4435960.0,0.35874245983441233,0.3879214898715467,0.37333197485297953,-0.029179030037134346
+prospective_ai,Prospective AI,23,Accountants and auditors,Management & Business,906860.0,0.90184256477682,0.7672216295390354,0.8345320971579279,0.13462093523778462
+prospective_ai,Prospective AI,24,Insurance underwriters,Management & Business,18400.0,1.0023763332540183,0.770822351685877,0.8865993424699476,0.23155398156814133
+prospective_ai,Prospective AI,25,Budget analysts,Management & Business,383880.0,0.8950703992257414,0.5274833655380836,0.7112768823819124,0.36758703368765777
+prospective_ai,Prospective AI,26,Management analysts,Management & Business,73620.0,0.6100337774600593,0.5917649214292249,0.6008993494446421,0.01826885603083439
+prospective_ai,Prospective AI,27,Human resources workers,Management & Business,411780.0,0.7186320285556714,0.4707726876135058,0.5947023580845886,0.2478593409421656
+prospective_ai,Prospective AI,28,"Buyers and purchasing agents, farm products",Management & Business,13400.0,0.7826347938000981,0.42835732788975445,0.6054960608449262,0.3542774659103437
+prospective_ai,Prospective AI,29,"Wholesale and retail buyers, except farm products",Management & Business,148220.0,0.9957352549474362,0.21278071476948604,0.604257984858461,0.7829545401779502
+prospective_ai,Prospective AI,33,Purchasing managers,Management & Business,260680.0,0.7048724024657178,0.6292096017739783,0.6670410021198481,0.07566280069173947
+prospective_ai,Prospective AI,34,"Agents and business managers of artists, performers, and athletes",Management & Business,17160.0,0.664496782849367,0.6941077347294604,0.6793022587894135,-0.02961095188009344
+prospective_ai,Prospective AI,35,Construction and building inspectors,"Construction, Repair & Install",48560.0,0.48153305865657026,0.28558226345166776,0.38355766105411904,0.1959507952049025
+prospective_ai,Prospective AI,36,Compliance officers,Management & Business,155860.0,0.7472374194809998,0.40177642013979503,0.5745069198103974,0.3454609993412047
+prospective_ai,Prospective AI,37,"Business operations specialists, all other",Management & Business,30840.0,0.6998210548170368,0.6917709231198524,0.6957959889684445,0.008050131697184382
+prospective_ai,Prospective AI,43,"Architects, except naval",STEM Professional,67240.0,1.0666143716606433,0.5171539169634095,0.7918841443120266,0.5494604546972338
+prospective_ai,Prospective AI,44,Aerospace engineers,STEM Professional,86500.0,1.0080694782682704,0.5884209034509307,0.7982451908596006,0.41964857481733975
+prospective_ai,Prospective AI,45,Materials engineers,STEM Professional,24340.0,0.7759747336824332,0.5193976834364847,0.647686208559459,0.25657705024594846
+prospective_ai,Prospective AI,47,Petroleum engineers,STEM Professional,32500.0,0.562887695524418,0.35656850469737084,0.4597281001108944,0.20631919082704714
+prospective_ai,Prospective AI,48,Chemical engineers,STEM Professional,58400.0,0.7942255455565012,1.152630098159423,0.9734278218579621,-0.3584045526029219
+prospective_ai,Prospective AI,53,Civil engineers,STEM Professional,192280.0,0.8651364461590858,0.283901762102521,0.5745191041308034,0.5812346840565648
+prospective_ai,Prospective AI,55,Computer hardware engineers,STEM Professional,318920.0,0.8675391797243163,0.6085952890470037,0.7380672343856598,0.2589438906773126
+prospective_ai,Prospective AI,56,"Industrial engineers, including health and safety",STEM Professional,195060.0,0.8059821254123017,0.4635137441385155,0.6347479347754087,0.34246838127378626
+prospective_ai,Prospective AI,57,Mechanical engineers,STEM Professional,196160.0,0.76674181260358,0.5723423381981394,0.6695420754008596,0.1943994744054406
+prospective_ai,Prospective AI,59,Biomedical engineers,STEM Professional,262640.0,0.7901136026240635,0.6086073660651973,0.6993604843446304,0.18150623655886622
+prospective_ai,Prospective AI,64,"Computer occupations, all other",STEM Professional,198580.0,0.9593791999521623,0.6187593324732411,0.7890692662127018,0.34061986747892115
+prospective_ai,Prospective AI,65,Logisticians,Management & Business,81180.0,0.8092702173895066,0.5921569620053604,0.7007135896974336,0.21711325538414616
+prospective_ai,Prospective AI,66,Actuaries,STEM Professional,9880.0,1.1423754259730332,0.11720978593552331,0.6297926059542782,1.02516564003751
+prospective_ai,Prospective AI,68,Miscellaneous mathematical science occupations,STEM Professional,37020.0,0.7802984181964253,0.7604793062560989,0.7703888622262621,0.019819111940326373
+prospective_ai,Prospective AI,69,Astronomers and physicists,STEM Professional,21780.0,1.135007148574341,0.646272990198177,0.8906400693862591,0.48873415837616396
+prospective_ai,Prospective AI,73,Chemists and materials scientists,STEM Professional,101980.0,0.9119223807746545,0.31632610161379143,0.6141242411942229,0.5955962791608631
+prospective_ai,Prospective AI,74,Atmospheric and space scientists,STEM Professional,8440.0,1.1363362605509977,0.3218409449079595,0.7290886027294788,0.8144953156430381
+prospective_ai,Prospective AI,75,Environmental scientists and geoscientists,STEM Professional,41560.0,0.8769816019881443,0.47491758351995234,0.6759495927540483,0.402064018468192
+prospective_ai,Prospective AI,76,"Physical scientists, all other",STEM Professional,8880.0,0.9665786438346218,0.5602714629948901,0.7634250534147559,0.4063071808397317
+prospective_ai,Prospective AI,77,Agricultural and food scientists,STEM Professional,23100.0,0.9312532059491563,0.5556746714034257,0.743463938676291,0.37557853454573054
+prospective_ai,Prospective AI,78,Biological scientists,STEM Professional,46660.0,0.776696702859457,0.45808020921279397,0.6173884560361255,0.31861649364666306
+prospective_ai,Prospective AI,79,Conservation scientists and foresters,STEM Professional,36020.0,0.6793845373063273,0.3953848228226878,0.5373846800645077,0.28399971448363953
+prospective_ai,Prospective AI,83,Medical scientists,STEM Professional,18680.0,0.8144080135021328,0.3262455949057985,0.5703268042039655,0.48816241859633425
+prospective_ai,Prospective AI,84,Physicians and surgeons,"Education, Health & Creative",211980.0,0.6125256375375362,0.3363039070279451,0.47441477228274065,0.2762217305095911
+prospective_ai,Prospective AI,85,Dentists,"Education, Health & Creative",22560.0,0.3710343567992386,0.20384452230229083,0.28743943955076473,0.16718983449694774
+prospective_ai,Prospective AI,86,Veterinarians,"Education, Health & Creative",15320.0,0.4485403224567483,0.0885163291373768,0.26852832579706254,0.3600239933193715
+prospective_ai,Prospective AI,87,Optometrists,"Education, Health & Creative",5820.0,0.8620044236612172,0.04605131212393428,0.45402786789257576,0.8159531115372829
+prospective_ai,Prospective AI,88,Podiatrists,"Education, Health & Creative",1120.0,0.4301806410192619,0.04974275301314249,0.2399616970162022,0.38043788800611944
+prospective_ai,Prospective AI,89,Chiropractors,"Education, Health & Creative",3800.0,0.6423671070006687,0.4174205375678879,0.5298938222842784,0.2249465694327808
+prospective_ai,Prospective AI,95,Registered nurses,"Education, Health & Creative",1316820.0,0.7622737705925209,0.41855389651012204,0.5904138335513215,0.34371987408239885
+prospective_ai,Prospective AI,96,Pharmacists,"Education, Health & Creative",113740.0,0.5770588332218546,0.15133561498714732,0.3641972241045009,0.42572321823470727
+prospective_ai,Prospective AI,97,Dietitians and nutritionists,"Education, Health & Creative",65860.0,1.1303686097760135,0.1540570843275325,0.6422128470517731,0.976311525448481
+prospective_ai,Prospective AI,98,Respiratory therapists,"Education, Health & Creative",51500.0,0.46862743410571933,0.05382474240980762,0.2612260882577635,0.4148026916959117
+prospective_ai,Prospective AI,99,Occupational therapists,"Education, Health & Creative",17460.0,0.3648804404008588,0.31506088179987146,0.33997066110036517,0.04981955860098736
+prospective_ai,Prospective AI,103,Physical therapists,"Education, Health & Creative",40920.0,0.44833162977447744,0.27358602584234426,0.3609588278084109,0.17474560393213318
+prospective_ai,Prospective AI,104,Speech-language pathologists,"Education, Health & Creative",41080.0,0.8626954093485469,0.5467342655741703,0.7047148374613585,0.3159611437743767
+prospective_ai,Prospective AI,105,Radiation therapists,"Education, Health & Creative",42740.0,0.49549687037378215,0.27124510498571763,0.38337098767974986,0.22425176538806452
+prospective_ai,Prospective AI,106,Physician assistants,"Education, Health & Creative",29440.0,0.5385467060383461,0.2994585134568369,0.41900260974759146,0.2390881925815092
+prospective_ai,Prospective AI,154,Postsecondary teachers,"Education, Health & Creative",650420.0,0.5463180518972496,0.1854786578597252,0.36589835487848743,0.3608393940375244
+prospective_ai,Prospective AI,155,Preschool and kindergarten teachers,"Education, Health & Creative",193920.0,0.2610748182874084,0.08763376062639508,0.1743542894569018,0.17344105766101334
+prospective_ai,Prospective AI,156,Elementary and middle school teachers,"Education, Health & Creative",2431280.0,0.5241669570892322,0.16245764551405026,0.3433123013016412,0.36170931157518194
+prospective_ai,Prospective AI,157,Secondary school teachers,"Education, Health & Creative",885680.0,0.4223346077706166,0.14556067776123324,0.2839476427659249,0.27677393000938333
+prospective_ai,Prospective AI,158,Special education teachers,"Education, Health & Creative",29780.0,0.3317467494057958,0.14915600417534974,0.2404513767905728,0.18259074523044605
+prospective_ai,Prospective AI,159,Other teachers and instructors,"Education, Health & Creative",261900.0,0.6144570780855249,0.29857410669515927,0.45651559239034206,0.3158829713903656
+prospective_ai,Prospective AI,163,Counselors,"Education, Health & Creative",203880.0,0.38617759572825144,0.42319762727955595,0.4046876115039037,-0.03702003155130451
+prospective_ai,Prospective AI,164,Librarians,"Education, Health & Creative",190320.0,0.6089965448922949,0.24411589196931485,0.4265562184308049,0.3648806529229801
+prospective_ai,Prospective AI,165,"Archivists, curators, and museum technicians","Education, Health & Creative",14800.0,0.7525391718234858,0.43478634941815003,0.5936627606208179,0.3177528224053358
+prospective_ai,Prospective AI,166,Market research analysts and marketing specialists,Management & Business,94980.0,1.1140601444642837,0.5076494383660951,0.8108547914151893,0.6064107060981886
+prospective_ai,Prospective AI,167,Psychologists,STEM Professional,78140.0,0.6992251487863033,0.5244573196845138,0.6118412342354085,0.17476782910178945
+prospective_ai,Prospective AI,169,Miscellaneous social scientists and related workers,STEM Professional,15440.0,0.7187924063914003,0.5730168549282247,0.6459046306598125,0.14577555146317556
+prospective_ai,Prospective AI,173,Urban and regional planners,STEM Professional,11960.0,0.32744841771634053,0.8040040323217995,0.5657262250190699,-0.476555614605459
+prospective_ai,Prospective AI,174,Social workers,"Education, Health & Creative",465860.0,0.5481155068299174,0.5133865575388976,0.5307510321844074,0.03472894929101977
+prospective_ai,Prospective AI,176,Clergy,"Education, Health & Creative",241880.0,0.25029129366225455,0.24822877932169332,0.24926003649197395,0.0020625143405612334
+prospective_ai,Prospective AI,177,"Miscellaneous community and social service specialists, including health educators and community health workers","Education, Health & Creative",60900.0,0.610677267248208,0.3243859697551257,0.46753161850166697,0.28629129749308235
+prospective_ai,Prospective AI,178,Lawyers,"Education, Health & Creative",291980.0,0.6525918425062857,0.3480960826291627,0.5003439625677242,0.30449575987712296
+prospective_ai,Prospective AI,183,Writers and authors,"Education, Health & Creative",11960.0,1.183084058510088,0.5654948486685363,0.8742894535893122,0.6175892098415516
+prospective_ai,Prospective AI,184,Technical writers,"Education, Health & Creative",46680.0,1.142622369423184,0.5121136111603161,0.8273679902917501,0.630508758262868
+prospective_ai,Prospective AI,185,Designers,"Education, Health & Creative",278200.0,0.9105110877604552,0.4618528712973332,0.6861819795288941,0.448658216463122
+prospective_ai,Prospective AI,186,"Musicians, singers, and related workers","Education, Health & Creative",87840.0,0.3850640884594183,0.2483018434010185,0.3166829659302184,0.13676224505839982
+prospective_ai,Prospective AI,187,Actors,"Education, Health & Creative",60100.0,0.5241137495706286,0.3469581242794635,0.43553593692504605,0.17715562529116513
+prospective_ai,Prospective AI,188,Artists and related workers,"Education, Health & Creative",88420.0,0.7792248887945771,0.534594829058143,0.65690985892636,0.24463005973643404
+prospective_ai,Prospective AI,189,Photographers,"Education, Health & Creative",65800.0,0.7763924663685325,0.32048059220321906,0.5484365292858757,0.4559118741653135
+prospective_ai,Prospective AI,193,Dancers and choreographers,"Education, Health & Creative",12480.0,0.2018857262070307,0.29441590738978246,0.2481508167984066,-0.09253018118275175
+prospective_ai,Prospective AI,194,"Entertainers and performers, sports and related workers, all other","Education, Health & Creative",35760.0,0.9587792191331552,0.46705113678901505,0.7129151779610853,0.49172808234414017
+prospective_ai,Prospective AI,195,"News analysts, reporters and correspondents","Education, Health & Creative",198800.0,0.9279758065586096,0.40770225039195496,0.6678390284752823,0.5202735561666546
+prospective_ai,Prospective AI,198,Announcers,"Education, Health & Creative",45380.0,0.9522029409444495,0.730294434940414,0.8412486879424318,0.22190850600403544
+prospective_ai,Prospective AI,199,"Athletes, coaches, umpires, and related workers","Education, Health & Creative",53840.0,0.3756697948699124,0.14422981365226495,0.25994980426108866,0.23143998121764747
+prospective_ai,Prospective AI,203,Clinical laboratory technologists and technicians,"Education, Health & Creative",256340.0,0.5147700750210118,0.18989972354094153,0.35233489928097667,0.32487035148007026
+prospective_ai,Prospective AI,204,Dental hygienists,"Education, Health & Creative",50380.0,0.2378615224986111,0.1856181004768283,0.21173981148771973,0.05224342202178278
+prospective_ai,Prospective AI,205,Medical records and health information technicians,"Education, Health & Creative",15520.0,0.7823993664159448,0.5965653673320881,0.6894823668740164,0.18583399908385667
+prospective_ai,Prospective AI,206,Diagnostic related technologists and technicians,"Education, Health & Creative",98820.0,0.5094537413452308,0.32471567446059246,0.4170847079029117,0.18473806688463834
+prospective_ai,Prospective AI,207,Licensed practical and licensed vocational nurses,"Education, Health & Creative",442240.0,0.5046770468154834,0.16522604574226502,0.3349515462788742,0.3394510010732184
+prospective_ai,Prospective AI,208,Other healthcare practitioners and technical occupations,"Education, Health & Creative",157620.0,0.4377438366784716,0.2683511652999139,0.35304750098919274,0.16939267137855774
+prospective_ai,Prospective AI,214,"Engineering technicians, except drafters",STEM Professional,571740.0,0.552415523320462,0.4388363876421999,0.49562595548133087,0.11357913567826206
+prospective_ai,Prospective AI,217,Drafters,STEM Professional,335900.0,1.3588826943164027,0.42510891167174975,0.8919958029940762,0.933773782644653
+prospective_ai,Prospective AI,218,"Surveyors, cartographers, and photogrammetrists",STEM Professional,106560.0,0.6098267228568267,0.5131709685344265,0.5614988456956265,0.09665575432240026
+prospective_ai,Prospective AI,223,Agricultural and food science technicians,STEM Professional,48320.0,0.44923467965768077,0.40217024004289825,0.4257024598502896,0.047064439614782516
+prospective_ai,Prospective AI,224,Chemical technicians,STEM Professional,75080.0,0.5413838292314509,0.36022961868531833,0.4508067239583846,0.18115421054613257
+prospective_ai,Prospective AI,226,Aircraft pilots and flight engineers,"Production, Transport & Farming",71800.0,0.6335423959482062,0.3252228589807837,0.4793826274644951,0.3083195369674225
+prospective_ai,Prospective AI,227,Air traffic controllers and airfield operations specialists,"Production, Transport & Farming",40060.0,0.4853485388964543,0.42870685295397704,0.4570276959252157,0.05664168594247726
+prospective_ai,Prospective AI,228,Broadcast and sound engineering technicians and radio operators,"Education, Health & Creative",74060.0,0.7689574435223004,0.37935239092645395,0.5741549172243773,0.3896050525958465
+prospective_ai,Prospective AI,229,Computer programmers,STEM Professional,316360.0,1.0887025123538887,0.41390428615182046,0.7513033992528546,0.6747982262020682
+prospective_ai,Prospective AI,233,Computer control programmers and operators,"Production, Transport & Farming",8780.0,0.32994128268352374,0.09190289864419661,0.2109220906638602,0.23803838403932714
+prospective_ai,Prospective AI,234,Paralegals and legal assistants,"Education, Health & Creative",78200.0,1.078184565180293,0.40614299258680464,0.7421637788835489,0.6720415725934884
+prospective_ai,Prospective AI,235,"Miscellaneous life, physical, and social science technicians",STEM Professional,419260.0,0.5269390279551956,0.40567872992465215,0.466308878939924,0.1212602980305435
+prospective_ai,Prospective AI,243,First-line supervisors of retail sales workers,Sales & Office,951060.0,0.43895697342129203,0.17506569837841834,0.3070113358998552,0.2638912750428737
+prospective_ai,Prospective AI,253,Insurance sales agents,Sales & Office,451660.0,0.7879843915125442,0.48113425945929095,0.6345593254859176,0.30685013205325323
+prospective_ai,Prospective AI,254,Appraisers and assessors of real estate,Management & Business,429500.0,0.6946170999334184,0.39155678952586037,0.5430869447296393,0.303060310407558
+prospective_ai,Prospective AI,255,"Securities, commodities, and financial services sales agents",Sales & Office,105200.0,0.7747807162915703,0.529794212145742,0.652287464218656,0.24498650414582834
+prospective_ai,Prospective AI,256,Advertising sales agents,Sales & Office,104120.0,0.5713414204985511,0.5461747702797705,0.5587580953891608,0.025166650218780617
+prospective_ai,Prospective AI,258,Sales engineers,Sales & Office,38900.0,0.87053015118498,0.5377979210866136,0.7041640361357969,0.3327322300983664
+prospective_ai,Prospective AI,274,"Sales representatives, wholesale and manufacturing",Sales & Office,1434260.0,0.5476082332304824,0.3742561176173317,0.460932175423907,0.17335211561315067
+prospective_ai,Prospective AI,275,Counter and rental clerks,Sales & Office,3298580.0,0.38849614543314387,0.30639264011771705,0.34744439277543054,0.08210350531542682
+prospective_ai,Prospective AI,276,Cashiers,Sales & Office,2129320.0,0.45895961781948935,0.3998426708033576,0.42940114431142345,0.05911694701613174
+prospective_ai,Prospective AI,277,"Door-to-door sales workers, news and street vendors, and related workers",Sales & Office,287280.0,0.3867320693738968,0.17926345756803308,0.2829977634709649,0.20746861180586373
+prospective_ai,Prospective AI,283,"Models, demonstrators, and product promoters",Sales & Office,16720.0,0.1995951898085794,0.0688909198087343,0.13424305480865684,0.1307042699998451
+prospective_ai,Prospective AI,303,First-line supervisors of office and administrative support workers,Sales & Office,802840.0,0.5149412074968542,0.2946357264314833,0.4047884669641687,0.22030548106537096
+prospective_ai,Prospective AI,313,Secretaries and administrative assistants,Sales & Office,4230580.0,0.8599891083810429,0.7498270851115291,0.804908096746286,0.11016202326951385
+prospective_ai,Prospective AI,315,Word processors and typists,Sales & Office,785360.0,0.5788315802400997,0.5482110743953076,0.5635213273177037,0.030620505844792145
+prospective_ai,Prospective AI,316,"Credit authorizers, checkers, and clerks",Sales & Office,156300.0,0.953972228943219,0.6869800823605187,0.8204761556518688,0.2669921465827003
+prospective_ai,Prospective AI,317,"Hotel, motel, and resort desk clerks",Sales & Office,68660.0,0.47663328105480807,0.28599431104952877,0.38131379605216836,0.1906389700052793
+prospective_ai,Prospective AI,318,Travel agents,Sales & Office,101480.0,0.6526521601489799,0.25317773872831356,0.4529149494386467,0.3994744214206663
+prospective_ai,Prospective AI,319,Receptionists and information clerks,Sales & Office,675680.0,0.5474693955639198,0.19979239089845935,0.37363089323118964,0.3476770046654605
+prospective_ai,Prospective AI,326,Order clerks,Sales & Office,355040.0,0.511646287185421,0.12853600145010327,0.3200911443177622,0.3831102857353178
+prospective_ai,Prospective AI,328,"Human resources assistants, except payroll and timekeeping",Sales & Office,79200.0,1.0254877416388366,0.46012733321302074,0.7428075374259288,0.5653604084258159
+prospective_ai,Prospective AI,329,Library technicians,"Education, Health & Creative",157720.0,0.2347074440002752,0.16619522074865822,0.20045133237446672,0.06851222325161699
+prospective_ai,Prospective AI,335,File clerks,Sales & Office,334040.0,0.46274702280545543,0.6308376130213337,0.5467923179133946,-0.16809059021587824
+prospective_ai,Prospective AI,336,Brokerage clerks,Sales & Office,153160.0,0.34260826793449506,0.7394547125062644,0.5410314902203797,-0.3968464445717693
+prospective_ai,Prospective AI,337,"Bookkeeping, accounting, and auditing clerks",Sales & Office,1797140.0,0.23076965071338934,0.7851034760872706,0.50793656340033,-0.5543338253738812
+prospective_ai,Prospective AI,338,Payroll and timekeeping clerks,Sales & Office,171520.0,0.25670489317459033,0.14854082426746446,0.20262285872102737,0.10816406890712588
+prospective_ai,Prospective AI,344,Billing and posting clerks ,Sales & Office,290020.0,0.6568980192168191,0.43953541134532775,0.5482167152810734,0.21736260787149136
+prospective_ai,Prospective AI,346,"Postal service mail sorters, processors, and processing machine operators",Sales & Office,7900.0,0.2997532170869863,0.07724539047884599,0.18849930378291616,0.22250782660814034
+prospective_ai,Prospective AI,347,Computer operators,STEM Professional,550340.0,0.8174181219571139,0.6813057067929575,0.7493619143750357,0.1361124151641564
+prospective_ai,Prospective AI,348,"Switchboard operators, including answering service",Sales & Office,388120.0,1.0770744483564898,0.3526349451664744,0.714854696761482,0.7244395031900154
+prospective_ai,Prospective AI,354,Postal service clerks,Sales & Office,276200.0,0.27130143831842457,0.06325036222769324,0.16727590027305891,0.2080510760907313
+prospective_ai,Prospective AI,355,Postal service mail carriers,Sales & Office,263440.0,0.03085356480003711,0.03085356480003711,0.03085356480003711,0.0
+prospective_ai,Prospective AI,356,"Mail clerks and mail machine operators, except postal service",Sales & Office,184740.0,0.307264938876514,0.12886743804435954,0.21806618846043677,0.17839750083215447
+prospective_ai,Prospective AI,357,Couriers and messengers,Sales & Office,92960.0,0.20442047607064848,0.04064122935711488,0.12253085271388169,0.1637792467135336
+prospective_ai,Prospective AI,359,Dispatchers,Sales & Office,98620.0,0.8628562945518339,0.43148449714446363,0.6471703958481486,0.43137179740737025
+prospective_ai,Prospective AI,364,Cargo and freight agents,Sales & Office,692360.0,0.25703144726252586,0.11883377725282285,0.18793261225767438,0.138197670009703
+prospective_ai,Prospective AI,365,Procurement clerks,Sales & Office,645080.0,0.23833298209602224,0.21784404908600194,0.22808851559101206,0.020488933010020305
+prospective_ai,Prospective AI,366,"Meter readers, utilities",Sales & Office,43200.0,0.13425769526661094,0.027399760488826665,0.0808287278777188,0.10685793477778427
+prospective_ai,Prospective AI,368,"Weighers, measurers, checkers, and samplers, recordkeeping",Sales & Office,82100.0,0.43340124068216984,0.09374530631735511,0.2635732734997625,0.3396559343648147
+prospective_ai,Prospective AI,373,"Transportation, storage, and distribution managers",Management & Business,382660.0,0.5347802803086967,0.28626362066317873,0.4105219504859378,0.248516659645518
+prospective_ai,Prospective AI,375,"Claims adjusters, appraisers, examiners, and investigators",Management & Business,165760.0,0.812863550691885,0.38622420593240586,0.5995438783121454,0.4266393447594791
+prospective_ai,Prospective AI,376,Customer service representatives,Sales & Office,256440.0,0.9284840984054817,0.5785260881993314,0.7535050933024066,0.34995801020615036
+prospective_ai,Prospective AI,377,"Eligibility interviewers, government programs",Sales & Office,24940.0,0.6669765722661617,0.37888399236893794,0.5229302823175498,0.28809257989722376
+prospective_ai,Prospective AI,378,Bill and account collectors,Sales & Office,87720.0,0.4298004494104484,0.5342572213816229,0.48202883539603575,-0.10445677197117448
+prospective_ai,Prospective AI,379,"Office clerks, general",Sales & Office,1808040.0,0.6461376687459607,0.5580626523413343,0.6021001605436476,0.08807501640462634
+prospective_ai,Prospective AI,383,Tellers,Sales & Office,556620.0,0.6742644278229523,0.31711449449998486,0.4956894611614685,0.3571499333229674
+prospective_ai,Prospective AI,384,Proofreaders and copy markers,Sales & Office,29900.0,1.0064318122365896,0.5333112937734018,0.7698715530049955,0.4731205184631878
+prospective_ai,Prospective AI,385,Data entry keyers,Sales & Office,416420.0,0.984621647980815,0.25220128474202014,0.6184114663614175,0.7324203632387949
+prospective_ai,Prospective AI,386,Statistical assistants,Sales & Office,146180.0,1.1095660743904987,0.4905406405793685,0.8000533574849337,0.6190254338111302
+prospective_ai,Prospective AI,387,Teacher assistants,"Education, Health & Creative",230640.0,0.21717968644352215,0.05695529592537466,0.13706749118444841,0.1602243905181475
+prospective_ai,Prospective AI,389,"Court, municipal, and license clerks",Sales & Office,464520.0,0.7781888839754597,0.8313480699395349,0.8047684769574974,-0.053159185964075206
+prospective_ai,Prospective AI,405,Maids and housekeeping cleaners,Service,1093400.0,0.0,0.0,0.0,0.0
+prospective_ai,Prospective AI,408,Laundry and dry-cleaning workers,"Production, Transport & Farming",171560.0,0.17288521510599827,0.013886615530811856,0.09338591531840507,0.15899859957518642
+prospective_ai,Prospective AI,415,"First-line supervisors of protective service workers, all other",Service,22760.0,0.22512261311518483,0.571580328634653,0.398351470874919,-0.3464577155194682
+prospective_ai,Prospective AI,417,First-line supervisors of fire fighting and prevention workers,Service,241500.0,0.22096350260105446,0.19208710482055455,0.20652530371080452,0.028876397780499913
+prospective_ai,Prospective AI,418,First-line supervisors of police and detectives,Service,500880.0,0.5810808857617921,0.3212025659470608,0.4511417258544265,0.25987831981473125
+prospective_ai,Prospective AI,423,First-line supervisors of correctional officers,Service,150120.0,0.058291195295508406,0.21934394166576857,0.13881756848063848,-0.16105274637026015
+prospective_ai,Prospective AI,425,Crossing guards,Service,38080.0,0.007405121206781918,0.07793446110221855,0.04266979115450024,-0.07052933989543664
+prospective_ai,Prospective AI,426,Private detectives and investigators,Service,539620.0,0.38765621266949035,0.5058420614488826,0.4467491370591864,-0.1181858487793922
+prospective_ai,Prospective AI,427,Animal control workers,Service,98320.0,0.2810964495571063,0.1357239661427743,0.20841020784994027,0.14537248341433198
+prospective_ai,Prospective AI,433,First-line supervisors of food preparation and serving workers,Service,250940.0,0.22542828220792002,0.16662782688437483,0.19602805454614744,0.05880045532354519
+prospective_ai,Prospective AI,434,Bartenders,Service,291740.0,0.25221484676746114,0.11075366743511313,0.18148425710128713,0.14146117933234803
+prospective_ai,Prospective AI,435,Waiters and waitresses,Service,1804660.0,0.1997718130878405,0.08765645373400277,0.14371413341092162,0.11211535935383773
+prospective_ai,Prospective AI,436,Chefs and head cooks,Service,1527060.0,0.08888502831335471,0.12332324105739083,0.10610413468537278,-0.03443821274403612
+prospective_ai,Prospective AI,439,Food preparation workers,Service,117760.0,0.017476191207996865,0.02621428681199529,0.02184523900999608,-0.008738095603998425
+prospective_ai,Prospective AI,444,"Combined food preparation and serving workers, including fast food",Service,1382580.0,0.2648088167999478,0.06632519864247777,0.16556700772121277,0.19848361815747
+prospective_ai,Prospective AI,445,Dental assistants,Service,175460.0,0.11617203508611078,0.2901202325970601,0.20314613384158545,-0.1739481975109493
+prospective_ai,Prospective AI,447,"Nursing, psychiatric, and home health aides",Service,1787580.0,0.19644297727780485,0.2636220019327595,0.23003248960528216,-0.06717902465495462
+prospective_ai,Prospective AI,448,First-line supervisors of housekeeping and janitorial workers,Service,112340.0,0.2376083187125343,0.1537809879191639,0.1956946533158491,0.0838273307933704
+prospective_ai,Prospective AI,450,"First-line supervisors of landscaping, lawn service, and groundskeeping workers",Service,20700.0,0.35681504726569185,0.12970580303900636,0.24326042515234914,0.2271092442266855
+prospective_ai,Prospective AI,451,Grounds maintenance workers,Service,411000.0,0.016904459028019014,0.012681531708875616,0.014792995368447316,0.004222927319143399
+prospective_ai,Prospective AI,453,Janitors and building cleaners,Service,2070360.0,0.007453987707654876,0.04223926367671096,0.024846625692182916,-0.03478527596905608
+prospective_ai,Prospective AI,455,Pest control workers,Service,30940.0,0.0334548948424935,0.0030413540765770455,0.018248124459535272,0.03041354076591645
+prospective_ai,Prospective AI,457,Barbers,Service,31880.0,0.24169079387079026,0.06711536270733633,0.1544030782890633,0.17457543116345392
+prospective_ai,Prospective AI,458,"Hairdressers, hairstylists, and cosmetologists",Service,357900.0,0.18975587498345398,0.16800402511720436,0.17887995005032917,0.021751849866249617
+prospective_ai,Prospective AI,459,First-line supervisors of gaming workers,Service,158240.0,0.2898933180552608,0.17691066154714324,0.233401989801202,0.11298265650811756
+prospective_ai,Prospective AI,461,Tour and travel guides,Service,29600.0,0.6052019405535957,0.22573657823372176,0.41546925939365875,0.37946536231987393
+prospective_ai,Prospective AI,462,"Ushers, lobby attendants, and ticket takers",Service,29820.0,0.16399131481347956,0.12480553975344685,0.1443984272834632,0.03918577506003271
+prospective_ai,Prospective AI,464,"Baggage porters, bellhops, and concierges",Service,21420.0,0.5458941191582812,0.18696936014800764,0.36643173965314446,0.3589247590102736
+prospective_ai,Prospective AI,466,Recreation and fitness workers,Service,62540.0,0.8907727879067112,0.27272174065074145,0.5817472642787263,0.6180510472559697
+prospective_ai,Prospective AI,468,Childcare workers,Service,703400.0,0.19539537178944472,0.13705795967030385,0.16622666572987427,0.05833741211914087
+prospective_ai,Prospective AI,469,Embalmers and funeral attendants,Service,197140.0,0.05323004482704755,0.263196577091507,0.15821331095927732,-0.20996653226445947
+prospective_ai,Prospective AI,470,First-line supervisors of personal service workers,Service,25360.0,0.2955574666130631,0.3632912018711275,0.32942433424209533,-0.06773373525806442
+prospective_ai,Prospective AI,471,Flight attendants,"Production, Transport & Farming",69820.0,0.2840042524554061,0.20949036582062014,0.2467473091380131,0.07451388663478598
+prospective_ai,Prospective AI,472,Animal trainers,Service,64700.0,0.3787769525814126,0.35168947964064956,0.365233216111031,0.027087472940763024
+prospective_ai,Prospective AI,473,"Farmers, ranchers, and other agricultural managers",Management & Business,220.0,0.4174325899284884,0.38558009089532275,0.40150634041190564,0.03185249903316567
+prospective_ai,Prospective AI,479,Miscellaneous agricultural workers ,"Production, Transport & Farming",1070620.0,0.27386887235284396,0.14821588227019336,0.21104237731151865,0.1256529900826506
+prospective_ai,Prospective AI,488,"Graders and sorters, agricultural products","Production, Transport & Farming",28800.0,0.4971431100533579,0.0,0.24857155502667894,0.4971431100533579
+prospective_ai,Prospective AI,489,Agricultural inspectors,"Production, Transport & Farming",1240.0,0.22559591713673224,0.21053038548687508,0.21806315131180365,0.015065531649857161
+prospective_ai,Prospective AI,496,"First-line supervisors of farming, fishing, and forestry workers","Production, Transport & Farming",117440.0,0.30492269608705064,0.16994302159768748,0.23743285884236903,0.13497967448936316
+prospective_ai,Prospective AI,498,Fishers and related fishing workers,"Production, Transport & Farming",29500.0,0.40330677086146915,0.09869046641458619,0.2509986186380277,0.304616304446883
+prospective_ai,Prospective AI,503,"First-line supervisors of mechanics, installers, and repairers","Construction, Repair & Install",151620.0,0.4439092920548666,0.11708311464816969,0.2804962033515182,0.32682617740669695
+prospective_ai,Prospective AI,505,Automotive service technicians and mechanics,"Construction, Repair & Install",795220.0,0.134829826290936,0.3216597593676527,0.22824479282929436,-0.18682993307671666
+prospective_ai,Prospective AI,507,Bus and truck mechanics and diesel engine specialists,"Construction, Repair & Install",145040.0,0.05308119816380761,0.016762483630676082,0.034921840897241846,0.03631871453313153
+prospective_ai,Prospective AI,508,Aircraft mechanics and service technicians,"Construction, Repair & Install",108980.0,0.29882572152217907,0.009028324617185033,0.15392702306968203,0.289797396904994
+prospective_ai,Prospective AI,509,Small engine mechanics,"Construction, Repair & Install",30220.0,0.0637065874386657,0.0360501040976036,0.04987834576813465,0.027656483341062098
+prospective_ai,Prospective AI,514,Automotive body and related repairers,"Construction, Repair & Install",165740.0,0.06410438864771766,0.044189301836100106,0.054146845241908874,0.01991508681161755
+prospective_ai,Prospective AI,516,Heavy vehicle and mobile equipment service technicians and mechanics,"Construction, Repair & Install",194840.0,0.08810538245573644,0.09662689464378953,0.092366138549763,-0.008521512188053082
+prospective_ai,Prospective AI,518,Industrial and refractory machinery mechanics,"Construction, Repair & Install",484200.0,0.45201639925933457,0.07380783356349721,0.2629121164114159,0.3782085656958374
+prospective_ai,Prospective AI,519,"Maintenance workers, machinery","Construction, Repair & Install",46800.0,0.2153512476781663,0.07525567049246006,0.14530345908531317,0.14009557718570625
+prospective_ai,Prospective AI,523,"Electrical and electronics repairers, industrial and utility","Construction, Repair & Install",136580.0,0.4654364423044027,0.14904500774652257,0.30724072502546257,0.3163914345578801
+prospective_ai,Prospective AI,525,"Computer, automated teller, and office machine repairers","Construction, Repair & Install",46320.0,0.34482019054046614,0.23764393109759374,0.29123206081902997,0.1071762594428724
+prospective_ai,Prospective AI,526,Home appliance repairers,"Construction, Repair & Install",64680.0,0.12739075896188032,0.10994735426771425,0.11866905661479728,0.017443404694166068
+prospective_ai,Prospective AI,527,Radio and telecommunications equipment installers and repairers,"Construction, Repair & Install",320440.0,0.07926685225331853,0.12705379052673182,0.10316032139002519,-0.04778693827341329
+prospective_ai,Prospective AI,533,Avionics technicians,"Construction, Repair & Install",65680.0,0.11107221200215223,0.03145740531351446,0.07126480865783334,0.07961480668863777
+prospective_ai,Prospective AI,534,"Heating, air conditioning, and refrigeration mechanics and installers","Construction, Repair & Install",125780.0,0.14043324562775492,0.11000855843120587,0.12522090202948039,0.030424687196549047
+prospective_ai,Prospective AI,535,Precision instrument and equipment repairers,"Construction, Repair & Install",52080.0,0.18754174743149227,0.20143234614012484,0.19448704678580858,-0.013890598708632573
+prospective_ai,Prospective AI,536,Locksmiths and safe repairers,"Construction, Repair & Install",12680.0,0.0,0.0,0.0,0.0
+prospective_ai,Prospective AI,539,Control and valve installers and repairers,"Construction, Repair & Install",28540.0,0.017979889287282134,0.028167424486462093,0.023073656886872115,-0.010187535199179958
+prospective_ai,Prospective AI,543,Elevator installers and repairers,"Construction, Repair & Install",20060.0,0.07773282239715446,0.08636980266361437,0.0820513125303844,-0.008636980266459912
+prospective_ai,Prospective AI,544,Millwrights,"Construction, Repair & Install",135360.0,0.0,0.0,0.0,0.0
+prospective_ai,Prospective AI,549,"Maintenance and repair workers, general","Construction, Repair & Install",524840.0,0.20694392050835234,0.164890385264811,0.1859171528865817,0.04205353524354133
+prospective_ai,Prospective AI,558,First-line supervisors of construction trades and extraction workers,"Construction, Repair & Install",547580.0,0.5549029099547022,0.2960308893367832,0.4254668996457427,0.258872020617919
+prospective_ai,Prospective AI,563,"Brickmasons, blockmasons, and stonemasons","Construction, Repair & Install",248160.0,0.06261236827665245,0.04787321583581508,0.05524279205623377,0.014739152440837372
+prospective_ai,Prospective AI,567,Carpenters,"Construction, Repair & Install",1010920.0,0.13536279252048503,0.08168839768459664,0.10852559510254084,0.05367439483588839
+prospective_ai,Prospective AI,573,"Drywall installers, ceiling tile installers, and tapers","Construction, Repair & Install",81160.0,0.07971654477866853,0.05275233554810791,0.06623444016338823,0.026964209230560622
+prospective_ai,Prospective AI,575,Electricians,"Construction, Repair & Install",581220.0,0.2342703327705362,0.09158939778515812,0.16292986527784717,0.14268093498537807
+prospective_ai,Prospective AI,577,"Electric motor, power tool, and related repairers","Construction, Repair & Install",103300.0,0.046519046184897335,0.06474861605401819,0.05563383111945777,-0.018229569869120853
+prospective_ai,Prospective AI,579,"Painters, construction and maintenance","Construction, Repair & Install",323380.0,0.03939782492811049,0.14704419544899522,0.09322101018855285,-0.10764637052088473
+prospective_ai,Prospective AI,584,Plasterers and stucco masons,"Construction, Repair & Install",22620.0,0.0240622851553559,0.08822837890282192,0.05614533202908891,-0.06416609374746603
+prospective_ai,Prospective AI,585,"Pipelayers, plumbers, pipefitters, and steamfitters","Construction, Repair & Install",435160.0,0.3224646571436983,0.0830326199213212,0.20274863853250974,0.2394320372223771
+prospective_ai,Prospective AI,588,"Cement masons, concrete finishers, and terrazzo workers","Construction, Repair & Install",67160.0,0.0,0.0,0.0,0.0
+prospective_ai,Prospective AI,589,Glaziers,"Construction, Repair & Install",29540.0,0.17518812491553967,0.05255643747459358,0.11387228119506662,0.1226316874409461
+prospective_ai,Prospective AI,593,Insulation workers,"Construction, Repair & Install",54960.0,0.0790205358341129,0.0882231087560234,0.08362182229506816,-0.009202572921910498
+prospective_ai,Prospective AI,595,Roofers,"Construction, Repair & Install",108060.0,0.0,0.0,0.0,0.0
+prospective_ai,Prospective AI,597,Reinforcing iron and rebar workers,"Construction, Repair & Install",89700.0,0.16249618893367807,0.07616151378618005,0.11932885135992904,0.08633467514749801
+prospective_ai,Prospective AI,598,"Earth drillers, except oil and gas","Construction, Repair & Install",19660.0,0.1614531879035237,0.1998529859918825,0.1806530869477031,-0.038399798088358805
+prospective_ai,Prospective AI,599,"Paving, surfacing, and tamping equipment operators","Construction, Repair & Install",252560.0,0.08206185991635669,0.08369548086263032,0.08287867038949351,-0.0016336209462736312
+prospective_ai,Prospective AI,614,"Derrick, rotary drill, and service unit operators, oil, gas, and mining","Construction, Repair & Install",74340.0,0.20351734667551122,0.09681939882979881,0.15016837275265504,0.1066979478457124
+prospective_ai,Prospective AI,615,"Explosives workers, ordnance handling experts, and blasters","Construction, Repair & Install",10880.0,0.09131318644844882,0.044352119132188984,0.06783265279031891,0.04696106731625984
+prospective_ai,Prospective AI,616,Mining machine operators,"Construction, Repair & Install",92280.0,0.27523618435214114,0.04829968067080571,0.16176793251147345,0.22693650368133544
+prospective_ai,Prospective AI,617,Other extraction workers,"Construction, Repair & Install",51960.0,0.15372643969818803,0.027950261763273882,0.09083835073073097,0.12577617793491414
+prospective_ai,Prospective AI,628,First-line supervisors of production and operating workers,"Production, Transport & Farming",1917860.0,0.44531350530753483,0.19836423900692304,0.32183887215722895,0.24694926630061179
+prospective_ai,Prospective AI,634,Tool and die makers,"Production, Transport & Farming",193400.0,0.38042126056528547,0.21510275308284635,0.29776200682406595,0.16531850748243912
+prospective_ai,Prospective AI,637,Machinists,"Production, Transport & Farming",519260.0,0.23967348387472515,0.10324480476328766,0.1714591443190064,0.13642867911143747
+prospective_ai,Prospective AI,643,Boilermakers,"Construction, Repair & Install",37500.0,0.07155588310588207,0.2325566200941927,0.15205625160003738,-0.16100073698831063
+prospective_ai,Prospective AI,649,Etchers and engravers,"Production, Transport & Farming",13740.0,0.3448260092133898,0.13283469893209707,0.23883035407274344,0.21199131028129273
+prospective_ai,Prospective AI,653,Sheet metal workers,"Construction, Repair & Install",152820.0,0.22517071697167398,0.13486877446736636,0.18001974571952017,0.09030194250430762
+prospective_ai,Prospective AI,657,Cabinetmakers and bench carpenters,"Production, Transport & Farming",54160.0,0.20553417579022704,0.06233289672324369,0.1339335362567354,0.14320127906698335
+prospective_ai,Prospective AI,658,Furniture finishers,"Production, Transport & Farming",31140.0,0.2330403382364877,0.062162327464794116,0.1476013328506409,0.1708780107716936
+prospective_ai,Prospective AI,666,"Tailors, dressmakers, and sewers","Production, Transport & Farming",129740.0,0.08193020112148781,0.11530828681241631,0.09861924396695206,-0.0333780856909285
+prospective_ai,Prospective AI,668,Upholsterers,"Production, Transport & Farming",44360.0,0.12769360323618056,0.0933179002324928,0.11050575173433666,0.034375703003687766
+prospective_ai,Prospective AI,669,Shoe and leather workers and repairers,"Production, Transport & Farming",27560.0,0.006527395341116683,0.08523746238476483,0.04588242886294075,-0.07871006704364815
+prospective_ai,Prospective AI,675,"Molders, shapers, and casters, except metal and plastic","Production, Transport & Farming",99340.0,0.06019474708988107,0.08090055715934535,0.07054765212461321,-0.020705810069464287
+prospective_ai,Prospective AI,677,"Opticians, dispensing","Education, Health & Creative",43840.0,0.28140134263293903,0.16961839491513359,0.2255098687740363,0.11178294771780545
+prospective_ai,Prospective AI,678,Health practitioner support technologists and technicians,"Education, Health & Creative",38520.0,0.31591495651713924,0.16678581104775736,0.24135038378244833,0.14912914546938189
+prospective_ai,Prospective AI,679,Print binding and finishing workers,"Production, Transport & Farming",31460.0,0.1098205236345507,0.20269388011932243,0.1562572018769366,-0.09287335648477173
+prospective_ai,Prospective AI,684,"Model makers and patternmakers, metal and plastic","Production, Transport & Farming",93580.0,0.31233853082625945,0.07286312535294621,0.1926008280896028,0.23947540547331325
+prospective_ai,Prospective AI,686,"Butchers and other meat, poultry, and fish processing workers","Production, Transport & Farming",275540.0,0.07979420698110604,0.05881275467082755,0.0693034808259668,0.020981452310278488
+prospective_ai,Prospective AI,687,Bakers,"Production, Transport & Farming",106960.0,0.056433729950024825,0.09338439556703006,0.07490906275852745,-0.03695066561700523
+prospective_ai,Prospective AI,688,Food batchmakers,"Production, Transport & Farming",27840.0,0.25219540792001055,0.16507346264260708,0.2086344352813088,0.08712194527740347
+prospective_ai,Prospective AI,694,Water and wastewater treatment plant and system operators,"Production, Transport & Farming",32640.0,0.4894809051754291,0.02998724474984455,0.2597340749626368,0.45949366042558454
+prospective_ai,Prospective AI,695,"Power plant operators, distributors, and dispatchers","Production, Transport & Farming",27520.0,0.5276922872904768,0.2244334725340687,0.3760628799122728,0.3032588147564081
+prospective_ai,Prospective AI,696,Stationary engineers and boiler operators,"Production, Transport & Farming",129340.0,0.34294368184025614,0.04589856031844728,0.19442112107935172,0.29704512152180884
+prospective_ai,Prospective AI,699,Miscellaneous plant and system operators,"Production, Transport & Farming",52060.0,0.5888082654936401,0.20877317976148804,0.39879072262756404,0.38003508573215206
+prospective_ai,Prospective AI,703,"Lathe and turning machine tool setters, operators, and tenders, metal and plastic","Production, Transport & Farming",198460.0,0.212839350945629,0.09860251278980871,0.15572093186771888,0.1142368381558203
+prospective_ai,Prospective AI,706,"Cutting, punching, and press machine setters, operators, and tenders, metal and plastic","Production, Transport & Farming",182580.0,0.21889483513031738,0.11090074802182465,0.164897791576071,0.10799408710849273
+prospective_ai,Prospective AI,719,"Molders and molding machine setters, operators, and tenders, metal and plastic","Production, Transport & Farming",162960.0,0.23799669924106262,0.04465132551083199,0.14132401237594733,0.19334537373023064
+prospective_ai,Prospective AI,727,"Sawing machine setters, operators, and tenders, wood","Production, Transport & Farming",103520.0,0.20831546401755288,0.0746212896667445,0.14146837684214866,0.13369417435080838
+prospective_ai,Prospective AI,729,"Woodworking machine setters, operators, and tenders, except sawing","Production, Transport & Farming",13980.0,0.32085503013104283,0.15430815044802532,0.23758159028953404,0.1665468796830175
+prospective_ai,Prospective AI,733,"Woodworkers, all other","Production, Transport & Farming",36220.0,0.32089435625752644,0.15288843027535623,0.23689139326644132,0.1680059259821702
+prospective_ai,Prospective AI,736,Prepress technicians and workers,"Production, Transport & Farming",428840.0,0.1462756376302526,0.18040415980857838,0.16333989871941546,-0.03412852217832579
+prospective_ai,Prospective AI,744,Sewing machine operators,"Production, Transport & Farming",944840.0,0.08780230343319774,0.05853486895546517,0.07316858619433145,0.02926743447773257
+prospective_ai,Prospective AI,747,"Pressers, textile, garment, and related materials","Production, Transport & Farming",105800.0,0.07519764274190484,0.03759882137089601,0.056398232056400426,0.037598821371008825
+prospective_ai,Prospective AI,749,"Textile knitting and weaving machine setters, operators, and tenders","Production, Transport & Farming",343400.0,0.40019520265936126,0.24496865062235965,0.3225819266408605,0.1552265520370016
+prospective_ai,Prospective AI,753,Adhesive bonding machine operators and tenders,"Production, Transport & Farming",38420.0,0.2556483217926209,0.112500962649877,0.18407464222124897,0.14314735914274393
+prospective_ai,Prospective AI,754,Packaging and filling machine operators and tenders,"Production, Transport & Farming",129760.0,0.36773801809696594,0.21496946269668213,0.29135374039682405,0.1527685554002838
+prospective_ai,Prospective AI,755,"Extruding and drawing machine setters, operators, and tenders, metal and plastic","Production, Transport & Farming",50320.0,0.21266715125757515,0.07435919544508199,0.1435131733513286,0.13830795581249317
+prospective_ai,Prospective AI,756,"Crushing, grinding, polishing, mixing, and blending workers","Production, Transport & Farming",113280.0,0.3024696845529092,0.15246061480339,0.22746514967814963,0.1500090697495192
+prospective_ai,Prospective AI,757,"Chemical processing machine setters, operators, and tenders","Production, Transport & Farming",73260.0,0.15400702608843042,0.10939731727187488,0.13170217168015266,0.04460970881655554
+prospective_ai,Prospective AI,763,"Food and tobacco roasting, baking, and drying machine operators and tenders","Production, Transport & Farming",7180.0,0.3740150734284385,0.08369016925952925,0.22885262134398388,0.2903249041689092
+prospective_ai,Prospective AI,765,"Paper goods machine setters, operators, and tenders","Production, Transport & Farming",35500.0,0.334998436149721,0.06090880657260456,0.1979536213611628,0.27408962957711647
+prospective_ai,Prospective AI,766,"Metal furnace operators, tenders, pourers, and casters","Production, Transport & Farming",154960.0,0.19864863594665255,0.06756070922956592,0.1331046725881092,0.13108792671708663
+prospective_ai,Prospective AI,769,Food cooking machine operators and tenders,"Production, Transport & Farming",265320.0,0.204097019132011,0.10631785299424863,0.1552074360631298,0.09777916613776237
+prospective_ai,Prospective AI,774,Photographic process workers and processing machine operators,"Production, Transport & Farming",93920.0,0.30982847430695604,0.19007527942964147,0.24995187686829873,0.11975319487731456
+prospective_ai,Prospective AI,779,"Forging machine setters, operators, and tenders, metal and plastic","Production, Transport & Farming",2961980.0,0.22053034904816113,0.08033437077244907,0.15043235991030507,0.14019597827571206
+prospective_ai,Prospective AI,783,"Welding, soldering, and brazing workers","Production, Transport & Farming",792160.0,0.20256461506523502,0.1391944084836198,0.1708795117744274,0.06337020658161521
+prospective_ai,Prospective AI,785,"Aircraft structure, surfaces, rigging, and systems assemblers","Production, Transport & Farming",1904400.0,0.572670403710615,0.12368479448081918,0.3481775990957171,0.4489856092297958
+prospective_ai,Prospective AI,789,Painting workers,"Production, Transport & Farming",33640.0,0.1883915912692291,0.017987355230533898,0.1031894732498815,0.1704042360386952
+prospective_ai,Prospective AI,799,"Inspectors, testers, sorters, samplers, and weighers","Production, Transport & Farming",1046920.0,0.4250930522732119,0.12212837211678898,0.27361071219500044,0.30296468015642297
+prospective_ai,Prospective AI,803,Supervisors of transportation and material moving workers,"Production, Transport & Farming",30640.0,0.447713337994697,0.22972936677798927,0.33872135238634316,0.2179839712167077
+prospective_ai,Prospective AI,804,Driver/sales workers and truck drivers,"Production, Transport & Farming",2906160.0,0.10780042573741795,0.191444171187072,0.14962229846224498,-0.08364374544965404
+prospective_ai,Prospective AI,808,Bus drivers,"Production, Transport & Farming",388220.0,0.1270603025906665,0.12505407987206518,0.12605719123136586,0.0020062227186013193
+prospective_ai,Prospective AI,809,"Ambulance drivers and attendants, except emergency medical technicians","Production, Transport & Farming",158260.0,0.29119866334497163,0.25263661549728844,0.27191763942113006,0.03856204784768319
+prospective_ai,Prospective AI,813,Parking lot attendants,"Production, Transport & Farming",35620.0,0.48471802317550694,0.1668442058004768,0.32578111448799185,0.3178738173750302
+prospective_ai,Prospective AI,823,Railroad conductors and yardmasters,"Production, Transport & Farming",48740.0,0.45074628641734715,0.44049505942963363,0.44562067292349045,0.010251226987713524
+prospective_ai,Prospective AI,824,Locomotive engineers and operators,"Production, Transport & Farming",84960.0,0.7700494206320169,0.3874102681950527,0.5787298444135348,0.38263915243696417
+prospective_ai,Prospective AI,829,Sailors and marine oilers,"Production, Transport & Farming",76820.0,0.23752340819272932,0.13546825164659732,0.18649582991966332,0.10205515654613201
+prospective_ai,Prospective AI,834,"Railroad brake, signal, and switch operators","Production, Transport & Farming",88260.0,0.26631462684435336,0.16709821799706118,0.21670642242070728,0.09921640884729219
+prospective_ai,Prospective AI,844,Operating engineers and other construction equipment operators,"Construction, Repair & Install",227220.0,0.04635275193401856,0.08209432632219857,0.06422353912810855,-0.03574157438818001
+prospective_ai,Prospective AI,848,Crane and tower operators,"Production, Transport & Farming",167040.0,0.09690645063579728,0.09014099713153852,0.09352372388366789,0.006765453504258764
+prospective_ai,Prospective AI,859,"Dredge, excavating, and loading machine operators","Production, Transport & Farming",339900.0,0.09056645469608081,0.05430143977383025,0.07243394723495553,0.03626501492225056
+prospective_ai,Prospective AI,865,"Helpers—installation, maintenance, and repair workers ","Construction, Repair & Install",139680.0,0.04897368909509796,0.09794737819034285,0.07346053364272039,-0.048973689095244896
+prospective_ai,Prospective AI,866,"Helpers, construction trades","Construction, Repair & Install",13360.0,0.0,0.0,0.0,0.0
+prospective_ai,Prospective AI,869,Construction laborers,"Construction, Repair & Install",936720.0,0.07434094313332529,0.039356969894140156,0.05684895651373273,0.03498397323918513
+prospective_ai,Prospective AI,873,Helpers—production workers,"Production, Transport & Farming",125100.0,0.24686415534167094,0.014221963755900175,0.13054305954878556,0.23264219158577076
+prospective_ai,Prospective AI,875,Refuse and recyclable material collectors,"Production, Transport & Farming",69620.0,0.08805499441543756,0.07756779265092874,0.08281139353318316,0.010487201764508819
+prospective_ai,Prospective AI,878,Machine feeders and offbearers,"Production, Transport & Farming",119160.0,0.24835859892771417,0.022578054447875483,0.13546832668779482,0.2257805444798387
+prospective_ai,Prospective AI,887,Automotive and watercraft service attendants   ,"Production, Transport & Farming",499440.0,0.020390360014051923,0.03629960902066076,0.028344984517356342,-0.01590924900660884
+prospective_ai,Prospective AI,888,"Packers and packagers, hand","Production, Transport & Farming",677360.0,0.31425987757811025,0.06983552835060582,0.19204770296435802,0.24442434922750444
+prospective_ai,Prospective AI,889,Rail-track laying and maintenance equipment operators,"Production, Transport & Farming",2751660.0,0.15532127772823692,0.09712444850987927,0.12622286311905812,0.05819682921835766

@@ -2,14 +2,16 @@
 
     python3 code/exposure/occupation_exposure.py      (run_all.sh, step "exposure")
 
-Reads, for each model, its rows of measure/task_measures.csv (coreness and the technology flags of every
-task); the task weights (task time and task value) in measure/onet_tasks.csv; the
+Reads each model's task measures (coreness and the technology flags of every task: measure/task_measures.csv for
+Claude Fable 5.2, data/alternative_models/task_measures.csv for the other three; code/baseline.py); the task weights (task time and task value) in measure/onet_tasks.csv; the
 May 2025 OEWS national file and the crosswalk. Writes:
 
   data/crosswalks/onet_oews_weights.csv          the wage-bill weight of each O*NET occupation
-  measure/models/<model>/data/occupation_exposure_<definition>_oews.csv
-                                                      occupation exposure for three technology definitions
-  measure/models/<model>/normalized/descriptive_occupations_c.csv
+  <model folder>/occupation_exposure_<definition>_oews.csv
+                                                      occupation exposure for three technology definitions;
+                                                      the model folder is measure/ for Claude Fable 5.2 and
+                                                      data/alternative_models/<model>/ for the others
+  <model folder>/descriptive_occupations_c.csv
                                                       the same exposure, three definitions in one long table
   data/exposure/occ_exposure_models.dta    exposure to past automation under the baseline (code/baseline.py)
                                                       and, for each alternative model, its coreness with the
@@ -45,9 +47,9 @@ B = baseline.BASELINE
 KEY = ["onet_soc_code", "task_number"]
 OCC = "occ1990dd_18"
 FLAGS = {"oews": "has_any_automation", "current_ai_oews": "has_ai",
-         "current_plus_capability_tooling_ai_oews": "prospective_ai"}
-NORMALIZED = {"automation_nonai": "oews", "current_ai": "current_ai_oews",
-              "current_plus_capability_tooling_ai": "current_plus_capability_tooling_ai_oews"}
+         "prospective_ai_oews": "prospective_ai"}
+NORMALIZED = {"past_automation": "oews", "current_ai": "current_ai_oews",
+              "prospective_ai": "prospective_ai_oews"}
 COLUMNS = [OCC, "n_onet_codes", "ntasks", "core_expo", "periph_expo",
            "avg_exposure_unw", "inner_core_unw", "inner_peri_unw", "avg_exposure_wt", "inner_core_wt", "inner_peri_wt",
            "avg_exposure_wv", "inner_core_wv", "inner_peri_wv", "avg_exposure_wp", "inner_core_wp", "inner_peri_wp"]
@@ -57,7 +59,7 @@ VERSIONS = [("baseline", B, B)] + [v for m in baseline.ALTERNATIVES for v in
 
 
 def release(m: str) -> Path:
-    return PKG / "measure" / "models" / f"{m}"
+    return baseline.release_dir(m)
 
 
 def tasks(m: str) -> pd.DataFrame:
@@ -109,7 +111,7 @@ def main() -> None:
     ntask_w = base.groupby("onet_soc_code").size().rename("oews_weight").reset_index()
 
     for m in MODELS:
-        t, data = T[m], release(m) / "data"
+        t, data = T[m], release(m)
         nt = census(onet_exposure(t, "has_any_automation", t.coreness), ntask_w, cw)
         kept = pd.read_csv(data / "occupation_exposure_ntasks.csv")[COLUMNS].sort_values(OCC).reset_index(drop=True)
         dev = float(np.nanmax(np.abs(nt.to_numpy(float) - kept.to_numpy(float))))
@@ -121,7 +123,7 @@ def main() -> None:
             e.to_csv(data / f"occupation_exposure_{stem}.csv", index=False)
             built[stem] = e.set_index(OCC)
         # the long table of the three frontiers that code/measurement/tab_val_existing.py reads
-        norm = release(m) / "normalized" / "descriptive_occupations_c.csv"
+        norm = release(m) / "descriptive_occupations_c.csv"
         d = pd.read_csv(norm)
         for frontier, stem in NORMALIZED.items():
             sel = d.technology_frontier == frontier
@@ -137,7 +139,7 @@ def main() -> None:
         o = onet_exposure(T[tm], "has_any_automation", T[cm].coreness)
         e = census(o, oews, cw)[[OCC, "inner_core_wp", "inner_peri_wp", "avg_exposure_wp"]]
         if cm == tm:   # a model's own measure equals its exposure file
-            r = pd.read_csv(release(cm) / "data" / "occupation_exposure_oews.csv")
+            r = pd.read_csv(release(cm) / "occupation_exposure_oews.csv")
             assert np.abs(r[["inner_core_wp", "inner_peri_wp", "avg_exposure_wp"]].to_numpy()
                           - e[["inner_core_wp", "inner_peri_wp", "avg_exposure_wp"]].to_numpy()).max() < 1e-15
         rows.append(e.assign(version=version))

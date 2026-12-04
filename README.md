@@ -14,9 +14,10 @@ Claude Opus 5.5, GPT-6.2 Sol and GPT-6 Astra answered the same prompts. The pack
 core and peripheral exposure of the paper's 306 Census occupations, and relates long differences from the 1980 Census
 to the pooled 2017–19 ACS, across occupations and occupation-by-demographic cells, to that exposure.
 
-It starts from the models' final measures (`measure/task_measures.csv`) and the built occupation panels
-(`data/panel/`, aggregates of IPUMS USA microdata, which are not redistributed); running the models again is not part
-of the package. `docs/DATA_CONSTRUCTION.md` describes how each was built.
+It starts from the models' final measures and the built occupation panels (`data/panel/`, aggregates of IPUMS USA
+microdata, which are not redistributed); running the models again is not part of the package. `measure/` holds the
+paper's measure, Claude Fable 5.2: its task measures (`measure/task_measures.csv`) and occupation exposure. The three
+alternative models are in `data/alternative_models/`. `docs/DATA_CONSTRUCTION.md` describes how each was built.
 
 ## Requirements
 
@@ -45,7 +46,8 @@ writes the paper's tables to `output/tables/`, its figures to `output/figures/`,
 `bash run_all.sh stata` reruns the regressions in Stata and checks that they agree (`code/stata/README.md`).
 
 `MANIFEST.sha256` lists the SHA-256 of every input file; check them with `shasum -a 256 -c MANIFEST.sha256` before a
-run, which rewrites the exposure files in `measure/models/` and `data/exposure/` and everything in `output/`.
+run, which rewrites the exposure files in `measure/`, `data/alternative_models/` and `data/exposure/` and everything in
+`output/`.
 
 ## Where to find things
 

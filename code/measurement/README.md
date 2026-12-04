@@ -1,8 +1,8 @@
 # code/measurement: measurement figures, tables and statistics
 
 Step `measurement` of `run_all.sh` (`bash code/measurement/run_measurement.sh`, about 2 minutes). Everything runs on
-the baseline measure, Claude Fable 5.2 (`measure/models/fable/`; set in `code/baseline_model.txt` and read through
-`code/baseline.py`); the agreement statistics also read the other three models in `measure/models/`. The paper's
+the baseline measure, Claude Fable 5.2 (`measure/`; set in `code/baseline_model.txt` and read through
+`code/baseline.py`); the agreement statistics also read the other three models in `data/alternative_models/`. The paper's
 figures go to `output/figures/` and its tables to `output/tables/`; intermediate tables, statistics and the console
 output of each script (`logs/`) go to `output/results/measurement/`.
 
@@ -26,9 +26,9 @@ Helpers: `style.py` (paths, figure style, table writer), `exposure_builder.py` (
 task-to-occupation aggregation), `onet_crosswalk.py` (the O\*NET-to-Census crosswalk), `tab_val_onet.py` (the
 statistics behind Table A6).
 
-Inputs: the task measures in `measure/task_measures.csv` (the baseline's, and all four models' for
-`agreement_all.py`) and the O\*NET task list `measure/onet_tasks.csv`; the baseline's exposure files in
-`measure/models/fable/data/`;
+Inputs: the baseline's task measures in `measure/task_measures.csv` (and the other three models' in
+`data/alternative_models/task_measures.csv` for `agreement_all.py`) and the O\*NET task list `measure/onet_tasks.csv`;
+the baseline's exposure files in `measure/`;
 `measure/prompts/technology_prompt.md` (family labels and definitions) and `measure/codebook/` (family dates);
 `data/raw/onet/`, `data/raw/oews/`, `data/raw/external/`, `data/raw/crosswalks/`; `data/crosswalks/`;
 `data/layout/fig_occupation_map_layout.csv` (the positions of the occupations on the map).

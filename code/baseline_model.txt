@@ -1,4 +1,4 @@
 # The baseline measure of the package: the model whose coreness ranking and technology classification every exhibit
-# uses (its rows of measure/task_measures.csv; its occupation exposure in measure/models/<model>/). One of opus,
-# fable, sol, astra. Read by code/baseline.py (Python and the shell scripts) and code/stata/0_exposure.do.
+# uses. One of opus, fable, sol, astra. Claude Fable 5.2 (fable), the paper's measure, is in measure/; the other three
+# are in data/alternative_models/. Read by code/baseline.py (Python and the shell scripts) and code/stata/0_exposure.do.
 fable

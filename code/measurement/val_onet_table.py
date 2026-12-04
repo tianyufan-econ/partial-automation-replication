@@ -22,7 +22,7 @@ rows = [("Panel A. O*NET task ratings", None),
         ("Panel B. O*NET task label", None),
         ("Core rather than supplemental", v.association(t, "core_label", True)),
         ("Panel C. Exposure to technology", None),
-        ("Non-AI automation", v.association(t, "has_any_automation", True)),
+        ("Past automation", v.association(t, "has_any_automation", True)),
         ("AI", v.association(t, "has_ai", True))]
 body = [r"\begin{tabular}{@{}lccccc@{}}", r"\toprule",
         r" & \multicolumn{3}{c}{Association with coreness} & & \\",

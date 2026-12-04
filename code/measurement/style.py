@@ -4,7 +4,7 @@ Every exhibit script starts with `import style`. The module
 
   - finds the package root by walking up to its `.package-root` marker and
     sets the package paths (data/raw/, output/results/measurement/, the
-    baseline's measurement files in measure/models/<baseline>/, with the
+    baseline's measurement files, in measure/ for Claude Fable 5.2, with the
     baseline set in code/baseline_model.txt and read by code/baseline.py);
   - sets the figure style: seaborn `deep` colours (core blue, peripheral
     orange, grey otherwise), with text set by LaTeX in the paper's fonts
@@ -62,8 +62,8 @@ BASELINE = baseline.BASELINE
 BASELINE_LABEL = baseline.LABEL
 RELEASE_ID = baseline.RELEASE_ID
 tasks = baseline.tasks                  # the baseline's task measures (code/baseline.py)
-TASKS = baseline.TASK_MEASURES          # its file, cited as a source of the exhibits
-MEASUREMENT = PKG / "measure" / "models" / RELEASE_ID
+TASKS = baseline.task_file()           # its file, cited as a source of the exhibits
+MEASUREMENT = baseline.release_dir()
 
 # --- colours -------------------------------------------------------------------
 _DEEP = sns.color_palette("deep").as_hex()
