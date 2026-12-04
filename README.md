@@ -40,18 +40,10 @@ are not redistributed; `docs/DATA_CONSTRUCTION.md` describes how they were built
 
 - **TeX** (for example TeX Live or MacTeX) with the `newpxtext` and `newpxmath` packages: the figures set their text
   with LaTeX in the paper's typeface. Figures 7 and 8 are TeX fragments (`.tex`) that the paper typesets.
-- **Stata** 16 or later with `reghdfe`, `ftools` and `require`, only for the optional Stata check of the regressions
-  (every exhibit is produced in Python):
+- **Stata** (optional), 16 or later with `reghdfe`, `ftools` and `require`, only for the Stata check below.
 
-  ```
-  ssc install ftools
-  ssc install require
-  ssc install reghdfe
-  ```
-
-Tested with Python 3.14 (package versions in `requirements.txt`), Stata 19.5 (StataNow MP), `reghdfe` 6.13.1,
-`ftools` 2.50.0 and `require` 1.3.1. `PYTHON` and `STATA` select the interpreters (defaults `python3` and
-`stata-mp`), for example `STATA=stata-se bash run_all.sh stata`.
+Tested with Python 3.14 (package versions in `requirements.txt`) and Stata 19.5. `PYTHON` and `STATA` select the
+interpreters (defaults `python3` and `stata-mp`).
 
 ## Steps
 
@@ -65,11 +57,7 @@ earlier steps' outputs.
 | `measurement` | `code/measurement/run_measurement.sh` | Figures 8–12 and 15–18, Tables 1, 4 and A7, and the measurement statistics (`output/results/measurement/`) |
 | `paper` | `code/paper/run_paper.sh` | The remaining tables and figures, and the numbers in the text that no table shows (`output/results/text_numbers.csv`) |
 
-**The Stata check.** `bash run_all.sh stata`, after the `regressions` step, runs the same regressions in Stata
-(`code/stata/`: `reg` with robust standard errors across occupations, `reghdfe` with group fixed effects and
-occupation clusters across cells) in a scratch folder, writes Stata's results to `output/results/stata_check/`, and
-stops unless every coefficient, standard error and p-value agrees with the Python results within 1e-9 and the panels
-of Tables 2 and 3 are identical (`output/results/stata_check/comparison.txt`).
+`bash run_all.sh stata` reruns the regressions in Stata and checks that they agree (`code/stata/README.md`).
 
 Each folder under `code/` has a README listing its scripts. `MANIFEST.sha256` lists the SHA-256 of every input file
 (`code/`, `data/`, `measure/`); check them before a run with `shasum -a 256 -c MANIFEST.sha256`. A run rewrites the

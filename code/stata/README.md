@@ -6,7 +6,8 @@ regressions and are kept as an independent check. Step `stata` of `run_all.sh` (
 on the occupation panel from 1980 to the pooled 2017–19 ACS. Stata's results files, its log
 (`run_all_stata.log`) and its panels of Tables 2 and 3 go to `output/results/stata_check/` (the tables under
 `tables/`); `code/regressions/compare_stata.py` then compares them with the Python results and writes
-`comparison.txt`. Needs `reghdfe`, `ftools` and `require`.
+`comparison.txt`. Needs `reghdfe`, `ftools` and `require` (`ssc install ftools`, `ssc install require`,
+`ssc install reghdfe`; tested with Stata 19.5, `reghdfe` 6.13.1, `ftools` 2.50.0 and `require` 1.3.1).
 
 | Do-file | Exhibits |
 |---|---|
