@@ -1,7 +1,7 @@
 # code/paper: the remaining tables and figures
 
-Step `paper` of `run_all.sh`: `run_paper.sh` runs the scripts below in order, after the exposure, Stata and
-measurement steps. Each writes the file the manuscript reads, under the same name, to `output/tables/` or
+Step `paper` of `run_all.sh`: `run_paper.sh` runs the scripts below in order, after the exposure, regressions
+and measurement steps. Each writes the file the manuscript reads, under the same name, to `output/tables/` or
 `output/figures/`. The tables are bodies only (captions and notes are in the manuscript); most column heads are in the manuscript
 too, while A6, A11 and the panels of Tables 2 and 3 carry their own.
 

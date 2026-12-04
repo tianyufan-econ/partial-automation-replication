@@ -1,10 +1,10 @@
 number,value,source
 "1980 mean variance of log wages, occupations",0.3339701822924264,data/panel/occ_level.csv
 "1980 mean variance of log wages, cells (variance sample)",0.3084912735633885,data/panel/occ_group.csv
-"Table 2 column (4) core variance coefficient / 1980 mean, occupations",0.2950558496892719,output/results/outcomes_table_main.csv
+"Table 2 column (4) core variance coefficient / 1980 mean, occupations",0.2950558496892718,output/results/outcomes_table_main.csv
 "Table 2 column (4) peripheral variance coefficient / 1980 mean, occupations",0.47281805973516255,output/results/outcomes_table_main.csv
-"Table 2 column (4) core variance coefficient / 1980 mean, cells",0.24888636896162109,output/results/outcomes_table_main.csv
-"Table 2 column (4) peripheral variance coefficient / 1980 mean, cells",0.3631840367411881,output/results/outcomes_table_main.csv
+"Table 2 column (4) core variance coefficient / 1980 mean, cells",0.24888636896162122,output/results/outcomes_table_main.csv
+"Table 2 column (4) peripheral variance coefficient / 1980 mean, cells",0.3631840367411869,output/results/outcomes_table_main.csv
 occupations with average exposure to past automation above 0.4 (candidates),137.0,output/results/full_automation_screen.csv
 "1980 share of wage earners, candidates",0.5126900078945065,output/results/full_automation_screen.csv
 fully automated occupations: the list (DIRECT DISPLACEMENT in both passes),20.0,output/results/full_automation_screen.csv
@@ -27,82 +27,82 @@ candidates coded INTEGRATED in pass 1 and NO in pass 2,1.0,output/results/full_a
 candidates coded NO in pass 1 and DIRECT DISPLACEMENT in pass 2,0.0,output/results/full_automation_screen.csv
 candidates coded NO in pass 1 and INTEGRATED in pass 2,0.0,output/results/full_automation_screen.csv
 candidates coded NO in pass 1 and NO in pass 2,12.0,output/results/full_automation_screen.csv
-"Table 3 column (4), variance, occupations, full automation coefficient",0.0432660597041425,output/results/outcomes_table_fr_main.csv
-"Table 3 column (4), variance, occupations, full automation standard error",0.0246563101383894,output/results/outcomes_table_fr_main.csv
-"Table 3 column (4), variance, cells, full automation coefficient",0.0196659724208703,output/results/outcomes_table_fr_main.csv
-"Table 3 column (4), variance, cells, full automation standard error",0.0162935028948788,output/results/outcomes_table_fr_main.csv
-"Table 3 column (4), log mean wage, full automation coefficient",-0.0594528984768953,output/results/outcomes_table_fr_main.csv
-"Table 3 column (4), log mean wage, full automation standard error",0.040492448263942,output/results/outcomes_table_fr_main.csv
-"Table 3 column (4), log p75 wage, full automation coefficient",-0.0649379004041032,output/results/outcomes_table_fr_main.csv
-"Table 3 column (4), log p75 wage, full automation standard error",0.0466466792453492,output/results/outcomes_table_fr_main.csv
-"Table 3 column (4), employment, full automation coefficient",-1.092242015224723,output/results/outcomes_table_fr_main.csv
-"Table 3 column (4), employment, full automation standard error",0.2556645434194567,output/results/outcomes_table_fr_main.csv
+"Table 3 column (4), variance, occupations, full automation coefficient",0.04326605970414246,output/results/outcomes_table_fr_main.csv
+"Table 3 column (4), variance, occupations, full automation standard error",0.024656310138389363,output/results/outcomes_table_fr_main.csv
+"Table 3 column (4), variance, cells, full automation coefficient",0.01966597242087026,output/results/outcomes_table_fr_main.csv
+"Table 3 column (4), variance, cells, full automation standard error",0.016293502894878836,output/results/outcomes_table_fr_main.csv
+"Table 3 column (4), log mean wage, full automation coefficient",-0.05945289847689529,output/results/outcomes_table_fr_main.csv
+"Table 3 column (4), log mean wage, full automation standard error",0.04049244826394202,output/results/outcomes_table_fr_main.csv
+"Table 3 column (4), log p75 wage, full automation coefficient",-0.06493790040410327,output/results/outcomes_table_fr_main.csv
+"Table 3 column (4), log p75 wage, full automation standard error",0.046646679245349446,output/results/outcomes_table_fr_main.csv
+"Table 3 column (4), employment, full automation coefficient",-1.0922420152247228,output/results/outcomes_table_fr_main.csv
+"Table 3 column (4), employment, full automation standard error",0.2556645434194561,output/results/outcomes_table_fr_main.csv
 "Table 3 check, DIRECT DISPLACEMENT in at least one pass: fully automated occupations",21.0,output/results/outcomes_table_fr_checks_main.csv
 "Table 3 check, DIRECT DISPLACEMENT in at least one pass: their 1980 share of wage earners",0.05854120812555332,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, variance, occupations, core coefficient",-0.1048215907068621,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, variance, occupations, core p-value",0.015578162096785,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, variance, occupations, peri coefficient",0.1557708139830331,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, variance, occupations, peri p-value",0.0028981823658003,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, variance, cells, core coefficient",-0.0820174314869545,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, variance, cells, core p-value",0.0058017767631851,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, variance, cells, peri coefficient",0.1136592417458864,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, variance, cells, peri p-value",0.00206391463901,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, log mean wage, core coefficient",-0.2101141707723182,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, log mean wage, core p-value",9.32407085217e-05,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, log mean wage, peri coefficient",0.1586672594922413,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, log mean wage, peri p-value",0.0168081875204779,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, log p75 wage, core coefficient",-0.2412743846040845,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, log p75 wage, core p-value",0.0004112812488248,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, log p75 wage, peri coefficient",0.1872962229631255,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, log p75 wage, peri p-value",0.0191848295955101,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, employment, core coefficient",-0.0118718686285545,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, employment, core p-value",0.9506611340316737,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, employment, peri coefficient",-0.5206305875106344,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, employment, peri p-value",0.1070943634068135,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, variance, occupations, core coefficient",-0.10482159070686244,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, variance, occupations, core p-value",0.015578162096784975,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, variance, occupations, peri coefficient",0.15577081398303338,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, variance, occupations, peri p-value",0.00289818236580032,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, variance, cells, core coefficient",-0.08201743148695438,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, variance, cells, core p-value",0.005801776763185116,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, variance, cells, peri coefficient",0.11365924174588658,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, variance, cells, peri p-value",0.002063914639009993,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, log mean wage, core coefficient",-0.2101141707723191,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, log mean wage, core p-value",9.32407085216662e-05,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, log mean wage, peri coefficient",0.15866725949224167,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, log mean wage, peri p-value",0.016808187520478385,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, log p75 wage, core coefficient",-0.24127438460408498,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, log p75 wage, core p-value",0.00041128124882479816,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, log p75 wage, peri coefficient",0.18729622296312565,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, log p75 wage, peri p-value",0.01918482959550992,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, employment, core coefficient",-0.011871868628555668,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, employment, core p-value",0.950661134031669,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, employment, peri coefficient",-0.5206305875106354,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), DIRECT DISPLACEMENT in at least one pass, employment, peri p-value",0.10709436340680965,output/results/outcomes_table_fr_checks_main.csv
 "Table 3 check, secretaries coded the other way: fully automated occupations",21.0,output/results/outcomes_table_fr_checks_main.csv
 "Table 3 check, secretaries coded the other way: their 1980 share of wage earners",0.09962676268163001,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, variance, occupations, core coefficient",-0.1044982158942757,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, variance, occupations, core p-value",0.0159858220110316,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, variance, occupations, peri coefficient",0.1410197392811685,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, variance, occupations, peri p-value",0.007478379146942,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, variance, cells, core coefficient",-0.0813266240323324,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, variance, cells, core p-value",0.0063428205784391,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, variance, cells, peri coefficient",0.1038225183144274,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, variance, cells, peri p-value",0.0054689188746385,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, log mean wage, core coefficient",-0.207304849245106,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, log mean wage, core p-value",0.0001160362132737,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, log mean wage, peri coefficient",0.1329713574115565,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, log mean wage, peri p-value",0.0470678500997871,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, log p75 wage, core coefficient",-0.2373322238589301,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, log p75 wage, core p-value",0.0005069784857702,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, log p75 wage, peri coefficient",0.1472633501440886,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, log p75 wage, peri p-value",0.0581520192374532,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, employment, core coefficient",-0.0244328401880496,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, employment, core p-value",0.902926302231252,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, employment, peri coefficient",-0.2829261290332544,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), secretaries coded the other way, employment, peri p-value",0.4252855319817199,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, variance, occupations, core coefficient",-0.10449821589427565,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, variance, occupations, core p-value",0.01598582201103166,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, variance, occupations, peri coefficient",0.14101973928116832,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, variance, occupations, peri p-value",0.007478379146942013,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, variance, cells, core coefficient",-0.08132662403233228,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, variance, cells, core p-value",0.006342820578439015,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, variance, cells, peri coefficient",0.10382251831442725,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, variance, cells, peri p-value",0.005468918874638447,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, log mean wage, core coefficient",-0.2073048492451051,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, log mean wage, core p-value",0.00011603621327373312,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, log mean wage, peri coefficient",0.13297135741155566,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, log mean wage, peri p-value",0.047067850099786986,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, log p75 wage, core coefficient",-0.23733222385892924,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, log p75 wage, core p-value",0.0005069784857702381,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, log p75 wage, peri coefficient",0.14726335014408753,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, log p75 wage, peri p-value",0.05815201923745626,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, employment, core coefficient",-0.024432840188050343,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, employment, core p-value",0.9029263022312488,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, employment, peri coefficient",-0.28292612903325365,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), secretaries coded the other way, employment, peri p-value",0.42528553198172125,output/results/outcomes_table_fr_checks_main.csv
 "Table 3 check, without the candidates named in the prompt's examples: fully automated occupations",16.0,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 check, without the candidates named in the prompt's examples: their 1980 share of wage earners",0.04714805300759197,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, variance, occupations, core coefficient",-0.1081770406626743,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, variance, occupations, core p-value",0.0150788978319035,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, variance, occupations, peri coefficient",0.1571644832648177,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, variance, occupations, peri p-value",0.0034763860896627,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, variance, cells, core coefficient",-0.0835635653988265,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, variance, cells, core p-value",0.0062591681336147,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, variance, cells, peri coefficient",0.1134227866774777,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, variance, cells, peri p-value",0.0026727654132492,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, log mean wage, core coefficient",-0.2196023980054122,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, log mean wage, core p-value",5.04529166239e-05,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, log mean wage, peri coefficient",0.1684268520311627,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, log mean wage, peri p-value",0.011042975091413,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, log p75 wage, core coefficient",-0.2522026493557138,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, log p75 wage, core p-value",0.0002518354161547,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, log p75 wage, peri coefficient",0.1984504608024294,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, log p75 wage, peri p-value",0.0130657242518904,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, employment, core coefficient",0.0060363109862497,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, employment, core p-value",0.9754689678151873,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, employment, peri coefficient",-0.5257152655825887,output/results/outcomes_table_fr_checks_main.csv
-"Table 3 column (4), without the candidates named in the prompt's examples, employment, peri p-value",0.1154688931989621,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 check, without the candidates named in the prompt's examples: their 1980 share of wage earners",0.047148053007591964,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, variance, occupations, core coefficient",-0.10817704066267426,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, variance, occupations, core p-value",0.015078897831903493,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, variance, occupations, peri coefficient",0.1571644832648176,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, variance, occupations, peri p-value",0.0034763860896627236,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, variance, cells, core coefficient",-0.08356356539882626,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, variance, cells, core p-value",0.006259168133614775,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, variance, cells, peri coefficient",0.11342278667747774,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, variance, cells, peri p-value",0.0026727654132491408,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, log mean wage, core coefficient",-0.21960239800541131,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, log mean wage, core p-value",5.0452916623924926e-05,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, log mean wage, peri coefficient",0.1684268520311623,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, log mean wage, peri p-value",0.011042975091412884,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, log p75 wage, core coefficient",-0.25220264935571374,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, log p75 wage, core p-value",0.000251835416154654,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, log p75 wage, peri coefficient",0.19845046080242984,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, log p75 wage, peri p-value",0.01306572425189008,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, employment, core coefficient",0.006036310986249188,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, employment, core p-value",0.9754689678151897,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, employment, peri coefficient",-0.5257152655825874,output/results/outcomes_table_fr_checks_main.csv
+"Table 3 column (4), without the candidates named in the prompt's examples, employment, peri p-value",0.1154688931989638,output/results/outcomes_table_fr_checks_main.csv
 share of employment in SOC groups 11-29 with software exposure more core than peripheral,0.19700626999139348,output/results/measurement/onet_core_periph.csv
 share of employment in SOC groups 11-29 with AI exposure more core than peripheral,0.4031099523417494,output/results/measurement/onet_core_periph.csv
 share of employment in SOC groups 11-29 with prospective AI exposure more core than peripheral,0.7977873539655629,output/results/measurement/onet_core_periph.csv

@@ -101,7 +101,7 @@ the hour) get the employment-weighted mean annual wage of the other matched code
 files.
 
 The occupation files in `measure/models/<model>/data/` hold the result. `code/stata/0_exposure.do`
-repeats the aggregation from the baseline's task measures and stops if it differs from them. Variables in `data/panel/occ_level`:
+(part of the Stata check, `bash run_all.sh stata`) repeats the aggregation from the baseline's task measures and stops if it differs from them. Variables in `data/panel/occ_level`:
 `inner_core_wp`, `inner_peri_wp`, `avg_exposure_wp` (past automation), `*_ai` (AI) and `*_aip` (prospective AI).
 
 ## 5. The Census and ACS occupation panel
@@ -147,7 +147,7 @@ The cell files add the outcomes of Table A13: `change_emppaid` (log paid employm
 wage), `change_wage_ft` and `change_var_lnwage_ft` (full-time full-year workers, 35+ usual hours and 40+ weeks) and
 `change_wkwage` (log mean weekly wage). They also carry `change_participation` (the employment-to-population ratio:
 employment over employment plus unemployment plus people out of the labor force with a current or last occupation, in
-levels), which `code/stata/alt_outcomes.do` estimates but the table does not report.
+levels), which `code/regressions/regressions.py` estimates but the table does not report.
 
 **Weight.** The number of wage earners in 1980 (`ipums_pop_1980`).
 

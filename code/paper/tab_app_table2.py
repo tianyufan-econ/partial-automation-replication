@@ -2,7 +2,7 @@
 
     python3 tab_app_table2.py
 
-Reads output/results/finer16_main.csv (code/stata/finer16.do) and avg_exposure_main.csv (avg_exposure.do) and writes the
+Reads output/results/finer16_main.csv and avg_exposure_main.csv (code/regressions/regressions.py) and writes the
 table bodies output/tables/tab_app_finer16.tex and tab_app_avgexp.tex; columns (1) to (4) are specifications C1 to
 C4. Check first: the same code on output/results/outcomes_table_main.csv reproduces Table 2's five panel files
 (output/tables/out_panel1-5.tex) exactly.

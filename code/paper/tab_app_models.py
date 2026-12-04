@@ -8,7 +8,7 @@ Opus 5.5, GPT-6.2 Sol, GPT-6 Astra. Every comparison is of a model with the base
       (code/measurement/agreement_all.py): the median within-occupation rank correlation of coreness; for each
       technology flag, the share of tasks exposed, the share coded as the baseline does and the correlation of codes.
   A9: column (4) of Table 2 with each model's own coreness and technology measure, from output/results/models_by_measure.csv
-      (code/stata/models_by_measure.do), with the correlation of each model's core and peripheral exposure with the baseline's
+      (code/regressions/regressions.py), with the correlation of each model's core and peripheral exposure with the baseline's
       across the 306 occupations, weighted by 1980 wage earners.
 Writes output/tables/tab_app_model_agreement.tex and tab_app_model_results.tex (table bodies).
 """

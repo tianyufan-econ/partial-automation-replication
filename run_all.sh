@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
-# Reproduce the tables, figures and numbers of the paper from the data in this package.
+# Reproduce the tables, figures and numbers of the paper from the data in this package, in Python.
 #
 #   bash run_all.sh                 all steps (about 2 minutes)
 #   bash run_all.sh <step> ...      only the named steps, in the order given
+#   bash run_all.sh stata           the Stata check: rerun every regression in Stata and compare (needs Stata)
 #
-# Steps: exposure stata measurement paper. Environment: PYTHON (default python3) and STATA (default stata-mp).
-# The baseline measure (Claude Fable 5.2) is set in code/baseline_model.txt. Python packages: requirements.txt.
+# Steps: exposure regressions measurement paper, and the optional check stata (after regressions).
+# Environment: PYTHON (default python3) and STATA (default stata-mp). The baseline measure (Claude Fable 5.2) is set
+# in code/baseline_model.txt. Python packages: requirements.txt.
 set -euo pipefail
 cd "$(dirname "$0")"
 PY=${PYTHON:-python3}
-STATA=${STATA:-stata-mp}
-STEPS=${*:-exposure stata measurement paper}
+STEPS=${*:-exposure regressions measurement paper}
 mkdir -p output/results output/tables output/figures
 
 for s in $STEPS; do
@@ -19,15 +20,10 @@ for s in $STEPS; do
     exposure)     # occupation exposure under each model's measure, and the full-automation list
       "$PY" code/exposure/occupation_exposure.py
       "$PY" code/exposure/full_automation_screen.py ;;
-    stata)        # Tables 2 and 3; the estimates behind Figures 13-14 and Tables A9, A12-A15
-      LOG=output/results/run_all_stata.log
-      rm -f "$LOG"
-      "$STATA" -b do code/stata/00_run_all.do || true
-      rm -f 00_run_all.log
-      # Stata's batch mode exits with 0 even when a do-file stops: require a complete, error-free log.
-      if [ ! -f "$LOG" ] || grep -qE '^r\([0-9]+\);' "$LOG" || ! grep -q "closed on:" "$LOG"; then
-        echo "Stata did not finish: see $LOG"; exit 1
-      fi ;;
+    regressions)  # Tables 2 and 3; the estimates behind Figures 13-14 and Tables A9, A12-A15
+      "$PY" code/regressions/regressions.py ;;
+    stata)        # the check: the same regressions in Stata (code/stata/), compared with the Python results
+      STATA="${STATA:-stata-mp}" PYTHON="$PY" bash code/stata/check.sh ;;
     measurement)  # Figures 8-12 and 15-18, Tables 1, 4 and A7, the inputs of A3-A6 and A8
       PYTHON="$PY" bash code/measurement/run_measurement.sh ;;
     paper)        # the remaining tables and figures

@@ -4,7 +4,7 @@
 
 For each percentile q = 5, 10, ..., 95 of an occupation's wage distribution, the coefficients on core and peripheral
 exposure, entered jointly, from the regression of the change in the log hourly wage at q between the 1980 Census and the
-pooled 2017-19 ACS, across 306 occupations weighted by 1980 wage earners (code/stata/quantile.do, read from
+pooled 2017-19 ACS, across 306 occupations weighted by 1980 wage earners (code/regressions/regressions.py, read from
 output/results/quantile_coefficients_main.csv).
   Figure 13: no covariates (specification C1), with 95 percent confidence intervals from robust standard errors:
              output/figures/fig_wage_profiles_levels_core.pdf and _peripheral.pdf.

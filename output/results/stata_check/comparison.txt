@@ -1,0 +1,23 @@
+Stata check (code/stata/) against the Python regressions (code/regressions/regressions.py)
+
+outcomes_table_main                  20 rows   largest difference 6.8e-15
+outcomes_table_fr_main               20 rows   largest difference 1.0e-14
+outcomes_table_fr_checks_main        60 rows   largest difference 8.7e-15
+quantile_coefficients_main           76 rows   largest difference 4.2e-15   (Stata: 76 of 148 rows, 10 of 13 columns)
+gap_p95_p5_main                       2 rows   largest difference 4.4e-16
+avg_exposure_main                    32 rows   largest difference 1.0e-14
+finer16_main                         16 rows   largest difference 1.2e-14
+alt_outcomes_main                    52 rows   largest difference 6.8e-15
+models_by_measure                    50 rows   largest difference 2.0e-14
+out_panel1.tex                     identical
+out_panel2.tex                     identical
+out_panel3.tex                     identical
+out_panel4.tex                     identical
+out_panel5.tex                     identical
+out_fr_panel1.tex                  identical
+out_fr_panel2.tex                  identical
+out_fr_panel3.tex                  identical
+out_fr_panel4.tex                  identical
+out_fr_panel5.tex                  identical
+
+result: OK

@@ -9,7 +9,7 @@
   (average exposure to past automation above 0.4 under the baseline), the list (coded DIRECT DISPLACEMENT in both
   passes) and its 1980 share of wage earners, the agreement between the two passes, the candidates named in the
   prompt's examples, the full-automation coefficients of Table 3, column (4), and column (4) under the three
-  variants of the list that code/stata/outcomes_table_fr.do runs.
+  variants of the list that code/regressions/regressions.py runs.
 - The share of employment in the management, business and professional groups whose exposure to software, AI and
   prospective AI is more core than peripheral (Section 3.2).
 """
