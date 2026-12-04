@@ -1,4 +1,4 @@
-"""Coreness against O*NET's task characteristics (Table A6).
+"""Coreness against O*NET's task characteristics (Table B2).
 
 tab_val_onet_ratings: how our coreness ranking relates to O*NET's task ratings
 (importance, relevance, frequency), to O*NET's core/supplemental label, and to the two exposure

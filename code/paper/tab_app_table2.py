@@ -1,4 +1,4 @@
-"""Appendix Tables A12 (sixteen cells) and A15 (average exposure), in Table 2's layout.
+"""Appendix Tables B12 (sixteen cells) and B16 (average exposure), in Table 2's layout.
 
     python3 tab_app_table2.py
 

@@ -13,18 +13,18 @@ output of each script (`logs/`) go to `output/results/measurement/`.
 | `fig_exposure_by_wage.py` | Figures 12 and 18 |
 | `tab_codebook_families.py` | `tab_codebook_families.tex`: the technology families, their dates and task counts |
 | `tab_val_existing.py` | `tab_val_existing.tex`, `existing_measures_correlations.csv`: our exposure against existing measures |
-| `run_val_onet.py`, `val_onet_table.py` | `onet_ratings.csv`, `onet_ratings_table.csv`, `tab_val_onet_ratings.tex`: coreness against O\*NET's task ratings (Table A6) |
+| `run_val_onet.py`, `val_onet_table.py` | `onet_ratings.csv`, `onet_ratings_table.csv`, `tab_val_onet_ratings.tex`: coreness against O\*NET's task ratings (Table B2) |
 | `onet_core_periph.py` | `onet_core_periph.csv`: core and peripheral exposure of every O\*NET occupation |
-| `agreement_all.py` | `agreement_all_pairs.csv`: agreement between the four models (Table A8) |
+| `agreement_all.py` | `agreement_all_pairs.csv`: agreement between the four models (Table B8) |
 | `group_and_welder_checks.py`, `ai_checks.py` | statistics quoted in the text |
 | `coreness_examples.py`, `fig_coreness_examples.py` | Figure 8 |
-| `worked_examples.py` | `worked_examples.csv` (Tables A3–A5) |
+| `worked_examples.py` | `worked_examples.csv` (Tables B5–B7) |
 | `tab_technologies.py` | Tables 1 and 4, from `tab_codebook_families.tex` and the row templates in `templates/` |
-| `tab_app_val_existing.py` | Table A7 |
+| `tab_app_val_existing.py` | Table B4 |
 
 Helpers: `style.py` (paths, figure style, table writer), `exposure_builder.py` (task weights, OEWS weights and the
 task-to-occupation aggregation), `onet_crosswalk.py` (the O\*NET-to-Census crosswalk), `tab_val_onet.py` (the
-statistics behind Table A6).
+statistics behind Table B2).
 
 Inputs: the baseline's task measures in `measure/task_measures.csv` (and the other three models' in
 `data/alternative_models/task_measures.csv` for `agreement_all.py`) and the O\*NET task list `measure/onet_tasks.csv`;

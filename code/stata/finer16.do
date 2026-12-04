@@ -1,5 +1,5 @@
 *=============================================================================*
-*  finer16.do -- Table A12: Table 2, Panels B-E (cells), on 16 cells: men or women x college or not x white or non-white x
+*  finer16.do -- Table B12: Table 2, Panels B-E (cells), on 16 cells: men or women x college or not x white or non-white x
 *  age 16-45 or 46-65; 16 group fixed effects, cell weights = 1980 wage earners, SEs clustered by occupation,
 *  columns C1-C4 (the specification of outcomes_table.do). Panel set by $PANEL (main).
 *  Output: output/results/finer16_$PANEL.csv

@@ -1,4 +1,4 @@
-"""Appendix Table A11: summary statistics of the occupation panel.
+"""Appendix Table B9: summary statistics of the occupation panel.
 
     python3 code/paper/summary_stats.py
 

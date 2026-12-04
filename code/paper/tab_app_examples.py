@@ -1,4 +1,4 @@
-"""Appendix Tables A3-A5: worked examples for software developers, economists and welders.
+"""Appendix Tables B5-B7: worked examples for software developers, economists and welders.
 
     python3 tab_app_examples.py
 

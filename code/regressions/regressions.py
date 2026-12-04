@@ -1,4 +1,4 @@
-"""Every regression of the paper: Tables 2 and 3, the wage profiles (Figures 13, 14) and Tables A9, A12-A15.
+"""Every regression of the paper: Tables 2 and 3, the wage profiles (Figures 13, 14) and Tables B12-B16.
 
     python3 code/regressions/regressions.py
 
@@ -11,10 +11,10 @@ named_example, written from measure/full_automation/examples_named.csv by the ex
   output/results/outcomes_table_fr_checks_main.csv  Table 3 under three variants of the full-automation list (appendix)
   output/results/quantile_coefficients_main.csv     the wage profiles (Figures 13, 14)
   output/results/gap_p95_p5_main.csv                the 95th-minus-5th-percentile gap quoted with Figure 13
-  output/results/avg_exposure_main.csv              Table A15
-  output/results/finer16_main.csv                   Table A12
-  output/results/alt_outcomes_main.csv              Tables A13 (rows A1) and A14 (rows A2)
-  output/results/models_by_measure.csv                      Table A9
+  output/results/avg_exposure_main.csv              Table B16
+  output/results/finer16_main.csv                   Table B12
+  output/results/alt_outcomes_main.csv              Tables B13 (rows A1) and B15 (rows A2)
+  output/results/models_by_measure.csv                      Table B14
   output/tables/out_panel1-5.tex              the bodies of Table 2's five panels
   output/tables/out_fr_panel1-5.tex           the bodies of Table 3's five panels
 
@@ -178,7 +178,7 @@ def gap(occ: pd.DataFrame) -> pd.DataFrame:
 
 
 def avg_exposure(occ: pd.DataFrame, grp: pd.DataFrame) -> pd.DataFrame:
-    """avg_exposure.do (Table A15): average exposure entered alone; cells take the occupation's average exposure."""
+    """avg_exposure.do (Table B16): average exposure entered alone; cells take the occupation's average exposure."""
     rows = []
     for y in ("change_var_lnwage", "change_wage", "change_lev_p75", "change_occ_pop"):
         for k, ctl in C.items():
@@ -194,7 +194,7 @@ def avg_exposure(occ: pd.DataFrame, grp: pd.DataFrame) -> pd.DataFrame:
 
 
 def finer16(grp16: pd.DataFrame) -> pd.DataFrame:
-    """finer16.do (Table A12): Table 2's Panels B-E on 16 cells."""
+    """finer16.do (Table B12): Table 2's Panels B-E on 16 cells."""
     rows = []
     for y in CELL_OUTCOMES:
         for k, ctl in C.items():
@@ -204,7 +204,7 @@ def finer16(grp16: pd.DataFrame) -> pd.DataFrame:
 
 
 def alt_outcomes(occ: pd.DataFrame, grp: pd.DataFrame) -> pd.DataFrame:
-    """alt_outcomes.do: Table A13 (cells, rows A1) and Table A14 (occupations, rows A2)."""
+    """alt_outcomes.do: Table B13 (cells, rows A1) and Table B15 (occupations, rows A2)."""
     rows = []
     for y in ("change_occ_pop", "change_emppaid", "change_empraw", "change_hours", "change_participation",
               "change_var_lnwage", "change_var_lnwage_res", "change_wage_res", "change_wage_ft",
@@ -227,7 +227,7 @@ def wcorr(a: pd.Series, b: pd.Series, w: pd.Series) -> float:
 
 
 def models(occ: pd.DataFrame, grp: pd.DataFrame) -> pd.DataFrame:
-    """models_by_measure.do (Table A9): Table 2's column (4) under each version of the exposure measure."""
+    """models_by_measure.do (Table B14): Table 2's column (4) under each version of the exposure measure."""
     ex = pd.read_stata(PKG / "data" / "exposure" / "occ_exposure_models.dta")
     base = ex.loc[ex.version == "baseline", [CL, "inner_core_wp", "inner_peri_wp"]].rename(
         columns={"inner_core_wp": "base_core", "inner_peri_wp": "base_peri"})

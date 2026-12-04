@@ -1,4 +1,4 @@
-"""The statistics behind Table A6 on the baseline measure (tab_val_onet.py's functions).
+"""The statistics behind Table B2 on the baseline measure (tab_val_onet.py's functions).
 
     OUTCSV=<out csv> python3 run_val_onet.py
 """

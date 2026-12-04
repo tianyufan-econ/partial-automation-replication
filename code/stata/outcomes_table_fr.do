@@ -10,7 +10,7 @@
 *  cell of the occupation gets it.
 *
 *  FR_j = 1 for the occupations on the list of output/results/full_automation_screen.csv (full_both == 1; 20
-*  occupations, 5.7% of 1980 wage earners; Appendix Table A10). The candidates are the occupations whose average
+*  occupations, 5.7% of 1980 wage earners; Appendix Table B11). The candidates are the occupations whose average
 *  exposure to past automation (avg_exposure_wp) exceeds 0.4 under the baseline (137 under the Claude Fable 5.2
 *  measure). Claude Fable 5.2 coded every candidate in two independent passes (measure/prompts/full_automation_screen.md),
 *  and an occupation is on the list if both passes code it DIRECT DISPLACEMENT: a sizable share of its jobs

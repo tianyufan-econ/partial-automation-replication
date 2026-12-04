@@ -1,4 +1,4 @@
-"""Table A7: our exposure measures against existing measures (output/tables/tab_app_val_existing.tex).
+"""Table B4: our exposure measures against existing measures (output/tables/tab_app_val_existing.tex).
 
     python3 tab_app_val_existing.py <output/results/measurement/tab_val_existing.tex> <out tex>
 

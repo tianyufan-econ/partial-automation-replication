@@ -1,4 +1,4 @@
-"""The worked examples of Tables A3-A5: software developers, economists and welders.
+"""The worked examples of Tables B5-B7: software developers, economists and welders.
 
     python3 worked_examples.py <onet_core_periph csv> <out csv>
 

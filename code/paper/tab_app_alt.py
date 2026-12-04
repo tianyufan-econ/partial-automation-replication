@@ -1,10 +1,10 @@
-"""Appendix Tables A13 (alternative outcomes) and A14 (job composition).
+"""Appendix Tables B13 (alternative outcomes) and B15 (job composition).
 
     python3 tab_app_alt.py
 
 Reads output/results/alt_outcomes_main.csv (code/regressions/regressions.py; 1980 to the pooled 2017-19 ACS) and writes the
-table bodies output/tables/tab_app_alt_outcomes.tex (A13: employment and wage outcomes across occupation-group cells)
-and output/tables/tab_app_composition.tex (A14: college and graduate-degree shares across occupations). Column (1) is
+table bodies output/tables/tab_app_alt_outcomes.tex (B13: employment and wage outcomes across occupation-group cells)
+and output/tables/tab_app_composition.tex (B15: college and graduate-degree shares across occupations). Column (1) is
 specification C1 (no controls) and column (4) specification C4 (all controls), as in Table 2.
 """
 from __future__ import annotations

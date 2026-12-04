@@ -1,5 +1,5 @@
 *=============================================================================*
-*  models_by_measure.do -- the main results under each model's measure (Table A9)
+*  models_by_measure.do -- the main results under each model's measure (Table B14)
 *
 *  For each version in data/exposure/occ_exposure_models.dta (code/exposure/occupation_exposure.py), replace
 *  core, peripheral and average exposure in the 2017-19 files and rerun Table 2's column (4) (outcomes_table.do's
@@ -10,7 +10,7 @@
 *      coreness_<m>      <m>'s coreness with the baseline's technology
 *      technology_<m>    the baseline's coreness with <m>'s technology
 *      both_<m>          <m>'s coreness and technology
-*  Table A9 (code/paper/tab_app_models.py) reports the baseline and the both_<m> rows. Also the correlation of each
+*  Table B14 (code/paper/tab_app_models.py) reports the baseline and the both_<m> rows. Also the correlation of each
 *  version's core and peripheral exposure with the baseline, across the 306 occupations weighted by 1980 wage earners.
 *  Output: output/results/models_by_measure.csv
 *=============================================================================*

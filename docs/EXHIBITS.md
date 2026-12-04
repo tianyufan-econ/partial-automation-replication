@@ -8,8 +8,8 @@ earlier steps' outputs. Each folder under `code/` has a README listing its scrip
 | Step | Script | What it does |
 |---|---|---|
 | `exposure` | `code/exposure/occupation_exposure.py`, `full_automation_screen.py` | Occupation exposure under each model's measure (`measure/`, `data/alternative_models/<model>/`, `data/exposure/`, the OEWS weights in `data/crosswalks/`); the full-automation list (`output/results/full_automation_*.csv`) |
-| `regressions` | `code/regressions/regressions.py` | The regressions: Tables 2 and 3 (`output/tables/`), the estimates behind Figures 13–14 and Tables A9 and A12–A15 (`output/results/`) |
-| `measurement` | `code/measurement/run_measurement.sh` | Figures 8–12 and 15–18, Tables 1, 4 and A7, and the measurement statistics (`output/results/measurement/`) |
+| `regressions` | `code/regressions/regressions.py` | The regressions: Tables 2 and 3 (`output/tables/`), the estimates behind Figures 13–14 and Tables B12–B16 (`output/results/`) |
+| `measurement` | `code/measurement/run_measurement.sh` | Figures 8–12 and 15–18, Tables 1, 4 and B4, and the measurement statistics (`output/results/measurement/`) |
 | `paper` | `code/paper/run_paper.sh` | The remaining tables and figures, and the numbers in the text that no table shows (`output/results/text_numbers.csv`) |
 
 `bash run_all.sh stata` reruns the regressions in Stata and checks that they agree (`code/stata/README.md`).
@@ -27,17 +27,17 @@ earlier steps' outputs. Each folder under `code/` has a README listing its scrip
 | Tables 1, 4 | `tables/tab_technologies_past.tex`, `tab_technologies_ai.tex` | `code/measurement/tab_technologies.py` |
 | Table 2 | `tables/out_panel1–5.tex` | `code/regressions/regressions.py` |
 | Table 3 | `tables/out_fr_panel1–5.tex` | `code/regressions/regressions.py` |
-| A1, A2 | (text of the paper) | the prompts in `measure/prompts/` |
-| A3–A5 | `tables/tab_app_example_*.tex` | `code/measurement/worked_examples.py`, `code/paper/tab_app_examples.py` |
-| A6 | `tables/tab_app_val_onet_ratings.tex` | `code/measurement/val_onet_table.py`, `code/paper/tab_app_val_onet.py` |
-| A7 | `tables/tab_app_val_existing.tex` | `code/measurement/tab_val_existing.py`, `tab_app_val_existing.py` |
-| A8, A9 | `tables/tab_app_model_agreement.tex`, `tab_app_model_results.tex` | `code/measurement/agreement_all.py`, `code/regressions/regressions.py`, `code/paper/tab_app_models.py` |
-| A10 | `tables/tab_app_fullauto.tex` | `code/paper/tab_app_fullauto.py` |
-| A11 | `tables/tab_app_summary_stats.tex` | `code/paper/summary_stats.py` |
-| A12, A15 | `tables/tab_app_finer16.tex`, `tab_app_avgexp.tex` | `code/regressions/regressions.py`, `code/paper/tab_app_table2.py` |
-| A13, A14 | `tables/tab_app_alt_outcomes.tex`, `tab_app_composition.tex` | `code/regressions/regressions.py`, `code/paper/tab_app_alt.py` |
+| B1, B3, B10 | (text of the paper) | the prompts in `measure/prompts/` |
+| B2 | `tables/tab_app_val_onet_ratings.tex` | `code/measurement/val_onet_table.py`, `code/paper/tab_app_val_onet.py` |
+| B4 | `tables/tab_app_val_existing.tex` | `code/measurement/tab_val_existing.py`, `tab_app_val_existing.py` |
+| B5–B7 | `tables/tab_app_example_*.tex` | `code/measurement/worked_examples.py`, `code/paper/tab_app_examples.py` |
+| B8, B14 | `tables/tab_app_model_agreement.tex`, `tab_app_model_results.tex` | `code/measurement/agreement_all.py`, `code/regressions/regressions.py`, `code/paper/tab_app_models.py` |
+| B9 | `tables/tab_app_summary_stats.tex` | `code/paper/summary_stats.py` |
+| B11 | `tables/tab_app_fullauto.tex` | `code/paper/tab_app_fullauto.py` |
+| B12, B16 | `tables/tab_app_finer16.tex`, `tab_app_avgexp.tex` | `code/regressions/regressions.py`, `code/paper/tab_app_table2.py` |
+| B13, B15 | `tables/tab_app_alt_outcomes.tex`, `tab_app_composition.tex` | `code/regressions/regressions.py`, `code/paper/tab_app_alt.py` |
 
-Figures 7 and 8 are TeX fragments (`.tex`) that the paper typesets. The paper's Table A6 also reports the correlation
+Figures 7 and 8 are TeX fragments (`.tex`) that the paper typesets. The paper's Table B2 also reports the correlation
 of coreness with Autor and Thompson's task-level expertise measure, which was shared with the authors privately; that
 row is not reproduced here.
 
@@ -69,7 +69,7 @@ measure/                         the paper's measure, Claude Fable 5.2, and the 
   task_measures.csv                coreness and technology flags, one row per task
   occupation_exposure_*_oews.csv   occupation exposure (past automation, AI, prospective AI), written by the exposure step
   occupation_exposure_ntasks.csv   the same with equal task weights (a check of the exposure step)
-  descriptive_occupations_c.csv    the three exposure measures in one long table (Table A7)
+  descriptive_occupations_c.csv    the three exposure measures in one long table (Table B4)
   full_automation.csv              the full-automation coding: one row per candidate, the decision of each pass
   codebook/                        the technology families' dates
   examples/                        the model's answer for software developers, and Figure 7

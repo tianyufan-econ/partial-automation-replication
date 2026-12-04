@@ -1,7 +1,7 @@
 # How the data are built
 
 This document describes each step from the sources to the analysis files, and names the script that does it. The
-paper's Appendix A.1 describes the measures and Appendix A.2.1 the samples; this file adds the implementation
+paper's Appendix B.1 describes the measures and Appendix B.2.1 the samples; this file adds the implementation
 details.
 
 ```
@@ -41,7 +41,7 @@ The 845 tasks without ratings, in 86 occupations, take the mean task time and th
 ## 2. Coreness ranking
 
 Within each occupation, the model ranks the tasks from most core to most peripheral with the prompt in
-`measure/prompts/coreness_prompt.md` (summarized in Table A1). It sees the occupation's title, description and task list, and
+`measure/prompts/coreness_prompt.md` (summarized in Table B1). It sees the occupation's title, description and task list, and
 nothing on technology. The normalized ranking is c = (K − rank)/(K − 1), from 0 for the most peripheral task to 1 for
 the most core, where K is the occupation's number of tasks.
 
@@ -54,7 +54,7 @@ astra) and task.
 For each task, the model records whether a technology that can be deployed today performs nearly the whole task
 (`FULL_TASK`) or a substantial identifiable component of it (`MAJOR_COMPONENT`), in a way that materially reduces the
 human input, with the prompt in
-`measure/prompts/technology_prompt.md` (summarized in Table A2; output schema `measure/prompts/technology_output_schema.json`). It
+`measure/prompts/technology_prompt.md` (summarized in Table B3; output schema `measure/prompts/technology_output_schema.json`). It
 sees the occupation's title, description, sample job titles and task list, and nothing on coreness. There are four
 classes (robotics, dedicated equipment, specialized software, AI) and 36 subclasses (Tables 1 and 4). For each task
 that no technology performs in full, the model names the main bottleneck: capability, embodiment, authority or
@@ -141,9 +141,9 @@ occupation of their current or last job, which IPUMS reports for those who worke
 | `change_var_lnwage_res` | variance of the log wage minus the mean log wage of the worker's demographic group (gender × five age groups × five race and ethnicity groups × five education groups × nativity) |
 | `change_occ_pop` | log private-sector wage and salary employment; undefined for five occupations with no private wage and salary workers in 1980 (codes 4, 227, 354, 355 and 423: chief executives, a code that holds public administrators; air traffic controllers and airfield operations specialists; postal service clerks; postal service mail carriers; and first-line supervisors of correctional officers, a code that holds sheriffs), which leaves 301 |
 | `change_hours` | log annual hours worked by the occupation's wage earners |
-| `change_college_share`, `change_grad_share` | shares of the occupation's hours worked by wage earners with a bachelor's degree or more, and with a graduate degree (five or more years of college in 1980), in levels (Table A14) |
+| `change_college_share`, `change_grad_share` | shares of the occupation's hours worked by wage earners with a bachelor's degree or more, and with a graduate degree (five or more years of college in 1980), in levels (Table B15) |
 
-The cell files add the outcomes of Table A13: `change_emppaid` (log paid employment, private and public),
+The cell files add the outcomes of Table B13: `change_emppaid` (log paid employment, private and public),
 `change_empraw` (log employment of all workers except unpaid family workers), `change_wage_res` (log mean residual
 wage), `change_wage_ft` and `change_var_lnwage_ft` (full-time full-year workers, 35+ usual hours and 40+ weeks) and
 `change_wkwage` (log mean weekly wage). They also carry `change_participation` (the employment-to-population ratio:
@@ -173,10 +173,10 @@ distribution. The weight is the cell's 1980 wage earners (`ipums_pop_1980`); exp
 occupation's. Of 1,223 cells in 1980, 1,196 have wage outcomes at both endpoints.
 
 **Sixteen cells** (`data/panel/occ_group16.dta`) split each cell further by race (white or not) and age (16–45 or 46–65); 4,497
-have wage outcomes at both endpoints (Table A12).
+have wage outcomes at both endpoints (Table B12).
 
 ## 7. Measurement statistics
 
-`code/measurement/` computes the statistics of Section 2 and Appendix A.1 from the task-level files: the occupation
-maps and scatters, exposure by wage percentile, the counts in Tables 1 and 4, the validation tables A6 and A7, the
-agreement between models (A8) and the worked examples (A3–A5). Its README lists every input and output.
+`code/measurement/` computes the statistics of Section 2 and Appendix B.1 from the task-level files: the occupation
+maps and scatters, exposure by wage percentile, the counts in Tables 1 and 4, the validation tables B2 and B4, the
+agreement between models (B8) and the worked examples (B5–B7). Its README lists every input and output.

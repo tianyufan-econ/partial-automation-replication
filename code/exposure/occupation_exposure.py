@@ -16,7 +16,7 @@ May 2025 OEWS national file and the crosswalk. Writes:
   data/exposure/occ_exposure_models.dta    exposure to past automation under the baseline (code/baseline.py)
                                                       and, for each alternative model, its coreness with the
                                                       baseline's technology, the baseline's coreness with its
-                                                      technology, and both of its own (Table A9)
+                                                      technology, and both of its own (Table B14)
 
 Exposure of O*NET occupation o, with task weight w, technology flag d and coreness c (docs/DATA_CONSTRUCTION.md, sections
 1 to 4): C_o = 2 sum(w d c) / sum(w), P_o = 2 sum(w d (1 - c)) / sum(w), A_o = sum(w d) / sum(w). The suffix of a

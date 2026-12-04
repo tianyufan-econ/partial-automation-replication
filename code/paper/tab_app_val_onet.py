@@ -1,4 +1,4 @@
-"""Appendix Table A6: coreness and task characteristics.
+"""Appendix Table B2: coreness and task characteristics.
 
     python3 tab_app_val_onet.py
 
@@ -6,7 +6,7 @@ Starts from output/results/measurement/tab_val_onet_ratings.tex (code/measuremen
 O*NET's importance, relevance and frequency ratings, its core label and the exposure flags) and drops the
 share-positive column and the exposure panel, which the paper does not show. Writes output/tables/tab_app_val_onet_ratings.tex.
 
-The paper's Table A6 has a further panel with Autor and Thompson's task-level expertise measure, which was shared with
+The paper's Table B2 has a further panel with Autor and Thompson's task-level expertise measure, which was shared with
 the authors privately and is not part of this package; that panel is not reproduced here.
 """
 from __future__ import annotations

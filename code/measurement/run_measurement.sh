@@ -1,6 +1,6 @@
 #!/bin/bash
 # The measurement exhibits on the baseline measure (code/baseline_model.txt: Claude Fable 5.2), in order: Figures 8-12 and 15-18, Tables 1 and 4,
-# appendix Tables A3-A8 inputs.
+# appendix Tables B2, B4-B8 inputs.
 #
 #   bash code/measurement/run_measurement.sh          (from any directory; PYTHON=... to pick the interpreter)
 #
@@ -31,11 +31,11 @@ step fig_occupation_map fig_occupation_map.py
 step fig_core_periph_onet fig_core_periph_onet.py
 step fig_exposure_by_wage fig_exposure_by_wage.py
 
-# 2. Tables: the codebook's task counts (Table 1), existing measures (A7).
+# 2. Tables: the codebook's task counts (Table 1), existing measures (B4).
 step tab_codebook_families tab_codebook_families.py
 step tab_val_existing tab_val_existing.py
 
-# 3. Coreness against O*NET's task ratings (A6): the statistics, and the table.
+# 3. Coreness against O*NET's task ratings (B2): the statistics, and the table.
 export OUTCSV="$RES/onet_ratings.csv"; step run_val_onet run_val_onet.py; unset OUTCSV
 step val_onet_table val_onet_table.py "$HERE" "$RES/tab_val_onet_ratings.tex" "$RES/onet_ratings_table.csv"
 

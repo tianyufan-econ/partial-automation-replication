@@ -1,9 +1,9 @@
-"""Table A6, ratings panel: tab_val_onet_ratings (coreness against O*NET's task ratings and label, and exposure) on
+"""Table B2, ratings panel: tab_val_onet_ratings (coreness against O*NET's task ratings and label, and exposure) on
 the baseline measure.
 
     python3 val_onet_table.py <code dir: code/measurement> <out tex> <out csv>
 
-The statistics come from tab_val_onet.py's task_frame() and association(). code/paper/tab_app_val_onet.py turns it into Table A6.
+The statistics come from tab_val_onet.py's task_frame() and association(). code/paper/tab_app_val_onet.py turns it into Table B2.
 """
 import sys
 

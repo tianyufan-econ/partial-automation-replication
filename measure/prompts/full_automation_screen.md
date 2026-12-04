@@ -16,7 +16,7 @@ pass was then run without changing it; no answer was rerun.
 
 `measure/full_automation.csv` holds the coding, one row per occupation: the decision of each pass
 (`decision_pass1`, `decision_pass2`), and, from pass 1, how the work is now done (`work_now_done_by`) and the
-technology (`technology`), which Table A10 reports. Some of the prompt's examples name occupations that are themselves
+technology (`technology`), which Table B11 reports. Some of the prompt's examples name occupations that are themselves
 coded (`named_example`); `code/regressions/regressions.py` reruns Table 3 without them.
 
 ```text

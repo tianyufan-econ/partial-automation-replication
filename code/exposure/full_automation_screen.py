@@ -1,4 +1,4 @@
-"""The full-automation coding: candidates, the model's two passes, and the list Table 3 uses (Table A10).
+"""The full-automation coding: candidates, the model's two passes, and the list Table 3 uses (Table B11).
 
     python3 code/exposure/full_automation_screen.py      (run_all.sh, step "exposure", after occupation_exposure.py)
 

@@ -1,8 +1,8 @@
 *=============================================================================*
-*  alt_outcomes.do -- Tables A13 (alternative outcomes) and A14 (job composition), in the specification of
+*  alt_outcomes.do -- Tables B13 (alternative outcomes) and B15 (job composition), in the specification of
 *  outcomes_table.do (columns C1-C4; core and peripheral exposure entered jointly)
 *
-*  Table A13 (rows "A1" of the output), occupation x group cells, as Table 2's Panels B-E: group fixed effects,
+*  Table B13 (rows "A1" of the output), occupation x group cells, as Table 2's Panels B-E: group fixed effects,
 *  1980 wage-earner weights, standard errors clustered by occupation, t p-values.
 *     employment: change_occ_pop (Table 2's, private wage and salary), change_emppaid (private plus public),
 *                 change_empraw (all employed but unpaid family workers), change_hours (log hours); also
@@ -12,7 +12,7 @@
 *     wages:      change_var_lnwage (Table 2's), change_var_lnwage_res (residual variance), change_wage_res
 *                 (log mean residual wage), change_wage_ft and change_var_lnwage_ft (full-time full-year workers:
 *                 35+ usual hours, 40+ weeks; log mean and variance), change_wkwage (log mean weekly wage)
-*  Table A14 (rows "A2" of the output), occupations, as Table 2's Panel A: 1980 wage-earner weights, robust standard
+*  Table B15 (rows "A2" of the output), occupations, as Table 2's Panel A: 1980 wage-earner weights, robust standard
 *     errors, normal p-values. change_college_share and change_grad_share: the changes in the college and
 *     graduate-degree shares of the occupation's hours. The 16-34 and female shares and mean years of schooling are
 *     in data/panel/occ_level but not used in the paper.
@@ -36,7 +36,7 @@ tempfile res
 postfile `pf' str10 table str4 level str24 outcome str2 spec double(b_core se_core p_core b_peri se_peri p_peri) ///
     long n using `res', replace
 
-*--- Table A13: cells -----------------------------------------------------------------------------------------*
+*--- Table B13: cells -----------------------------------------------------------------------------------------*
 use data/panel/occ_group`S'.dta, clear
 encode mgroup, gen(mg)
 foreach y in change_occ_pop change_emppaid change_empraw change_hours change_participation ///
@@ -52,7 +52,7 @@ foreach y in change_occ_pop change_emppaid change_empraw change_hours change_par
     }
 }
 
-*--- Table A14: occupations -----------------------------------------------------------------------------------*
+*--- Table B15: occupations -----------------------------------------------------------------------------------*
 use data/panel/occ_level`S'.dta, clear
 foreach y in change_college_share change_grad_share {
     foreach k in 1 2 3 4 {

@@ -1,4 +1,4 @@
-"""Table A7: our exposure measures against existing measures (output/results/measurement/tab_val_existing.tex).
+"""Table B4: our exposure measures against existing measures (output/results/measurement/tab_val_existing.tex).
 
 Weighted Pearson correlations across the 306 occupations (1980 employment weights) of our
 average, core and peripheral exposure, and of core minus peripheral exposure, with existing

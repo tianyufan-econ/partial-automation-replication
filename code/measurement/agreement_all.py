@@ -1,4 +1,4 @@
-"""Agreement between every pair of measures (Table A8).
+"""Agreement between every pair of measures (Table B8).
 
     python3 agreement_all.py <package root> <out dir>
 

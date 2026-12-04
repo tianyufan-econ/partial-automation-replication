@@ -1,5 +1,5 @@
 *=============================================================================*
-*  avg_exposure.do -- Table A15: average exposure entered alone, in the specification of outcomes_table.do
+*  avg_exposure.do -- Table B16: average exposure entered alone, in the specification of outcomes_table.do
 *  (columns C1-C4): occupations (variance, mean wage, p75, employment) and cells (variance, mean wage, p75,
 *  employment). The cells take the occupation's average exposure. Panel set by $PANEL (main). Output: output/results/avg_exposure_$PANEL.csv
 *=============================================================================*

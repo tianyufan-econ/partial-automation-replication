@@ -16,12 +16,12 @@ on the occupation panel from 1980 to the pooled 2017–19 ACS. Stata's results f
 | `outcomes_table_fr.do` | Table 3, and the same under three variants of the full-automation list (`outcomes_table_fr_checks_main.csv`) |
 | `quantile.do` | The wage profiles of Figures 13 and 14 (`quantile_coefficients_main.csv`) |
 | `gap_p95_p5.do` | The 95th-minus-5th-percentile gaps quoted with Figure 13 |
-| `avg_exposure.do` | Table A15 |
-| `finer16.do` | Table A12 |
-| `alt_outcomes.do` | Tables A13 and A14 |
-| `models_by_measure.do` | Table A9: column (4) of Table 2 under each model's measure (from `data/exposure/`) |
+| `avg_exposure.do` | Table B16 |
+| `finer16.do` | Table B12 |
+| `alt_outcomes.do` | Tables B13 and B15 |
+| `models_by_measure.do` | Table B14: column (4) of Table 2 under each model's measure (from `data/exposure/`) |
 | `programs.do` | Helpers loaded by the others |
 
-Columns (1)–(4) of Tables 2, 3, A12 and A15 are specifications C1–C4: no controls; the sectoral demand shifter; plus Chinese import
+Columns (1)–(4) of Tables 2, 3, B12 and B16 are specifications C1–C4: no controls; the sectoral demand shifter; plus Chinese import
 competition; plus the 1980 shares in manufacturing and high-skill services. Observations are weighted by 1980 wage
 earners.

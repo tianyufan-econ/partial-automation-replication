@@ -9,6 +9,6 @@ here, in the same format as the baseline's:
 - `opus/`, `sol/`, `astra/`: each model's occupation exposure, the files `measure/` holds for the baseline, written by
   the exposure step (`code/exposure/occupation_exposure.py`).
 
-They enter two appendix tables: the agreement between the models (Table A8, `code/measurement/agreement_all.py`) and
-Table 2 under each model's measure (Table A9, through `data/exposure/occ_exposure_models.dta`). To run every exhibit
+They enter two appendix tables: the agreement between the models (Table B8, `code/measurement/agreement_all.py`) and
+Table 2 under each model's measure (Table B14, through `data/exposure/occ_exposure_models.dta`). To run every exhibit
 on one of them instead of the baseline, name it in `code/baseline_model.txt`.

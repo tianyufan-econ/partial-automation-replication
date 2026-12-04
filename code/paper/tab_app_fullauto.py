@@ -1,4 +1,4 @@
-"""Appendix Table A10: the occupations coded as fully automated.
+"""Appendix Table B11: the occupations coded as fully automated.
 
     python3 tab_app_fullauto.py
 
