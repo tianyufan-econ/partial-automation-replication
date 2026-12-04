@@ -19,14 +19,14 @@ from scipy import stats
 
 import style
 
-TASKS = style.MEASUREMENT / "data" / "task_measurement.csv"
+TASKS = style.TASKS
 ONET = style.RAW / "onet"
 KEY = ["onet_soc_code", "onet_task_id"]
 
 
 def task_frame() -> pd.DataFrame:
-    t = pd.read_csv(TASKS, low_memory=False, dtype={"onet_soc_code": str},
-                    usecols=["onet_soc_code", "onet_task_id", "coreness", "has_any_automation", "has_ai"])
+    t = style.tasks(
+                    cols=["onet_soc_code", "onet_task_id", "coreness", "has_any_automation", "has_ai"])
     stm = pd.read_excel(ONET / "Task Statements.xlsx").rename(
         columns={"O*NET-SOC Code": "onet_soc_code", "Task ID": "onet_task_id", "Task Type": "task_type"})
     rt = pd.read_excel(ONET / "Task Ratings.xlsx").rename(

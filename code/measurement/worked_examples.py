@@ -1,8 +1,8 @@
 """The worked examples of Tables A3-A5: software developers, economists and welders.
 
-    python3 worked_examples.py <release dir> <onet_core_periph csv> <out csv>
+    python3 worked_examples.py <onet_core_periph csv> <out csv>
 
-For each task of the three O*NET occupations, from the release's task_measurement.csv and the task weights in measure/tasks/coreness_tasks.csv: the
+For each task of the three O*NET occupations, from the baseline's task measures and the task weights (code/baseline.py): the
 O*NET task weight (time x value, as the builder uses it) and its share of the occupation's total, the coreness rank and
 score, the technology coding (Tier 1 classes and Tier 2 families), the non-AI and AI flags, and each task's
 contribution to core and peripheral exposure,
@@ -15,16 +15,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-REL, ON, OUT = sys.argv[1:]
+ON, OUT = sys.argv[1:]
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / ".package-root").exists()) / "code"))
+import baseline  # noqa: E402
 OCCS = {"15-1252.00": "Software developers", "19-3011.00": "Economists",
         "51-4121.00": "Welders, cutters, solderers, and brazers"}
 K = ["onet_soc_code", "task_number"]
-t = pd.read_csv(f"{REL}/data/task_measurement.csv", dtype={"onet_soc_code": str, "task_number": str}, low_memory=False,
-                usecols=K + ["task_description", "coreness_rank", "n_tasks", "coreness", "tier1_classes", "tier2_families",
-                             "has_rob", "has_equip", "has_soft", "has_ai", "has_any_automation"])
-w = pd.read_csv(Path(REL).parents[2] / "measure" / "tasks" / "coreness_tasks.csv", dtype={"onet_soc_code": str, "task_number": str},
-                usecols=K + ["task_time", "task_value"])
-t = t[t.onet_soc_code.isin(OCCS)].merge(w, on=K, how="left", validate="1:1")
+t = baseline.tasks(cols=K + ["task_description", "coreness_rank", "n_tasks", "coreness", "tier1_classes", "tier2_families",
+                              "has_rob", "has_equip", "has_soft", "has_ai", "has_any_automation", "task_time", "task_value"])
+t = t[t.onet_soc_code.isin(OCCS)].copy()
 assert t.task_time.notna().all()
 t["weight"] = t.task_time * t.task_value
 t["share"] = t.weight / t.groupby("onet_soc_code").weight.transform("sum")

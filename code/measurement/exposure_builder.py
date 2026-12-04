@@ -22,10 +22,11 @@ Steps (docs/DATA_CONSTRUCTION.md, sections 1 and 4):
             wage get the employment-weighted mean annual wage of the other codes.
   Stage 2   O*NET -> occ1990dd_18  (weighted mean, [w = oews_weight*afac2])
 
-Coreness defaults to the baseline's (measure/tasks/coreness_tasks.csv); every caller passes the measure's own
+Coreness defaults to the baseline's (measure/task_measures.csv); every caller passes the measure's own
 coreness to build().
 
-Inputs: measure/tasks/coreness_tasks.csv (the task list), data/raw/oews/national_M2025_dl.xlsx (OEWS),
+Inputs: measure/onet_tasks.csv (the task list), the baseline's coreness in measure/task_measures.csv,
+data/raw/oews/national_M2025_dl.xlsx (OEWS),
 data/crosswalks/onet_to_occ1990dd.csv and data/raw/onet/Task Ratings.xlsx.
 """
 from __future__ import annotations
@@ -69,9 +70,10 @@ def load_task_frame() -> pd.DataFrame:
     Importance*(Relevance/100), task_time = freq-category weighted count / 100,
     mean-impute the unmatched (merge==1) rows.
     """
-    d2 = pd.read_csv(EMPIRICS_DIR / "measure" / "tasks" / "coreness_tasks.csv", low_memory=False,
-                     dtype={"onet_soc_code": str, "task_number": str})
-    d2 = d2[KEY + ["onet_task_id", "coreness"]].copy()
+    import sys
+    sys.path.insert(0, str(EMPIRICS_DIR / "code"))
+    import baseline
+    d2 = baseline.tasks(cols=KEY + ["onet_task_id", "coreness"]).copy()
     d2["coreness"] = pd.to_numeric(d2.coreness, errors="coerce")
 
     tr = pd.read_excel(TASK_RATINGS, sheet_name="Task Ratings")

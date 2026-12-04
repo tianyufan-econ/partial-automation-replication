@@ -2,7 +2,7 @@
 *  0_exposure.do -- occupation exposure from the task-level measures
 *
 *  Rebuilds core, peripheral and average exposure for the three technology definitions from the
-*  baseline's task files (measure/tasks/), and checks the result against the baseline's occupation
+*  baseline's task measures (measure/onet_tasks.csv, measure/task_measures.csv), and checks the result against the baseline's occupation
 *  exposure files, which the analysis reads
 *  (measure/models/<baseline>/data/occupation_exposure_*_oews.csv, with the
 *  baseline named in code/baseline_model.txt); it stops if the two differ by 1e-9 or more.
@@ -32,17 +32,6 @@ import delimited using data/crosswalks/onet_to_occ1990dd.csv, clear varnames(1) 
 tempfile crosswalk
 save `crosswalk'
 
-import delimited using measure/tasks/coreness_tasks.csv, clear varnames(1) stringcols(1 3) asdouble
-keep onet_soc_code task_number coreness task_weight
-tempfile core
-save `core'
-import delimited using measure/tasks/technology_tasks.csv, clear varnames(1) stringcols(1 3) asdouble
-keep onet_soc_code task_number has_any_automation has_ai prospective_ai
-merge 1:1 onet_soc_code task_number using `core', assert(3) nogenerate
-assert _N == 18796
-tempfile tasks
-save `tasks'
-
 local file_has_any_automation "occupation_exposure_oews.csv"
 local file_has_ai             "occupation_exposure_current_ai_oews.csv"
 local file_prospective_ai     "occupation_exposure_current_plus_capability_tooling_ai_oews.csv"
@@ -61,6 +50,20 @@ assert inlist("`BASE'", "opus", "fable", "sol", "astra")
 global BASELINE "`BASE'"
 display as text "baseline measure: " as result "`BASE'"
 local REL "measure/models/`BASE'/data"  // the baseline's occupation exposure files
+
+* the baseline's task measures on the O*NET task list
+import delimited using measure/onet_tasks.csv, clear varnames(1) stringcols(1 2) asdouble
+keep onet_soc_code task_number task_time task_value
+gen double task_weight = task_time * task_value
+tempfile list
+save `list'
+import delimited using measure/task_measures.csv, clear varnames(1) stringcols(1 2 3) asdouble
+keep if model == "`BASE'"
+keep onet_soc_code task_number coreness has_any_automation has_ai prospective_ai
+merge 1:1 onet_soc_code task_number using `list', assert(3) nogenerate
+assert _N == 18796
+tempfile tasks
+save `tasks'
 
 tempfile all
 local first 1

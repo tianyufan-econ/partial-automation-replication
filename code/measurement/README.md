@@ -26,8 +26,9 @@ Helpers: `style.py` (paths, figure style, table writer), `exposure_builder.py` (
 task-to-occupation aggregation), `onet_crosswalk.py` (the O\*NET-to-Census crosswalk), `tab_val_onet.py` (the
 statistics behind Table A6).
 
-Inputs: the baseline's task file `measure/models/fable/data/task_measurement.csv` and the exposure files beside it;
-the task weights in `measure/tasks/coreness_tasks.csv`;
+Inputs: the task measures in `measure/task_measures.csv` (the baseline's, and all four models' for
+`agreement_all.py`) and the O\*NET task list `measure/onet_tasks.csv`; the baseline's exposure files in
+`measure/models/fable/data/`;
 `measure/prompts/technology_prompt.md` (family labels and definitions) and `measure/codebook/` (family dates);
 `data/raw/onet/`, `data/raw/oews/`, `data/raw/external/`, `data/raw/crosswalks/`; `data/crosswalks/`;
 `data/layout/fig_occupation_map_layout.csv` (the positions of the occupations on the map).

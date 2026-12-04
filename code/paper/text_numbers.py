@@ -92,7 +92,7 @@ def main() -> None:
     # business and professional groups (SOC 11 to 29), weighted by O*NET employment (Figures 11 and 17)
     oc = pd.read_csv(PKG / "output" / "results" / "measurement" / "onet_core_periph.csv", dtype={"onet_soc_code": str})
     prof = oc[oc.onet_soc_code.str[:2].astype(int).between(11, 29)]
-    for f, lab in (("has_soft", "software"), ("has_ai", "AI"), ("current_plus_capability_tooling_ai", "prospective AI")):
+    for f, lab in (("has_soft", "software"), ("has_ai", "AI"), ("prospective_ai", "prospective AI")):
         gap = prof[f + "_C"] - prof[f + "_P"]
         rows.append((f"share of employment in SOC groups 11-29 with {lab} exposure more core than peripheral",
                      prof.emp[gap > 1e-12].sum() / prof.emp.sum(), "output/results/measurement/onet_core_periph.csv"))

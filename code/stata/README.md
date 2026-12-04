@@ -9,7 +9,7 @@ Needs `reghdfe` and `ftools`.
 
 | Do-file | Exhibits |
 |---|---|
-| `0_exposure.do` | Rebuilds occupation exposure from the task files in `measure/tasks/` and stops if it differs from the baseline's exposure files (`output/results/exposure_rebuilt.csv`) |
+| `0_exposure.do` | Rebuilds occupation exposure from the baseline's task measures (`measure/task_measures.csv`, `measure/onet_tasks.csv`) and stops if it differs from the baseline's exposure files (`output/results/exposure_rebuilt.csv`) |
 | `outcomes_table.do` | Table 2 (Panel A across occupations, robust standard errors; Panels B–E across cells, group fixed effects, clustered by occupation) |
 | `outcomes_table_fr.do` | Table 3, and the same under three variants of the full-automation list (`output/results/outcomes_table_fr_checks_main.csv`) |
 | `quantile.do` | The wage profiles of Figures 13 and 14 (`output/results/quantile_coefficients_main.csv`) |

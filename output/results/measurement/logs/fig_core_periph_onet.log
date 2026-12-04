@@ -1,9 +1,9 @@
 checks: coreness = (K-rank)/(K-1) to 4.9e-13; has_any_automation = has_rob | has_equip | has_soft on every task
 checks: has_rob_equip: 306 occ1990dd, matches ExposureBuilder to 0.0e+00
 checks: has_soft: 306 occ1990dd, matches ExposureBuilder to 0.0e+00
-checks: has_any_automation: 306 occ1990dd, matches ExposureBuilder to 0.0e+00, release (306 occupations) to 4.4e-16
-checks: has_ai: 306 occ1990dd, matches ExposureBuilder to 0.0e+00, release (306 occupations) to 4.4e-16
-checks: current_plus_capability_tooling_ai: 306 occ1990dd, matches ExposureBuilder to 0.0e+00, release (306 occupations) to 4.4e-16
+checks: has_any_automation: 306 occ1990dd, matches ExposureBuilder to 0.0e+00, release (306 occupations) to 2.2e-16
+checks: has_ai: 306 occ1990dd, matches ExposureBuilder to 0.0e+00, release (306 occupations) to 1.1e-16
+checks: prospective_ai: 306 occ1990dd, matches ExposureBuilder to 0.0e+00, release (306 occupations) to 4.4e-16
 923 O*NET occupations, 154.7 million workers
 has_rob_equip: 923 occupations; C>P 368 (41.2% of employment); P>C 195 (22.4% of employment); C=P 360 (36.4% of employment); of which no exposed task 359 (36.4%)
     Industrial Truck and Tractor Operators             C=1.29 P=0.64
@@ -33,7 +33,7 @@ has_ai: 923 occupations; C>P 344 (41.6% of employment); P>C 352 (39.2% of employ
     Financial Managers                                 C=0.06 P=0.08
     Radiologists                                       C=0.53 P=0.24
 wrote output/figures/fig_core_periph_onet_ai.pdf
-current_plus_capability_tooling_ai: 923 occupations; C>P 694 (69.6% of employment); P>C 177 (26.3% of employment); C=P 52 (4.1% of employment); of which no exposed task 50 (4.1%)
+prospective_ai: 923 occupations; C>P 694 (69.6% of employment); P>C 177 (26.3% of employment); C=P 52 (4.1% of employment); of which no exposed task 50 (4.1%)
     Software Developers                                C=1.07 P=0.34
     Customer Service Representatives                   C=0.89 P=0.66
     Paralegals and Legal Assistants                    C=1.22 P=0.29

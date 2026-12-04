@@ -12,7 +12,7 @@ too, while A6, A11 and the panels of Tables 2 and 3 carry their own.
 | `tab_app_alt.py` | A13, A14 | `output/results/alt_outcomes_main.csv` |
 | `tab_app_fullauto.py` | A10 | `output/results/full_automation_occupations.csv`, `data/panel/occ_level.csv` |
 | `tab_app_models.py` | A8, A9 | `output/results/measurement/agreement_all_pairs.csv`, `output/results/models_by_measure.csv` |
-| `tab_app_examples.py` | A3, A4, A5 | `output/results/measurement/worked_examples.csv`, `measure/tasks/` |
+| `tab_app_examples.py` | A3, A4, A5 | `output/results/measurement/worked_examples.csv`, `measure/task_measures.csv`, `measure/onet_tasks.csv` |
 | `fig_wage_profiles.py` | Figures 13, 14 | `output/results/quantile_coefficients_main.csv` |
 | `text_numbers.py` | numbers in the text that no table shows | `data/`, `output/results/` → `output/results/text_numbers.csv` |
 | `tab_app_val_onet.py` | A6 | `output/results/measurement/tab_val_onet_ratings.tex` |

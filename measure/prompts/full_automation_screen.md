@@ -5,14 +5,19 @@ under the baseline measure. An occupation is treated as fully automated in Table
 DISPLACEMENT in both of two independent passes. There is no manual review of the answers.
 
 Each pass ran one fresh session per occupation, 137 sessions, at high effort, on 1 December 2026. A session received
-one text: the prompt below with `OCCUPATION` replaced by that occupation's two lines from the `input` column of
-`measure/full_automation/screen_inputs.csv` (its Census title and the detailed O\*NET occupations it includes). The
-sessions used no other tool. The two passes used identical files. The prompt was fixed after one pass and the second
+one text: the prompt below with `OCCUPATION` replaced by two lines, the occupation's Census title and the detailed
+O\*NET occupations it includes (through the crosswalk in `data/crosswalks/`), for example
+
+    Census occupation 23: Accountants and auditors
+    Detailed occupations it includes: Accountants and Auditors (13-2011.00); Tax Examiners and Collectors, and Revenue Agents (13-2081.00)
+
+The sessions used no other tool. The two passes used identical files. The prompt was fixed after one pass and the second
 pass was then run without changing it; no answer was rerun.
 
-The answers are in `measure/full_automation/screen_answers.csv` (one row per occupation and pass). Some of the prompt's examples name occupations that are
-themselves coded; `measure/full_automation/examples_named.csv` lists them, and `code/stata/outcomes_table_fr.do` reruns
-Table 3 without them.
+`measure/full_automation.csv` holds the coding, one row per occupation: the decision of each pass
+(`decision_pass1`, `decision_pass2`), and, from pass 1, how the work is now done (`work_now_done_by`) and the
+technology (`technology`), which Table A10 reports. Some of the prompt's examples name occupations that are themselves
+coded (`named_example`); `code/stata/outcomes_table_fr.do` reruns Table 3 without them.
 
 ```text
 You are helping code U.S. occupations for an economics study of automation in the United States from 1980 to 2019. Do not use any tools: answer from what you know.

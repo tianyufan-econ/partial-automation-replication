@@ -31,7 +31,7 @@ the 306 occupations, else the adj_occ1990 -> occ1990dd_18 system map, then an ls
 mean. Codes 270 (sales workers) and 349 (other telecom operators) do not map, and three codes have
 no Webb score. Our class exposures are built with the exposure builder (ExposureBuilder on
 the revised crosswalk: task time x task value task weights, the baseline's coreness, OEWS wage-bill
-aggregation to occ1990dd_18) from the task flags in the baseline's task_measurement.csv.
+aggregation to occ1990dd_18) from the baseline's task flags in measure/task_measures.csv.
 
 SML is column mSML of autoScores.csv from the public replication repository of Eloundou et al.
 (github.com/openai/GPTs-are-GPTs, data/; saved untouched in
@@ -69,7 +69,7 @@ AIOE = style.RAW / "external" / "aioe_appendix.xlsx"
 SOC_MAP = style.PKG / "data" / "crosswalks" / "onet_soc_mapping.parquet"
 SML = style.RAW / "external" / "brynjolfsson_sml_2018" / "autoScores.csv"
 ELOUNDOU = style.RAW / "external" / "full_labelset.tsv"
-TASKS = style.MEASUREMENT / "data" / "task_measurement.csv"
+TASKS = style.TASKS
 WEBB = style.RAW / "external" / "exposure_by_occ1990dd_lswt2010.dta"
 ADJ_MAP = style.PKG / "data" / "raw" / "crosswalks" / "adj_occ1990_occ1990dd_18_system.dta"
 TD = "tdg_ro33_bea21_t_cd_87_16"  # automation-driven task displacement
@@ -163,7 +163,7 @@ def eloundou_tasks() -> tuple[dict, int]:
         d[f"{who}_gamma"] = d[f"{who}_E1"] + (d[col] == "E2")
     d["tid"] = d["Task ID"].astype(int)
     assert d.tid.is_unique
-    t = pd.read_csv(TASKS, low_memory=False, usecols=["onet_task_id", "has_ai"])
+    t = style.tasks(cols=["onet_task_id", "has_ai"])
     t["tid"] = pd.to_numeric(t.onet_task_id, errors="raise").astype(int)
     assert t.tid.is_unique and t.has_ai.notna().all()
     m = t.merge(d, on="tid", validate="1:1")
@@ -189,8 +189,8 @@ def webb(codes18: set) -> pd.DataFrame:
 def by_class(builder, occ: pd.DataFrame) -> dict[str, pd.DataFrame]:
     """Occupation exposure (overall, core, peripheral, tilt) for each technology-class flag."""
     flags = ["has_rob", "has_equip", "has_soft", "has_ai", "has_any_automation"]
-    t = pd.read_csv(TASKS, low_memory=False, dtype={"onet_soc_code": str},
-                    usecols=["onet_soc_code", "task_number", "coreness"] + flags)
+    t = style.tasks(
+                    cols=["onet_soc_code", "task_number", "coreness"] + flags)
     t = builder.tasks[["onet_soc_code", "task_number"]].merge(
         t, on=["onet_soc_code", "task_number"], how="left", validate="one_to_one")
     assert len(t) == len(builder.tasks) and t[["coreness"] + flags].notna().all().all()

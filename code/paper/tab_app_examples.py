@@ -3,18 +3,22 @@
     python3 tab_app_examples.py
 
 Reads output/results/measurement/worked_examples.csv (code/measurement/worked_examples.py) and checks every number against the
-task files in measure/tasks/: coreness rank and normalized ranking, task weights, the technology classes, and each task's
+baseline's task measures (measure/onet_tasks.csv, measure/task_measures.csv): coreness rank and normalized ranking, task weights, the technology classes, and each task's
 contribution to core and peripheral exposure to past automation and AI. Writes the table bodies
 output/tables/tab_app_example_<occupation>.tex; the manuscript holds the table wrappers, captions and notes.
 """
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from _paths import MEASUREMENT, PKG, TABLES, head
+
+sys.path.insert(0, str(PKG / "code"))
+import baseline  # noqa: E402
 
 OUT = TABLES
 OCCS = [("15-1252.00", "swdev"), ("19-3011.00", "economists"), ("51-4121.00", "welders")]
@@ -24,11 +28,9 @@ KEY = ["onet_soc_code", "task_number"]
 
 def package_rows(code: str) -> pd.DataFrame:
     """The occupation's tasks from the package, with weights and contributions computed afresh."""
-    c = pd.read_csv(PKG / "measure" / "tasks" / "coreness_tasks.csv", dtype={"onet_soc_code": str, "task_number": str})
-    t = pd.read_csv(PKG / "measure" / "tasks" / "technology_tasks.csv", dtype={"onet_soc_code": str, "task_number": str},
-                    low_memory=False)
-    d = c[c.onet_soc_code == code].merge(t[KEY + [k for k, _ in CLASSES] + ["has_any_automation"]], on=KEY,
-                                         validate="1:1")
+    d = baseline.tasks()
+    d = d[d.onet_soc_code == code].copy()
+    d["task_weight"] = d.task_time * d.task_value
     d["share"] = d.task_weight / d.task_weight.sum()
     for flag, sfx in [("has_any_automation", ""), ("has_ai", "_ai")]:
         d["to_core" + sfx] = 2 * d.share * d[flag] * d.coreness

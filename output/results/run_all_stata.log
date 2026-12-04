@@ -3,7 +3,7 @@
        log:  outpu
 > t/results/run_all_stata.log
   log type:  text
- opened on:   3 Dec 2026, 20:43:08
+ opened on:   3 Dec 2026, 21:08:14
 
 . do code/stata/0_exposure.do
 
@@ -13,8 +13,8 @@
 . *
 . *  Rebuilds core, peripheral and average exposure for the three technology de
 > finitions from the
-. *  baseline's task files (measure/tasks/), and checks the result against the 
-> baseline's occupation
+. *  baseline's task measures (measure/onet_tasks.csv, measure/task_measures.cs
+> v), and checks the result against the baseline's occupation
 . *  exposure files, which the analysis reads
 . *  (measure/models/<baseline>/data/occupation_exposure_*_oews.csv, with the
 . *  baseline named in code/baseline_model.txt); it stops if the two differ by 
@@ -57,7 +57,7 @@
 . tempfile oews
 
 . save `oews'
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000001 saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000001 saved
     as .dta format
 
 . import delimited using data/crosswalks/onet_to_occ1990dd.csv, clear varnames(
@@ -69,44 +69,7 @@ file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000001 saved
 . tempfile crosswalk
 
 . save `crosswalk'
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000002 saved
-    as .dta format
-
-. 
-. import delimited using measure/tasks/coreness_tasks.csv, clear varnames(1) st
-> ringcols(1 3) asdouble
-(encoding automatically selected: ISO-8859-1)
-(26 vars, 18,796 obs)
-
-. keep onet_soc_code task_number coreness task_weight
-
-. tempfile core
-
-. save `core'
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000003 saved
-    as .dta format
-
-. import delimited using measure/tasks/technology_tasks.csv, clear varnames(1) 
-> stringcols(1 3) asdouble
-(encoding automatically selected: ISO-8859-1)
-(22 vars, 18,796 obs)
-
-. keep onet_soc_code task_number has_any_automation has_ai prospective_ai
-
-. merge 1:1 onet_soc_code task_number using `core', assert(3) nogenerate
-
-    Result                      Number of obs
-    -----------------------------------------
-    Not matched                             0
-    Matched                            18,796  
-    -----------------------------------------
-
-. assert _N == 18796
-
-. tempfile tasks
-
-. save `tasks'
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000004 saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000002 saved
     as .dta format
 
 . 
@@ -145,6 +108,50 @@ baseline measure: fable
 
 . local REL "measure/models/`BASE'/data"  // the baseline's occupation exposure
 >  files
+
+. 
+. * the baseline's task measures on the O*NET task list
+. import delimited using measure/onet_tasks.csv, clear varnames(1) stringcols(1
+>  2) asdouble
+(encoding automatically selected: ISO-8859-1)
+(8 vars, 18,796 obs)
+
+. keep onet_soc_code task_number task_time task_value
+
+. gen double task_weight = task_time * task_value
+
+. tempfile list
+
+. save `list'
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000003 saved
+    as .dta format
+
+. import delimited using measure/task_measures.csv, clear varnames(1) stringcol
+> s(1 2 3) asdouble
+(encoding automatically selected: ISO-8859-1)
+(13 vars, 75,184 obs)
+
+. keep if model == "`BASE'"
+(56,388 observations deleted)
+
+. keep onet_soc_code task_number coreness has_any_automation has_ai prospective
+> _ai
+
+. merge 1:1 onet_soc_code task_number using `list', assert(3) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            18,796  
+    -----------------------------------------
+
+. assert _N == 18796
+
+. tempfile tasks
+
+. save `tasks'
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000004 saved
+    as .dta format
 
 . 
 . tempfile all
@@ -199,7 +206,7 @@ baseline measure: fable
 (0 observations deleted)
 (encoding automatically selected: ISO-8859-1)
 (17 vars, 306 obs)
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000007 saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000007 saved
     as .dta format
 
     Result                      Number of obs
@@ -210,9 +217,9 @@ file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000007 saved
 has_any_automation core: max |rebuilt - exposure file| = 4.441e-16
 has_any_automation peri: max |rebuilt - exposure file| = 6.661e-16
 has_any_automation avg: max |rebuilt - exposure file| = 5.551e-16
-(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000005 not
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000005 not
     found)
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000005 saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000005 saved
     as .dta format
 
     Result                      Number of obs
@@ -223,7 +230,7 @@ file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000005 saved
 (0 observations deleted)
 (encoding automatically selected: ISO-8859-1)
 (17 vars, 306 obs)
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000009 saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000009 saved
     as .dta format
 
     Result                      Number of obs
@@ -234,7 +241,7 @@ file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000009 saved
 has_ai core: max |rebuilt - exposure file| = 2.220e-16
 has_ai peri: max |rebuilt - exposure file| = 2.220e-16
 has_ai avg: max |rebuilt - exposure file| = 2.220e-16
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000005 saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000005 saved
     as .dta format
 
     Result                      Number of obs
@@ -245,7 +252,7 @@ file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000005 saved
 (0 observations deleted)
 (encoding automatically selected: ISO-8859-1)
 (17 vars, 306 obs)
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000b saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.00000b saved
     as .dta format
 
     Result                      Number of obs
@@ -256,7 +263,7 @@ file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000b saved
 prospective_ai core: max |rebuilt - exposure file| = 4.441e-16
 prospective_ai peri: max |rebuilt - exposure file| = 3.331e-16
 prospective_ai avg: max |rebuilt - exposure file| = 4.441e-16
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000005 saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000005 saved
     as .dta format
 
 . use `all', clear
@@ -445,7 +452,7 @@ end of do-file
 . postfile `pf' str10 panel str24 outcome str2 spec double(b_core se_core p_cor
 > e b_peri se_peri p_peri r2) ///
 >     long n using `res', replace
-(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000001 not
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000001 not
     found)
 
 . 
@@ -725,8 +732,8 @@ end of do-file
 . *    sec      secretaries and administrative assistants (313), the largest oc
 > cupation near the margin, coded the
 . *             other way
-. *    xnamed   without the candidates that the prompt's examples name (measure
-> /full_automation/examples_named.csv)
+. *    xnamed   without the candidates that the prompt's examples name (named_e
+> xample in measure/full_automation.csv)
 . *
 . *  $PANEL: "main" (1980 to the pooled 2017-19 ACS).
 . *  Output: output/results/outcomes_table_fr_$PANEL.csv (the list) and output/
@@ -868,12 +875,7 @@ end of do-file
 
 . else local FR_sec "`FR_main' 313"
 
-. import delimited using measure/full_automation/examples_named.csv, clear varn
-> ames(1)
-(encoding automatically selected: ISO-8859-1)
-(3 vars, 8 obs)
-
-. quietly levelsof occ1990dd_18, local(NAMED) separate(,)
+. quietly levelsof occ1990dd_18 if named_example == 1, local(NAMED) separate(,)
 
 . restore
 
@@ -914,7 +916,7 @@ end of do-file
 . postfile `pf' str6 list int n_full double share_full str10 panel str24 outcom
 > e str2 spec double(b_fr se_fr p_fr b_core se_core p_core ///
 >     b_peri se_peri p_peri) long n using `res', replace
-(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000002 not
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000002 not
     found)
 
 . 
@@ -1360,7 +1362,7 @@ end of do-file
 
 . postfile `pf' str4 profile str2 spec int percentile double(b_core se_core p_c
 > ore b_peri se_peri p_peri) long n using `res', replace
-(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000001 not
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000001 not
     found)
 
 . foreach prof in lev {
@@ -1431,7 +1433,7 @@ end of do-file
 
 . postfile `pf' str10 panel str24 outcome str2 spec double(b_avg se_avg p_avg) 
 > long n using `res', replace
-(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000001 not
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000001 not
     found)
 
 . use data/panel/occ_level`S'.dta, clear
@@ -1452,7 +1454,7 @@ end of do-file
 . tempfile av
 
 . save `av'
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000002 saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000002 saved
     as .dta format
 
 . use data/panel/occ_group`S'.dta, clear
@@ -1528,7 +1530,7 @@ end of do-file
 
 . postfile `pf' str2 spec double(b_core se_core p_core b_peri se_peri p_peri) l
 > ong n using `res', replace
-(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000001 not
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000001 not
     found)
 
 . foreach k in C1 C4 {
@@ -1598,7 +1600,7 @@ end of do-file
 
 . postfile `pf' str24 outcome str2 spec double(b_core se_core p_core b_peri se_
 > peri p_peri) long n using `res', replace
-(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000001 not
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000001 not
     found)
 
 . foreach y in change_var_lnwage change_wage change_cell_p75 change_occ_pop {
@@ -1695,7 +1697,7 @@ end of do-file
 . postfile `pf' str10 table str4 level str24 outcome str2 spec double(b_core se
 > _core p_core b_peri se_peri p_peri) ///
 >     long n using `res', replace
-(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000001 not
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000001 not
     found)
 
 . 
@@ -1804,7 +1806,7 @@ end of do-file
 . tempfile base
 
 . save `base'
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000001 saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000001 saved
     as .dta format
 
 . tempname pf
@@ -1814,7 +1816,7 @@ file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000001 saved
 . postfile `pf' str20 version str10 panel str24 outcome double(b_core se_core p
 > _core b_peri se_peri p_peri ///
 >     corr_core corr_peri) long n using `res', replace
-(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000002 not
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000002 not
     found)
 
 . foreach v of local VERSIONS {
@@ -1862,7 +1864,7 @@ file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000001 saved
  28.     }
  29. }
 (2,754 observations deleted)
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000003 saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000003 saved
     as .dta format
 
     Result                      Number of obs
@@ -1876,30 +1878,7 @@ file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000003 saved
     Not matched                             0
     Matched                               306  
     -----------------------------------------
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000004 saved
-    as .dta format
-
-    Result                      Number of obs
-    -----------------------------------------
-    Not matched                             0
-    Matched                             1,223  
-    -----------------------------------------
-(2,754 observations deleted)
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000005 saved
-    as .dta format
-
-    Result                      Number of obs
-    -----------------------------------------
-    Not matched                             0
-    Matched                               306  
-    -----------------------------------------
-
-    Result                      Number of obs
-    -----------------------------------------
-    Not matched                             0
-    Matched                               306  
-    -----------------------------------------
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000006 saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000004 saved
     as .dta format
 
     Result                      Number of obs
@@ -1908,7 +1887,7 @@ file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000006 saved
     Matched                             1,223  
     -----------------------------------------
 (2,754 observations deleted)
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000007 saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000005 saved
     as .dta format
 
     Result                      Number of obs
@@ -1922,30 +1901,7 @@ file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000007 saved
     Not matched                             0
     Matched                               306  
     -----------------------------------------
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000008 saved
-    as .dta format
-
-    Result                      Number of obs
-    -----------------------------------------
-    Not matched                             0
-    Matched                             1,223  
-    -----------------------------------------
-(2,754 observations deleted)
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000009 saved
-    as .dta format
-
-    Result                      Number of obs
-    -----------------------------------------
-    Not matched                             0
-    Matched                               306  
-    -----------------------------------------
-
-    Result                      Number of obs
-    -----------------------------------------
-    Not matched                             0
-    Matched                               306  
-    -----------------------------------------
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000a saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000006 saved
     as .dta format
 
     Result                      Number of obs
@@ -1954,7 +1910,7 @@ file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000a saved
     Matched                             1,223  
     -----------------------------------------
 (2,754 observations deleted)
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000b saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000007 saved
     as .dta format
 
     Result                      Number of obs
@@ -1968,30 +1924,7 @@ file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000b saved
     Not matched                             0
     Matched                               306  
     -----------------------------------------
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000c saved
-    as .dta format
-
-    Result                      Number of obs
-    -----------------------------------------
-    Not matched                             0
-    Matched                             1,223  
-    -----------------------------------------
-(2,754 observations deleted)
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000d saved
-    as .dta format
-
-    Result                      Number of obs
-    -----------------------------------------
-    Not matched                             0
-    Matched                               306  
-    -----------------------------------------
-
-    Result                      Number of obs
-    -----------------------------------------
-    Not matched                             0
-    Matched                               306  
-    -----------------------------------------
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000e saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000008 saved
     as .dta format
 
     Result                      Number of obs
@@ -2000,7 +1933,7 @@ file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000e saved
     Matched                             1,223  
     -----------------------------------------
 (2,754 observations deleted)
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000f saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.000009 saved
     as .dta format
 
     Result                      Number of obs
@@ -2014,30 +1947,7 @@ file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000f saved
     Not matched                             0
     Matched                               306  
     -----------------------------------------
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000g saved
-    as .dta format
-
-    Result                      Number of obs
-    -----------------------------------------
-    Not matched                             0
-    Matched                             1,223  
-    -----------------------------------------
-(2,754 observations deleted)
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000h saved
-    as .dta format
-
-    Result                      Number of obs
-    -----------------------------------------
-    Not matched                             0
-    Matched                               306  
-    -----------------------------------------
-
-    Result                      Number of obs
-    -----------------------------------------
-    Not matched                             0
-    Matched                               306  
-    -----------------------------------------
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000i saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.00000a saved
     as .dta format
 
     Result                      Number of obs
@@ -2046,7 +1956,7 @@ file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000i saved
     Matched                             1,223  
     -----------------------------------------
 (2,754 observations deleted)
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000j saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.00000b saved
     as .dta format
 
     Result                      Number of obs
@@ -2060,7 +1970,7 @@ file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000j saved
     Not matched                             0
     Matched                               306  
     -----------------------------------------
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000k saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.00000c saved
     as .dta format
 
     Result                      Number of obs
@@ -2069,7 +1979,7 @@ file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000k saved
     Matched                             1,223  
     -----------------------------------------
 (2,754 observations deleted)
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000l saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.00000d saved
     as .dta format
 
     Result                      Number of obs
@@ -2083,7 +1993,99 @@ file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000l saved
     Not matched                             0
     Matched                               306  
     -----------------------------------------
-file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000m saved
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.00000e saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             1,223  
+    -----------------------------------------
+(2,754 observations deleted)
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.00000f saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.00000g saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             1,223  
+    -----------------------------------------
+(2,754 observations deleted)
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.00000h saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.00000i saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             1,223  
+    -----------------------------------------
+(2,754 observations deleted)
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.00000j saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.00000k saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             1,223  
+    -----------------------------------------
+(2,754 observations deleted)
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.00000l saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St18270.00000m saved
     as .dta format
 
     Result                      Number of obs
@@ -2107,5 +2109,5 @@ end of do-file
        log:  outpu
 > t/results/run_all_stata.log
   log type:  text
- closed on:   3 Dec 2026, 20:43:10
+ closed on:   3 Dec 2026, 21:08:16
 -------------------------------------------------------------------------------

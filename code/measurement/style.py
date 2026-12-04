@@ -61,6 +61,8 @@ import baseline  # noqa: E402
 BASELINE = baseline.BASELINE
 BASELINE_LABEL = baseline.LABEL
 RELEASE_ID = baseline.RELEASE_ID
+tasks = baseline.tasks                  # the baseline's task measures (code/baseline.py)
+TASKS = baseline.TASK_MEASURES          # its file, cited as a source of the exhibits
 MEASUREMENT = PKG / "measure" / "models" / RELEASE_ID
 
 # --- colours -------------------------------------------------------------------

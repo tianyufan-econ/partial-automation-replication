@@ -21,7 +21,7 @@
 *    either   FR_j = 1 if at least one pass codes the occupation DIRECT DISPLACEMENT
 *    sec      secretaries and administrative assistants (313), the largest occupation near the margin, coded the
 *             other way
-*    xnamed   without the candidates that the prompt's examples name (measure/full_automation/examples_named.csv)
+*    xnamed   without the candidates that the prompt's examples name (named_example in measure/full_automation.csv)
 *
 *  $PANEL: "main" (1980 to the pooled 2017-19 ACS).
 *  Output: output/results/outcomes_table_fr_$PANEL.csv (the list) and output/results/outcomes_table_fr_checks_$PANEL.csv
@@ -56,8 +56,7 @@ local sec "313"
 local hassec : list sec in FR_main
 if `hassec' local FR_sec : list FR_main - sec
 else local FR_sec "`FR_main' 313"
-import delimited using measure/full_automation/examples_named.csv, clear varnames(1)
-quietly levelsof occ1990dd_18, local(NAMED) separate(,)
+quietly levelsof occ1990dd_18 if named_example == 1, local(NAMED) separate(,)
 restore
 
 local C1 ""

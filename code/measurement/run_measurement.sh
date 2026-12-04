@@ -45,7 +45,7 @@ step agreement_all agreement_all.py "$PKG" "$RES"
 step group_and_welder_checks group_and_welder_checks.py "$PKG" "$RES"
 step ai_checks ai_checks.py "$PKG" "$RES"
 step coreness_examples coreness_examples.py "$PKG" "$RES/coreness_examples.csv"
-step worked_examples worked_examples.py "$REL" "$RES/onet_core_periph.csv" "$RES/worked_examples.csv"
+step worked_examples worked_examples.py "$RES/onet_core_periph.csv" "$RES/worked_examples.csv"
 
 # 5. The remaining paper exhibits (the figures above are written to output/figures/ directly).
 step fig_coreness_examples fig_coreness_examples.py "$RES/coreness_examples.csv" "$PKG/output/figures/fig_coreness_examples.tex"

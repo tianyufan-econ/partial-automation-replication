@@ -1,7 +1,7 @@
 checks: coreness = (K-rank)/(K-1) to 4.9e-13; has_any_automation = has_rob | has_equip | has_soft on every task
 checks: has_rob_equip: 306 occ1990dd, matches ExposureBuilder to 0.0e+00
 checks: has_soft: 306 occ1990dd, matches ExposureBuilder to 0.0e+00
-checks: has_any_automation: 306 occ1990dd, matches ExposureBuilder to 0.0e+00, release (306 occupations) to 4.4e-16
-checks: has_ai: 306 occ1990dd, matches ExposureBuilder to 0.0e+00, release (306 occupations) to 4.4e-16
-checks: current_plus_capability_tooling_ai: 306 occ1990dd, matches ExposureBuilder to 0.0e+00, release (306 occupations) to 4.4e-16
-(923, 12) ['has_rob_equip_C', 'has_rob_equip_P', 'has_soft_C', 'has_soft_P', 'has_any_automation_C', 'has_any_automation_P', 'has_ai_C', 'has_ai_P', 'current_plus_capability_tooling_ai_C', 'current_plus_capability_tooling_ai_P', 'title', 'emp']
+checks: has_any_automation: 306 occ1990dd, matches ExposureBuilder to 0.0e+00, release (306 occupations) to 2.2e-16
+checks: has_ai: 306 occ1990dd, matches ExposureBuilder to 0.0e+00, release (306 occupations) to 1.1e-16
+checks: prospective_ai: 306 occ1990dd, matches ExposureBuilder to 0.0e+00, release (306 occupations) to 4.4e-16
+(923, 12) ['has_rob_equip_C', 'has_rob_equip_P', 'has_soft_C', 'has_soft_P', 'has_any_automation_C', 'has_any_automation_P', 'has_ai_C', 'has_ai_P', 'prospective_ai_C', 'prospective_ai_P', 'title', 'emp']

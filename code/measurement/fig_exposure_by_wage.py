@@ -16,7 +16,7 @@ Purpose
         fig_wage_exposure_ai_prospective  prospective AI
 
 Inputs
-    - the release's task file, style.MEASUREMENT/data/task_measurement.csv: the
+    - the baseline's task measures, measure/task_measures.csv (code/baseline.py): the
       technology flags and the coreness of each task;
     - task weights (task_time, task_value) from the exposure builder,
       exposure_builder.py (this folder);
@@ -44,7 +44,7 @@ Definitions
         software                if has_soft;
         past waves              if has_any_automation (checked equal to rob | equip | soft);
         current AI              if has_ai;
-        prospective AI          if current_plus_capability_tooling_ai.
+        prospective AI          if prospective_ai.
 
     Employment: May 2025 OEWS TOT_EMP assigned to O*NET occupations as in Stage
     1f (INFLATE on: OEWS rows with no O*NET counterpart are redistributed to
@@ -121,7 +121,7 @@ import fig_occupation_map as omap  # noqa: E402  (also puts code/measurement on 
 ax_build = omap.ax
 import onet_crosswalk  # noqa: E402
 
-TASKS = style.MEASUREMENT / "data" / "task_measurement.csv"
+TASKS = style.TASKS
 OEWS = ax_build.DS / "national_M2025_dl.xlsx"
 OCC = "occ1990dd_18"
 
@@ -133,11 +133,11 @@ FIGS = [
      style.MEASUREMENT / "data" / "occupation_exposure_oews.csv"),
     ("fig_wage_exposure_ai", "has_ai",
      style.MEASUREMENT / "data" / "occupation_exposure_current_ai_oews.csv"),
-    ("fig_wage_exposure_ai_prospective", "current_plus_capability_tooling_ai",
+    ("fig_wage_exposure_ai_prospective", "prospective_ai",
      style.MEASUREMENT / "data" / "occupation_exposure_current_plus_capability_tooling_ai_oews.csv"),
 ]
 FLAGS = ["has_rob", "has_equip", "has_soft", "has_any_automation", "has_ai",
-         "current_plus_capability_tooling_ai"]
+         "prospective_ai"]
 
 BANDWIDTH = 10.0  # Gaussian kernel s.d., in percentile points
 N_BINS = 20
@@ -145,14 +145,14 @@ HOURS = 2080      # annualizing factor for hourly-only OEWS means
 YMAX = 0.8        # common y range, 0 to YMAX
 GRID = np.linspace(0, 100, 201)
 # Legend corner, away from the curves and binned means; AI exposure rises with the wage.
-LEGEND = {"has_ai": "upper left", "current_plus_capability_tooling_ai": "upper left"}
+LEGEND = {"has_ai": "upper left", "prospective_ai": "upper left"}
 
 
 # --- exposure ----------------------------------------------------------------------
 def task_frame(builder) -> pd.DataFrame:
     """Release flags and coreness on the builder's task rows (with task_time, task_value)."""
-    t = pd.read_csv(TASKS, low_memory=False, dtype={"onet_soc_code": str},
-                    usecols=["onet_soc_code", "task_number", "job_title", "coreness", "n_tasks",
+    t = style.tasks(
+                    cols=["onet_soc_code", "task_number", "job_title", "coreness", "n_tasks",
                              "coreness_rank"] + FLAGS)
     t = builder.tasks[["onet_soc_code", "task_number", "task_time", "task_value"]].merge(
         t, on=["onet_soc_code", "task_number"], how="left", validate="one_to_one")

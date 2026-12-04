@@ -11,15 +11,15 @@ bash run_all.sh
 ```
 
 writes the paper's tables to `output/tables/`, its figures to `output/figures/`, and every underlying estimate to
-`output/results/`, in about seven minutes.
+`output/results/`, in about two minutes.
 
 ## What the package does
 
 - **The measures.** For each of the 923 occupations in O\*NET 30.2, a language model ranks the occupation's tasks
   (18,796 in all) from most core to most peripheral, and records which technologies can perform each task. The
   baseline model is Claude Fable 5.2; Claude Opus 5.5, GPT-6.2 Sol and GPT-6 Astra answered the same prompts. The
-  model answers are included as task-level files (`measure/models/<model>/data/task_measurement.csv`, and the
-  baseline's in `measure/tasks/`); running the models again is not part of the package.
+  four models' final measures are in one task-level file, `measure/task_measures.csv`, beside the O\*NET task list
+  `measure/onet_tasks.csv`; running the models again is not part of the package.
 - **Exposure.** Task weights from the O\*NET task ratings and May 2025 OEWS wage bills aggregate the task measures to
   core, peripheral and average exposure of O\*NET occupations and of the 306 Census occupations of the paper.
 - **Estimates.** Long differences from the 1980 Census to the pooled 2017–19 ACS, across the 306 occupations and
@@ -114,9 +114,10 @@ data/                            the data the estimates use
   raw/                             third-party files: O*NET, OEWS, comparison measures, a Census crosswalk (README.md)
 measure/                         the language-model measures
   prompts/                         the coreness, technology and full-automation prompts, and the output schema
-  models/<model>/                  each model's task-level measures and occupation exposure (fable is the baseline)
-  tasks/                           the baseline's task files, with the O*NET ratings and task weights
-  full_automation/                 the full-automation coding: the inputs and the model's answers in two passes
+  onet_tasks.csv                   the 18,796 O*NET tasks: text and task weights
+  task_measures.csv                each model's coreness and technology flags, one row per model and task
+  full_automation.csv              the full-automation coding: one row per candidate, the decision of each pass
+  models/<model>/                  each model's occupation exposure, written by the exposure step (fable is the baseline)
   codebook/                        the technology families' dates
   examples/                        the model's answer for software developers, and Figure 7
 output/                          the paper's exhibits and estimates, rewritten by run_all.sh
@@ -127,7 +128,7 @@ docs/                            how the data are built
 
 ## Data
 
-**Constructed for the paper.** The measures in `measure/` (the model answers, as task-level files), the occupation
+**Constructed for the paper.** The measures in `measure/` (the models' final task-level measures), the occupation
 exposure files, the full-automation coding, and the panels in `data/panel/`. `docs/DATA_CONSTRUCTION.md` describes each.
 
 **Third-party data**, all publicly available (sources, original files and terms in `data/raw/README.md`):

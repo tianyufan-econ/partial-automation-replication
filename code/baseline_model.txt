@@ -1,5 +1,4 @@
 # The baseline measure of the package: the model whose coreness ranking and technology classification every exhibit
-# uses (measure/models/<model>/; measure/tasks/ holds its task files). One of opus, fable, sol,
-# astra. Read by code/baseline.py (Python and the shell scripts) and code/stata/0_exposure.do. The task files in
-# measure/tasks/ are the baseline's: changing the baseline needs them rebuilt from that model's files.
+# uses (its rows of measure/task_measures.csv; its occupation exposure in measure/models/<model>/). One of opus,
+# fable, sol, astra. Read by code/baseline.py (Python and the shell scripts) and code/stata/0_exposure.do.
 fable

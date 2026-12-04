@@ -11,7 +11,7 @@ The figures share one map:
     (Figure 10), their core and peripheral exposure;
   - fig_occupation_map_ai.pdf (Figure 15), AI: AI exposure and prospective AI
     exposure (AI plus the tasks whose main constraint is AI capability, the
-    current_plus_capability_tooling_ai flag); fig_occupation_map_ai_both_core_periph.pdf
+    prospective_ai flag); fig_occupation_map_ai_both_core_periph.pdf
     (Figure 16), their core and peripheral exposure.
 
 Each O*NET occupation is a disc whose area is proportional to its employment.
@@ -58,10 +58,10 @@ sys.path.insert(0, str(style.CODE))  # exposure_builder.py sits next to this scr
 import exposure_builder as ax  # noqa: E402
 
 ONET = style.RAW / "onet"
-TASKS = style.MEASUREMENT / "data" / "task_measurement.csv"
+TASKS = style.TASKS
 DESCRIPTORS = ["Work Activities", "Skills", "Abilities", "Knowledge"]
 CACHE = style.PKG / "data" / "layout" / "fig_occupation_map_layout.csv"
-FLAGS = ["has_rob", "has_equip", "has_soft", "has_ai", "current_plus_capability_tooling_ai"]
+FLAGS = ["has_rob", "has_equip", "has_soft", "has_ai", "prospective_ai"]
 
 
 def oews_employment(onet_codes: pd.Series) -> pd.DataFrame:
@@ -72,8 +72,8 @@ def oews_employment(onet_codes: pd.Series) -> pd.DataFrame:
 def occupation_exposure() -> pd.DataFrame:
     """Stage 1e at the O*NET level: weighted share of tasks exposed to each class."""
     t = ax.load_task_frame()
-    flags = pd.read_csv(TASKS, low_memory=False, dtype={"onet_soc_code": str},
-                        usecols=["onet_soc_code", "task_number"] + FLAGS)
+    flags = style.tasks(
+                        cols=["onet_soc_code", "task_number"] + FLAGS)
     t = t.merge(flags, on=["onet_soc_code", "task_number"], how="left", validate="one_to_one")
     assert t[FLAGS].notna().all().all()
     w = t.task_time * t.task_value
@@ -233,7 +233,7 @@ FIGS = {
     "fig_occupation_map": [("has_rob_equip", "Robotics and dedicated equipment"),
                            ("has_soft", "Specialized software")],
     "fig_occupation_map_ai": [("has_ai", "AI"),
-                              ("current_plus_capability_tooling_ai", "Prospective AI")],
+                              ("prospective_ai", "Prospective AI")],
 }
 N_LABELS = 4
 MIN_EMPLOYMENT = 100_000
@@ -253,7 +253,7 @@ CHOSEN = {"has_rob_equip": [
     "has_ai": ["Paralegals and Legal Assistants", "Graphic Designers",
                "Computer Systems Analysts", "Receptionists and Information Clerks",
                "Radiologists", "Customer Service Representatives"],
-    "current_plus_capability_tooling_ai": [
+    "prospective_ai": [
         "Market Research Analysts and Marketing Specialists", "Computer Systems Analysts",
         "Paralegals and Legal Assistants", "Graphic Designers", "Radiologists",
         "Accountants and Auditors"]}
@@ -415,7 +415,7 @@ BIVARIATE = {
     "fig_occupation_map_core_periph": [("has_rob_equip", "Robotics and dedicated equipment"),
                                        ("has_soft", "Specialized software")],
     "fig_occupation_map_ai_both_core_periph": [("has_ai", "AI"),
-                                               ("current_plus_capability_tooling_ai", "Prospective AI")],
+                                               ("prospective_ai", "Prospective AI")],
 }
 # The core and peripheral colours of the scatter figures (style.CORE, style.PERIPHERAL).
 BLUE = np.array([int(style.CORE[i:i + 2], 16) / 255 for i in (1, 3, 5)])
@@ -445,7 +445,7 @@ BIV_LABELS = {
         "Paralegals and Legal Assistants", "Graphic Designers",
         "Bookkeeping, Accounting, and Auditing Clerks", "Management Analysts",
         "Financial Managers", "Radiologists"],
-    "current_plus_capability_tooling_ai": [
+    "prospective_ai": [
         "Software Developers", "Customer Service Representatives",
         "Paralegals and Legal Assistants", "Graphic Designers",
         "Bookkeeping, Accounting, and Auditing Clerks", "Cashiers", "Radiologists", "Lawyers"]}
@@ -478,8 +478,8 @@ def core_periph(flags: list[str]) -> pd.DataFrame:
     """
     t = ax.load_task_frame()[["onet_soc_code", "task_number", "task_time", "task_value"]]
     raw = sorted({x for f in flags for x in (["has_rob", "has_equip"] if f == "has_rob_equip" else [f])})
-    rel = pd.read_csv(TASKS, low_memory=False, dtype={"onet_soc_code": str},
-                      usecols=["onet_soc_code", "task_number", "coreness"] + raw)
+    rel = style.tasks(
+                      cols=["onet_soc_code", "task_number", "coreness"] + raw)
     t = t.merge(rel, on=["onet_soc_code", "task_number"], how="left", validate="one_to_one")
     assert t[["coreness"] + raw].notna().all().all()
     if "has_rob_equip" in flags:

@@ -2,8 +2,8 @@
 
     python3 code/exposure/occupation_exposure.py      (run_all.sh, step "exposure")
 
-Reads, for each model, measure/models/<model>/data/task_measurement.csv (coreness and the
-technology flags of every task); the task weights (task time and task value) in measure/tasks/coreness_tasks.csv; the
+Reads, for each model, its rows of measure/task_measures.csv (coreness and the technology flags of every
+task); the task weights (task time and task value) in measure/onet_tasks.csv; the
 May 2025 OEWS national file and the crosswalk. Writes:
 
   data/crosswalks/onet_oews_weights.csv          the wage-bill weight of each O*NET occupation
@@ -45,7 +45,7 @@ B = baseline.BASELINE
 KEY = ["onet_soc_code", "task_number"]
 OCC = "occ1990dd_18"
 FLAGS = {"oews": "has_any_automation", "current_ai_oews": "has_ai",
-         "current_plus_capability_tooling_ai_oews": "current_plus_capability_tooling_ai"}
+         "current_plus_capability_tooling_ai_oews": "prospective_ai"}
 NORMALIZED = {"automation_nonai": "oews", "current_ai": "current_ai_oews",
               "current_plus_capability_tooling_ai": "current_plus_capability_tooling_ai_oews"}
 COLUMNS = [OCC, "n_onet_codes", "ntasks", "core_expo", "periph_expo",
@@ -61,13 +61,7 @@ def release(m: str) -> Path:
 
 
 def tasks(m: str) -> pd.DataFrame:
-    d = release(m) / "data"
-    t = pd.read_csv(d / "task_measurement.csv", dtype={"onet_soc_code": str, "task_number": str}, low_memory=False,
-                    usecols=KEY + ["coreness"] + list(FLAGS.values()))
-    w = pd.read_csv(PKG / "measure" / "tasks" / "coreness_tasks.csv", dtype={"onet_soc_code": str, "task_number": str},
-                    usecols=KEY + ["task_time", "task_value"])     # the task weights, the same under every model
-    t = t.merge(w, on=KEY, how="inner", validate="1:1")
-    assert len(t) == 18796, m
+    t = baseline.tasks(m, KEY + ["coreness", "task_time", "task_value"] + list(FLAGS.values()))
     return t.sort_values(KEY).reset_index(drop=True)
 
 

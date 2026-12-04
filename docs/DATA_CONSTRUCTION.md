@@ -7,7 +7,7 @@ details.
 ```
 O*NET 30.2 tasks (923 occupations, 18,796 tasks)
    ├─ coreness ranking (language model) ──────────┐
-   ├─ technology classification (language model) ─┤  measure/models/<model>/, measure/tasks/
+   ├─ technology classification (language model) ─┤  measure/task_measures.csv
    └─ task weights (O*NET task ratings) ──────────┘
           │  exposure within each O*NET occupation
           │  × May 2025 OEWS wage bills, O*NET → Census crosswalk
@@ -33,10 +33,10 @@ tasks.
   incumbents in frequency category k, from "yearly or less" to "hourly or more".
 
 The 845 tasks without ratings, in 86 occupations, take the mean task time and the mean task value over rated tasks
-(so their weight, 2,156.5, is the product of the two means). Columns `task_time`, `task_value`
-and `task_weight` of `measure/tasks/coreness_tasks.csv`, next to the O\*NET inputs (`importance`, `relevance`,
-`freq_cat1`–`freq_cat7`, `onet_task_type`, `onet_rated`). Script: `load_task_frame` in
-`code/measurement/exposure_builder.py`.
+(so their weight, 2,156.5, is the product of the two means). Columns `task_time` and `task_value` of
+`measure/onet_tasks.csv`, the task list (one row per task: `onet_soc_code`, `task_number`, `onet_task_id`, `job_title`,
+`task_description`, `n_tasks`), the same under every model. Script: `load_task_frame` in
+`code/measurement/exposure_builder.py`, which rebuilds the weights from `data/raw/onet/Task Ratings.xlsx`.
 
 ## 2. Coreness ranking
 
@@ -45,10 +45,8 @@ Within each occupation, the model ranks the tasks from most core to most periphe
 nothing on technology. The normalized ranking is c = (K − rank)/(K − 1), from 0 for the most peripheral task to 1 for
 the most core, where K is the occupation's number of tasks.
 
-Columns `coreness_rank` and `coreness` of `measure/tasks/coreness_tasks.csv` (the baseline, Claude Fable 5.2, set in
-`code/baseline_model.txt`) and of each model's `measure/models/<model>/data/task_measurement.csv`. The baseline file also carries the model's short
-label for each task, its one-clause reason for each placement, and its statement of the occupation's scarce
-contribution.
+Columns `coreness_rank` and `coreness` of `measure/task_measures.csv`, one row per model (`model`: fable, the
+baseline set in `code/baseline_model.txt`; opus, sol, astra) and task.
 
 ## 3. Technology classification
 
@@ -61,7 +59,8 @@ classes (robotics, dedicated equipment, specialized software, AI) and 36 subclas
 that no technology performs in full, the model names the main bottleneck: capability, embodiment, authority or
 interpersonal.
 
-Baseline flags (Claude Fable 5.2) in `measure/tasks/technology_tasks.csv` (18,796 tasks):
+Flags in `measure/task_measures.csv`, one row per model and task; the counts are the baseline's (Claude Fable 5.2,
+18,796 tasks):
 
 | Flag | Definition | Tasks |
 |---|---|---|
@@ -72,15 +71,7 @@ Baseline flags (Claude Fable 5.2) in `measure/tasks/technology_tasks.csv` (18,79
 | `has_ai` | **AI**: an AI subclass does | 2,162 (11.5%) |
 | `prospective_ai` | **prospective AI**: AI, or capability as the main bottleneck | 6,581 (35.0%) |
 
-`full_task` marks the 2,272 tasks a technology performs in full; the others have a `bottleneck_primary`
-(embodiment 6,175, capability 5,688, authority 2,629, interpersonal 2,032). `tier1_classes` and `tier2_families` list
-the classes and subclasses; `rationales` holds the model's reasons.
-
-**Each model's task file.** `measure/models/<model>/data/task_measurement.csv` holds, for each of the four models,
-the coreness ranking, the same technology flags and the fields behind them: the model's answer for each task
-(`overall_exposure`, `substitution_scope`, `tier1_classes`, `tier2_families`, `automated_components`, `rationales`),
-the bottleneck fields, and the prospective-AI fields. There the prospective-AI flag is
-`current_plus_capability_tooling_ai`, the same definition as `prospective_ai` above.
+`tier1_classes` and `tier2_families` list the classes and subclasses that perform each task.
 
 ## 4. From tasks to occupations
 
@@ -110,7 +101,7 @@ the hour) get the employment-weighted mean annual wage of the other matched code
 files.
 
 The occupation files in `measure/models/<model>/data/` hold the result. `code/stata/0_exposure.do`
-repeats the aggregation from `measure/tasks/` and stops if it differs from them. Variables in `data/panel/occ_level`:
+repeats the aggregation from the baseline's task measures and stops if it differs from them. Variables in `data/panel/occ_level`:
 `inner_core_wp`, `inner_peri_wp`, `avg_exposure_wp` (past automation), `*_ai` (AI) and `*_aip` (prospective AI).
 
 ## 5. The Census and ACS occupation panel

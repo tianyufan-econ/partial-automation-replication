@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Reproduce the tables, figures and numbers of the paper from the data in this package.
 #
-#   bash run_all.sh                 all steps (about 7 minutes)
+#   bash run_all.sh                 all steps (about 2 minutes)
 #   bash run_all.sh <step> ...      only the named steps, in the order given
 #
 # Steps: exposure stata measurement paper. Environment: PYTHON (default python3) and STATA (default stata-mp).

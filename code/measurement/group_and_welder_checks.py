@@ -16,9 +16,8 @@ G = {"11": "Management", "13": "Business and financial", "15": "Computer and mat
      "47": "Construction", "49": "Installation and repair", "51": "Production", "53": "Transportation"}
 oews = pd.read_csv(f"{E}/data/crosswalks/onet_oews_weights.csv", dtype={"onet_soc_code": str})
 groups, welders = [], []
-for lab, p in [(baseline.key(), f"{baseline.release_dir()}/data/task_measurement.csv")]:
-    t = pd.read_csv(p, dtype={"onet_soc_code": str}, low_memory=False,
-                    usecols=["onet_soc_code", "coreness", "has_rob", "has_equip", "has_soft"])
+for lab in [baseline.key()]:
+    t = baseline.tasks(cols=["onet_soc_code", "coreness", "has_rob", "has_equip", "has_soft"])
     t["rob_equip"] = t[["has_rob", "has_equip"]].max(axis=1)
     for f in ("rob_equip", "has_soft"):
         t[f + "_tilt"] = 2 * t[f] * t.coreness - 2 * t[f] * (1 - t.coreness)

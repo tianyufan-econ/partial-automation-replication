@@ -14,7 +14,6 @@ E, OUT = sys.argv[1:]
 sys.path.insert(0, str(Path(E) / "code"))
 import baseline  # noqa: E402
 LAB = baseline.key()
-TM = {LAB: f"{baseline.release_dir()}/data/task_measurement.csv"}
 
 # 2. the eight coreness examples (Figure 8)
 cols = ["onet_soc_code", "job_title", "task_number", "task_description", "coreness_rank", "n_tasks"]
@@ -22,7 +21,7 @@ names = {"19-3011.00": "Economists", "23-1011.00": "Lawyers", "13-2011.00": "Acc
          "27-3043.00": "Writers and authors", "25-2031.00": "Secondary school teachers", "47-2111.00": "Electricians",
          "53-3032.00": "Truck drivers", "41-2011.00": "Cashiers"}
 rows = []
-tm = {lab: pd.read_csv(p, dtype={"onet_soc_code": str}, low_memory=False, usecols=cols) for lab, p in TM.items()}
+tm = {LAB: baseline.tasks(cols=cols)}
 for c, nm in names.items():
     for lab in (LAB,):
         x = tm[lab][tm[lab].onet_soc_code == c].sort_values("coreness_rank")

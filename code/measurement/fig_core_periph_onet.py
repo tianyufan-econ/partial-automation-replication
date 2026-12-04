@@ -14,7 +14,7 @@ Purpose
         fig_core_periph_onet_ai_prospective  prospective AI
 
 Inputs
-    - the release's task file, style.MEASUREMENT/data/task_measurement.csv: the
+    - the baseline's task measures, measure/task_measures.csv (code/baseline.py): the
       technology flags and the coreness of each task;
     - task weights and OEWS employment from the exposure builder,
       exposure_builder.py (this folder), through
@@ -37,7 +37,7 @@ Definitions
         software                if has_soft;
         past waves              if has_any_automation (checked equal to rob | equip | soft);
         current AI              if has_ai;
-        prospective AI          if current_plus_capability_tooling_ai (current AI plus
+        prospective AI          if prospective_ai (current AI plus
                                 the tasks whose binding constraint is AI capability).
     Marker area is proportional to May 2025 OEWS employment assigned to the O*NET
     occupation as in Stage 1f (INFLATE on; fig_occupation_map.oews_employment, which
@@ -78,7 +78,7 @@ import fig_occupation_map as omap  # noqa: E402  (also puts code/measurement on 
 ax_build = omap.ax
 import onet_crosswalk  # noqa: E402
 
-TASKS = style.MEASUREMENT / "data" / "task_measurement.csv"
+TASKS = style.TASKS
 OCC = "occ1990dd_18"
 EXAMPLE_INK = omap.EXAMPLE_INK
 
@@ -90,11 +90,11 @@ FIGS = [
      style.MEASUREMENT / "data" / "occupation_exposure_oews.csv"),
     ("fig_core_periph_onet_ai", "has_ai",
      style.MEASUREMENT / "data" / "occupation_exposure_current_ai_oews.csv"),
-    ("fig_core_periph_onet_ai_prospective", "current_plus_capability_tooling_ai",
+    ("fig_core_periph_onet_ai_prospective", "prospective_ai",
      style.MEASUREMENT / "data" / "occupation_exposure_current_plus_capability_tooling_ai_oews.csv"),
 ]
 FLAGS = ["has_rob", "has_equip", "has_soft", "has_any_automation", "has_ai",
-         "current_plus_capability_tooling_ai"]
+         "prospective_ai"]
 
 # Labelled occupations, per figure: O*NET-SOC code -> (label, label position in data units,
 # horizontal alignment). Chosen by hand: large, familiar occupations on both sides of the
@@ -141,7 +141,7 @@ LABELS = {
         "11-3031.00": ("Financial managers", (0.08, 0.83), "left"),
         "29-1224.00": ("Radiologists", (0.80, 0.14), "left"),
     },
-    "current_plus_capability_tooling_ai": {
+    "prospective_ai": {
         "15-1252.00": ("Software developers", (1.08, 0.20), "left"),
         "43-4051.00": ("Customer service\nrepresentatives", (1.02, 0.92), "left"),
         "23-2011.00": ("Paralegals", (1.28, 0.45), "left"),
@@ -162,8 +162,8 @@ SMAX = 260.0  # marker area, in points^2, of the largest occupation (retail sale
 
 def task_frame(builder) -> pd.DataFrame:
     """Release flags and coreness on the builder's task rows (with task_time, task_value)."""
-    t = pd.read_csv(TASKS, low_memory=False, dtype={"onet_soc_code": str},
-                    usecols=["onet_soc_code", "task_number", "job_title", "coreness", "n_tasks",
+    t = style.tasks(
+                    cols=["onet_soc_code", "task_number", "job_title", "coreness", "n_tasks",
                              "coreness_rank"] + FLAGS)
     t = builder.tasks[["onet_soc_code", "task_number", "task_time", "task_value"]].merge(
         t, on=["onet_soc_code", "task_number"], how="left", validate="one_to_one")

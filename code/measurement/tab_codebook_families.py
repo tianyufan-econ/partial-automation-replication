@@ -4,7 +4,7 @@ Families and their definitions are those of the technology prompt's ontology cod
 (measure/prompts/technology_prompt.md, section 9.2; the prospective-only family is left out of the tables). Each family's emergence and diffusion periods are the ontology's historical
 metadata, recorded in technology_codebook.md for the same families (family_era_table.csv); the model
 never sees the dates. The task counts are those of the baseline's classification
-(task_measurement.csv).
+(measure/task_measures.csv).
 
 Writes the body rows only (output/results/measurement/tab_codebook_families.tex); tab_technologies.py
 turns them into Tables 1 and 4.
@@ -21,7 +21,7 @@ CODEBOOK = style.PKG / "measure" / "codebook"
 PROMPT = style.PKG / "measure" / "prompts" / "technology_prompt.md"
 DATES = CODEBOOK / "technology_codebook.md"
 ERAS = CODEBOOK / "family_era_table.csv"
-TASKS = style.MEASUREMENT / "data" / "task_measurement.csv"
+TASKS = style.TASKS
 
 CLASSES = [("ROB", "Robotics"), ("EQUIP", "Dedicated equipment"),
            ("SOFT", "Deterministic software"), ("AI", "Artificial intelligence")]
@@ -72,7 +72,7 @@ def main() -> None:
     assert PROSPECTIVE_ONLY in PROMPT.read_text(encoding="utf-8"), "prospective family missing"
     assert set(families) <= set(dates) and PROSPECTIVE_ONLY not in dates, "dates missing for a Stage-1 family"
 
-    tasks = pd.read_csv(TASKS, usecols=["tier2_families"], low_memory=False)
+    tasks = style.tasks(cols=["tier2_families"])
     # Count tasks, not task-subclass entries: a few tasks list the same subclass twice.
     assigned = tasks.tier2_families.dropna().str.split("|").apply(lambda f: sorted(set(f))).explode().value_counts()
 

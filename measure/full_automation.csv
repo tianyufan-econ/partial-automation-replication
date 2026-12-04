@@ -1,0 +1,138 @@
+occ1990dd_18,decision_pass1,decision_pass2,named_example,work_now_done_by,technology
+23,INTEGRATED,INTEGRATED,0,the same workers,"Spreadsheets, accounting and ERP software, tax preparation software"
+24,INTEGRATED,INTEGRATED,0,the same workers,automated underwriting software with rule-based and credit-scoring models
+29,INTEGRATED,INTEGRATED,0,the same workers,"Point-of-sale scanner data, inventory management and automated replenishment software, EDI"
+43,INTEGRATED,INTEGRATED,0,the same workers,Computer-aided design (CAD) and building information modeling software
+48,INTEGRATED,INTEGRATED,0,the same workers,"process simulation software, computer-aided design, distributed control systems"
+66,INTEGRATED,INTEGRATED,0,the same workers,"Actuarial modeling software, spreadsheets and statistical computing"
+73,INTEGRATED,INTEGRATED,0,the same workers,"computerized analytical instruments, laboratory automation, and chemistry software"
+74,INTEGRATED,INTEGRATED,0,the same workers,"Numerical weather prediction models, Doppler radar, satellites, forecasting workstations"
+96,INTEGRATED,INTEGRATED,0,the same workers,Pharmacy management software and automated counting and dispensing machines
+98,INTEGRATED,INTEGRATED,0,the same workers,"Microprocessor-controlled mechanical ventilators, pulse oximeters, automated blood gas analyzers"
+106,NO,NO,0,none,none
+198,INTEGRATED,INTEGRATED,0,the same workers,Radio broadcast automation and voice-tracking software
+203,INTEGRATED,INTEGRATED,1,the same workers,automated laboratory analyzers and laboratory information systems
+205,INTEGRATED,INTEGRATED,0,the same workers,electronic health records and medical coding software
+214,INTEGRATED,INTEGRATED,0,the same workers,"Automated test equipment, digital instruments, data acquisition and engineering software"
+217,INTEGRATED,INTEGRATED,0,the same workers,Computer-aided design and drafting (CAD) software
+218,INTEGRATED,INTEGRATED,1,the same workers,"GPS, electronic total stations, GIS and digital photogrammetry software"
+223,INTEGRATED,INTEGRATED,0,the same workers,"automated laboratory analyzers, data loggers, lab software, GPS"
+224,INTEGRATED,INTEGRATED,0,the same workers,"automated analytical instruments, autosamplers and laboratory data software"
+226,INTEGRATED,INTEGRATED,1,the same workers,"Autopilot, flight management systems, glass cockpits, engine monitoring computers"
+227,INTEGRATED,INTEGRATED,0,the same workers,"Radar data processing, flight data automation and decision-support software"
+228,INTEGRATED,INTEGRATED,0,the same workers,"Digital audio/video editing, digital consoles, broadcast automation software"
+233,INTEGRATED,INTEGRATED,0,the same workers,Computer numerical control machine tools with CAD/CAM software
+234,INTEGRATED,INTEGRATED,0,the same workers,"Legal research databases, document software, computer-aided transcription, digitized title records"
+235,INTEGRATED,INTEGRATED,0,the same workers,"Automated analytical instruments, data loggers, GIS and statistical software"
+253,INTEGRATED,INTEGRATED,0,the same workers,Agency management and quoting software; online direct insurance sales
+255,INTEGRATED,INTEGRATED,0,the same workers,"Electronic trading platforms, online brokerage, and order-routing software"
+276,INTEGRATED,INTEGRATED,0,the same workers,Barcode scanners and electronic point-of-sale terminals; later self-checkout
+313,INTEGRATED,INTEGRATED,0,the same workers,"Personal computers with word processing, email, voicemail, scheduling software"
+315,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,0,end users,Personal computers with word-processing software and office printers
+316,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,0,autonomous systems,Electronic card authorization networks and automated credit scoring
+317,INTEGRATED,INTEGRATED,0,the same workers,"computerized property management and reservation systems, electronic key cards"
+318,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,1,end users,"Online travel booking websites, e-tickets, self-service check-in kiosks"
+319,INTEGRATED,INTEGRATED,0,the same workers,"Voicemail, automated phone attendants, scheduling and office software"
+326,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,0,end users,"Online ordering websites, electronic data interchange, automated order systems"
+328,INTEGRATED,INTEGRATED,0,the same workers,"HRIS software, applicant tracking systems, employee self-service portals"
+329,INTEGRATED,INTEGRATED,0,the same workers,"Integrated library systems: online catalogs, barcode circulation, shared cataloging"
+335,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,0,end users,"Electronic records, databases and document management systems"
+336,INTEGRATED,INTEGRATED,0,the same workers,"Electronic trade processing, book-entry settlement and brokerage back-office software"
+337,INTEGRATED,INTEGRATED,0,the same workers,"Accounting software, spreadsheets, and ERP systems"
+338,INTEGRATED,INTEGRATED,0,the same workers,Payroll software and electronic time-and-attendance systems
+344,INTEGRATED,INTEGRATED,0,the same workers,"Accounting, billing and ERP software with electronic invoicing"
+346,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,0,autonomous systems,Optical character readers and barcode mail sorting machines
+348,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,0,autonomous systems,"Electronic switching, direct inward dialing, automated attendants, voicemail"
+354,INTEGRATED,INTEGRATED,0,the same workers,"Point-of-sale retail terminals, electronic scales, barcode scanning, self-service kiosks"
+356,INTEGRATED,DIRECT DISPLACEMENT,0,the same workers,"Automated mail inserting, addressing, metering and sorting equipment; email"
+357,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,0,end users,"Fax machines, email and electronic document transmission"
+359,INTEGRATED,INTEGRATED,0,the same workers,Computer-aided dispatch software with GPS vehicle location and routing
+364,INTEGRATED,INTEGRATED,0,the same workers,"Barcode scanning, inventory and shipment-tracking software, electronic data interchange"
+365,INTEGRATED,INTEGRATED,0,the same workers,"Computerized purchasing and inventory systems, EDI, barcode scanners"
+366,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,1,autonomous systems,Automated meter reading and smart meters (AMR/AMI)
+368,INTEGRATED,INTEGRATED,0,the same workers,"Electronic scales, in-line checkweighers, barcode scanning, inventory software"
+373,INTEGRATED,INTEGRATED,0,the same workers,"ERP, MRP, warehouse and transportation management software, barcode tracking"
+375,INTEGRATED,INTEGRATED,0,the same workers,"Claims processing software, electronic claims submission, damage-estimating software"
+376,INTEGRATED,INTEGRATED,0,the same workers,"Call-center software, CRM databases, IVR and web self-service"
+377,INTEGRATED,INTEGRATED,0,the same workers,"Computerized eligibility determination and case management systems, online applications"
+378,INTEGRATED,INTEGRATED,0,the same workers,"Predictive dialers, collection management software, automated payment systems"
+379,INTEGRATED,INTEGRATED,0,the same workers,"Personal computers and office software (word processing, spreadsheets, databases, email)"
+383,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,0,end users,"ATMs, then online and mobile banking and direct deposit"
+385,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,0,autonomous systems,"Barcode scanning, OCR, electronic data interchange, online self-entry forms"
+386,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,0,workers with other skills,"Spreadsheets, statistical packages, databases with automated reporting"
+389,INTEGRATED,INTEGRATED,0,the same workers,"Computerized case management, records databases, e-filing, desktop publishing software"
+408,INTEGRATED,INTEGRATED,0,the same workers,"Programmable washer-extractors, tunnel washers, automated dry-cleaning and finishing machines"
+415,NO,NO,0,none,none
+425,NO,NO,0,none,none
+426,INTEGRATED,INTEGRATED,0,the same workers,"CCTV video surveillance, electronic access control, alarm and screening equipment"
+433,INTEGRATED,INTEGRATED,0,the same workers,"Point-of-sale systems with inventory, ordering and scheduling software"
+434,NO,NO,0,none,none
+435,INTEGRATED,NO,0,the same workers,Point-of-sale ordering systems and handheld order terminals
+436,NO,NO,0,none,none
+439,NO,NO,0,none,none
+444,INTEGRATED,INTEGRATED,0,the same workers,"Electronic point-of-sale systems and automated, timed kitchen equipment"
+445,INTEGRATED,INTEGRATED,0,the same workers,Digital dental radiography and practice management/charting software
+457,NO,NO,0,none,none
+459,NO,NO,0,none,none
+462,INTEGRATED,INTEGRATED,0,the same workers,"barcode ticket scanners, electronic ticketing and access-control turnstiles"
+488,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,0,autonomous systems,Optical and electronic sorting and grading machines with machine vision
+503,INTEGRATED,INTEGRATED,0,the same workers,computerized maintenance management and diagnostic software
+505,INTEGRATED,INTEGRATED,0,the same workers,Computerized diagnostic scan tools and electronic test equipment
+519,NO,NO,0,none,none
+536,NO,NO,0,none,none
+598,INTEGRATED,INTEGRATED,0,the same workers,"Hydraulic drill rigs with computerized controls, GPS positioning, electronic detonators"
+614,INTEGRATED,INTEGRATED,0,the same workers,"Top drives, iron roughnecks, automated pipe handling, computerized drilling controls"
+634,INTEGRATED,INTEGRATED,0,the same workers,"CNC machine tools, wire EDM and CAD/CAM software"
+637,INTEGRATED,INTEGRATED,1,the same workers,CNC machine tools with CAD/CAM programming
+649,INTEGRATED,INTEGRATED,0,the same workers,Computer-controlled and laser engraving and etching machines
+653,INTEGRATED,INTEGRATED,0,the same workers,"CNC plasma cutters, coil lines, press brakes, CAD/CAM software"
+657,INTEGRATED,INTEGRATED,0,the same workers,"CNC routers, panel saws, edgebanders and CAD/CAM software"
+675,INTEGRATED,INTEGRATED,0,the same workers,"Automated forming, casting and pressing machines; CNC stone-cutting equipment"
+677,INTEGRATED,INTEGRATED,0,the same workers,"Patternless automated lens edgers, digital lensometers, ordering software"
+678,INTEGRATED,INTEGRATED,0,the same workers,"pharmacy dispensing software, pill counters, CAD/CAM lab equipment"
+679,INTEGRATED,INTEGRATED,0,the same workers,"Automated, computer-controlled binding and finishing lines; in-line finishing"
+684,INTEGRATED,INTEGRATED,0,the same workers,CNC machine tools with CAD/CAM; later rapid prototyping
+686,INTEGRATED,INTEGRATED,0,the same workers,"Automated poultry evisceration and deboning lines, power cutting equipment"
+687,INTEGRATED,INTEGRATED,0,the same workers,"Automated mixing, dough-forming, proofing and oven lines; programmable controls"
+688,INTEGRATED,INTEGRATED,0,the same workers,"PLC-controlled automated weighing, metering, mixing and cooking equipment"
+694,INTEGRATED,INTEGRATED,0,the same workers,"SCADA, programmable controllers, online sensors, automated chemical dosing"
+695,INTEGRATED,INTEGRATED,0,the same workers,"Distributed control systems, SCADA and energy management software"
+696,INTEGRATED,INTEGRATED,0,the same workers,Automated boiler controls and computerized building automation systems
+699,INTEGRATED,INTEGRATED,0,the same workers,Distributed control systems and computerized process instrumentation
+703,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,0,workers with other skills,CNC lathes and turning centers programmed through CAD/CAM
+706,INTEGRATED,INTEGRATED,0,the same workers,"CNC presses, laser cutters, machining centers; automated press feeding"
+719,INTEGRATED,INTEGRATED,0,the same workers,"Automated, computer-controlled molding and casting machines with robotic part handling"
+727,INTEGRATED,INTEGRATED,0,the same workers,Computer-controlled saws with laser scanning and optimization software
+729,INTEGRATED,INTEGRATED,0,the same workers,"CNC routers, machining centers, and automated woodworking lines"
+733,INTEGRATED,INTEGRATED,0,the same workers,"CNC routers, machining centers and automated woodworking machinery"
+736,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,0,workers with other skills,"Desktop publishing software, digital imagesetters and computer-to-plate systems"
+744,INTEGRATED,INTEGRATED,0,the same workers,Programmable and semi-automatic sewing machines and workstations
+749,INTEGRATED,INTEGRATED,0,the same workers,"Shuttleless high-speed looms, electronic knitting machines, automated winding and doffing"
+753,INTEGRATED,INTEGRATED,0,the same workers,"PLC-controlled gluing, laminating and automated adhesive dispensing machines"
+754,INTEGRATED,INTEGRATED,0,the same workers,"PLC-controlled automatic filling, packaging and palletizing machinery"
+755,INTEGRATED,INTEGRATED,0,the same workers,"Computer-controlled (PLC) extrusion, drawing and compacting lines"
+756,INTEGRATED,INTEGRATED,0,the same workers,"Programmable process controls, automated batching and CNC grinding equipment"
+757,INTEGRATED,INTEGRATED,0,the same workers,"distributed control systems, PLCs, automated sensors and valves"
+763,INTEGRATED,INTEGRATED,0,the same workers,"Programmable-controller continuous ovens, roasters and dryers with sensors"
+765,INTEGRATED,INTEGRATED,0,the same workers,Computer-controlled high-speed paper converting and packaging machines
+766,INTEGRATED,INTEGRATED,0,the same workers,"Computerized process control, continuous casting, automated pouring and charging"
+769,INTEGRATED,INTEGRATED,0,the same workers,PLC-controlled continuous cookers and automated cutting and slicing machines
+774,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,1,a substitute product,Digital cameras and digital imaging replacing film
+779,INTEGRATED,INTEGRATED,0,the same workers,CNC and programmable-controller automated production machinery
+783,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,1,autonomous systems,Industrial welding robots and automated soldering machines
+785,INTEGRATED,INTEGRATED,0,the same workers,"Automated assembly machines, pick-and-place equipment, and assembly robots"
+789,INTEGRATED,INTEGRATED,0,the same workers,"painting robots and automated spray, powder and dip coating lines"
+799,INTEGRATED,INTEGRATED,0,the same workers,"machine vision, in-line sensors, automated test and sorting equipment"
+803,INTEGRATED,INTEGRATED,0,the same workers,"Warehouse management, barcode scanning, and fleet dispatch/tracking software"
+804,NO,NO,0,none,"GPS navigation, electronic logs, handheld terminals; minor only"
+808,NO,NO,0,none,none
+809,INTEGRATED,INTEGRATED,0,the same workers,"GPS navigation, computerized dispatch and ride-hailing software"
+813,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,0,end users,"Automated parking gates, ticket dispensers and self-pay stations"
+824,INTEGRATED,INTEGRATED,0,the same workers,"End-of-train devices, remote-control locomotives, centralized traffic control, onboard electronics"
+848,INTEGRATED,INTEGRATED,0,the same workers,"Computerized crane controls, load-moment indicators, automated conveyor systems"
+859,INTEGRATED,INTEGRATED,0,the same workers,"Larger computer-controlled hydraulic equipment, SCADA remote monitoring, automated loading"
+873,INTEGRATED,INTEGRATED,0,the same workers,"automated material handling, machine feeders, conveyors and tending robots"
+878,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,0,autonomous systems,"Automatic feeders, conveyors, machine-tending robots and palletizers"
+887,DIRECT DISPLACEMENT,DIRECT DISPLACEMENT,0,end users,Self-service fuel pumps with remote authorization and pay-at-the-pump
+888,INTEGRATED,INTEGRATED,0,the same workers,"Automatic packaging machinery: cartoners, case packers, baggers, palletizers"
+889,INTEGRATED,INTEGRATED,0,the same workers,"Mechanized track machines: tampers, tie exchangers, ballast regulators, rail grinders"
