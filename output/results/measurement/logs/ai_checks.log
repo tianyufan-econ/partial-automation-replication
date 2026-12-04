@@ -1,0 +1,8 @@
+measure  ai_share_of_tasks  prospective_share_of_tasks
+  fable              0.115                        0.35
+measure onet_soc_code                                                          title measure_kind  core  peripheral
+  fable    11-3031.00                                             Financial Managers           AI  0.06        0.08
+  fable    11-1011.00                                               Chief Executives           AI  0.02        0.11
+  fable    47-2073.00 Operating Engineers and Other Construction Equipment Operators  prospective  0.05        0.08
+  fable    49-3023.00                   Automotive Service Technicians and Mechanics           AI  0.06        0.16
+  fable    35-9031.00       Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop           AI  0.17        0.09

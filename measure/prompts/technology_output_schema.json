@@ -1,0 +1,305 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "occupation_title",
+    "occupation_description",
+    "assessment_scope",
+    "task_assessments"
+  ],
+  "properties": {
+    "occupation_title": {
+      "type": "string"
+    },
+    "occupation_description": {
+      "type": "string"
+    },
+    "assessment_scope": {
+      "type": "string",
+      "const": "task_level_automation_exposure_current_plus_prospective_banded"
+    },
+    "task_assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task_id",
+          "task_text",
+          "task_form",
+          "core_action_summary",
+          "overall_exposure",
+          "tier1_matches",
+          "technology_matches",
+          "prospective"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "task_text": {
+            "type": "string"
+          },
+          "task_form": {
+            "type": "string",
+            "enum": [
+              "SIMPLE",
+              "COMPOUND",
+              "VAGUE"
+            ]
+          },
+          "core_action_summary": {
+            "type": "string"
+          },
+          "overall_exposure": {
+            "type": "string",
+            "enum": [
+              "YES",
+              "NO"
+            ]
+          },
+          "tier1_matches": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ROB",
+                "EQUIP",
+                "SOFT",
+                "AI"
+              ]
+            }
+          },
+          "technology_matches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "tier1_class",
+                "tier2_family",
+                "automated_component_text",
+                "substitution_scope",
+                "ai_enabled",
+                "rationale_short"
+              ],
+              "properties": {
+                "tier1_class": {
+                  "type": "string",
+                  "enum": [
+                    "ROB",
+                    "EQUIP",
+                    "SOFT",
+                    "AI"
+                  ]
+                },
+                "tier2_family": {
+                  "type": "string",
+                  "enum": [
+                    "AI_AGENTIC_DIALOGUE",
+                    "AI_CLASSIFY_SCORE",
+                    "AI_CODE_GEN",
+                    "AI_DOC_AI",
+                    "AI_FORECAST",
+                    "AI_GEN_MULTIMODAL",
+                    "AI_GEN_TEXT",
+                    "AI_OPTIMIZE_CONTROL",
+                    "AI_PERCEPTION",
+                    "EQUIP_AGV",
+                    "EQUIP_ASRS",
+                    "EQUIP_AUTO_TEST",
+                    "EQUIP_BMS",
+                    "EQUIP_CNC",
+                    "EQUIP_CONVEY_SORT",
+                    "EQUIP_FIXED_MACH",
+                    "EQUIP_LAB_AUTO",
+                    "EQUIP_PACK_LINE",
+                    "EQUIP_PROC_CTRL",
+                    "EQUIP_SELF_SERVICE",
+                    "EQUIP_SENSOR_MON",
+                    "ROB_AMR",
+                    "ROB_FIXED_MANIP",
+                    "ROB_MOBILE_MANIP",
+                    "ROB_PROCEDURAL_SUPPORT",
+                    "ROB_SERVICE_CLEAN_INSPECT",
+                    "SOFT_CAD_SIM",
+                    "SOFT_DOC_TEMPLATE",
+                    "SOFT_ESTIMATING_CONFIG",
+                    "SOFT_IVR_ROUTE",
+                    "SOFT_LOGISTICS_ADMIN",
+                    "SOFT_RPA_RESIDUAL",
+                    "SOFT_RULES_ROUTING",
+                    "SOFT_SELF_SERVICE_TXN",
+                    "SOFT_STRUCTURED_CAPTURE",
+                    "SOFT_TXN_RECORD"
+                  ]
+                },
+                "automated_component_text": {
+                  "type": "string"
+                },
+                "substitution_scope": {
+                  "type": "string",
+                  "enum": [
+                    "FULL_TASK",
+                    "MAJOR_COMPONENT"
+                  ]
+                },
+                "ai_enabled": {
+                  "type": "string",
+                  "enum": [
+                    "YES",
+                    "NO"
+                  ]
+                },
+                "rationale_short": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "prospective": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "margin",
+              "bottleneck_primary",
+              "bottleneck_secondary",
+              "data_constraint",
+              "flip_band",
+              "flips_under_S1",
+              "upgrades_to_full_under_S1",
+              "prospective_tier2",
+              "explicit_component_quote",
+              "tooling_relaxation_named",
+              "action_autonomy_at_S1",
+              "boundary_sensitivity",
+              "confidence",
+              "rationale_short",
+              "notes"
+            ],
+            "properties": {
+              "margin": {
+                "type": "string",
+                "enum": [
+                  "EXTENSIVE",
+                  "INTENSIVE",
+                  "ECHO"
+                ]
+              },
+              "bottleneck_primary": {
+                "type": "string",
+                "enum": [
+                  "EMBODIMENT",
+                  "AUTHORITY",
+                  "INTERPERSONAL",
+                  "CAPABILITY",
+                  "NA"
+                ]
+              },
+              "bottleneck_secondary": {
+                "type": "string",
+                "enum": [
+                  "EMBODIMENT",
+                  "AUTHORITY",
+                  "INTERPERSONAL",
+                  "CAPABILITY",
+                  "NA"
+                ]
+              },
+              "data_constraint": {
+                "type": "string",
+                "enum": [
+                  "NONE",
+                  "UNDIGITIZED_INPUT",
+                  "UNSTANDARDIZED_INPUT",
+                  "ACCESS_RIGHTS",
+                  "REALTIME_SENSOR_MISSING",
+                  "ORG_KNOWLEDGE_UNRECORDED"
+                ]
+              },
+              "flip_band": {
+                "type": "string",
+                "enum": [
+                  "S0",
+                  "S1",
+                  "S2",
+                  "NO",
+                  "NA"
+                ]
+              },
+              "flips_under_S1": {
+                "type": "string",
+                "enum": [
+                  "YES",
+                  "NO",
+                  "NA"
+                ]
+              },
+              "upgrades_to_full_under_S1": {
+                "type": "string",
+                "enum": [
+                  "YES",
+                  "NO",
+                  "NA"
+                ]
+              },
+              "prospective_tier2": {
+                "type": "string",
+                "enum": [
+                  "AI_AGENTIC_DIALOGUE",
+                  "AI_AGENT_WORKFLOW",
+                  "AI_CLASSIFY_SCORE",
+                  "AI_CODE_GEN",
+                  "AI_DOC_AI",
+                  "AI_FORECAST",
+                  "AI_GEN_MULTIMODAL",
+                  "AI_GEN_TEXT",
+                  "AI_OPTIMIZE_CONTROL",
+                  "AI_PERCEPTION",
+                  "NA"
+                ]
+              },
+              "explicit_component_quote": {
+                "type": "string"
+              },
+              "tooling_relaxation_named": {
+                "type": "string"
+              },
+              "action_autonomy_at_S1": {
+                "type": "string",
+                "enum": [
+                  "LOW",
+                  "MEDIUM",
+                  "HIGH",
+                  "NA"
+                ]
+              },
+              "boundary_sensitivity": {
+                "type": "string",
+                "enum": [
+                  "LOW",
+                  "MEDIUM",
+                  "HIGH"
+                ]
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "LOW",
+                  "MEDIUM",
+                  "HIGH"
+                ]
+              },
+              "rationale_short": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

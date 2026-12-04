@@ -1,0 +1,38 @@
+tier1_class,tier2_family,era,in_has_any_automation,notes
+AI,AI_AGENTIC_DIALOGUE,2020s,0,excluded from pre-2018 exposure
+AI,AI_AGENT_WORKFLOW,prospective_only,0,"valid ONLY in prospective_tier2, never in technology_matches"
+AI,AI_CLASSIFY_SCORE,pre2020,0,document-input exclusion -> AI_DOC_AI
+AI,AI_CODE_GEN,2020s,0,excluded from pre-2018 exposure
+AI,AI_DOC_AI,2020s,0,excluded from pre-2018 exposure
+AI,AI_FORECAST,pre2020,0,
+AI,AI_GEN_MULTIMODAL,2020s,0,excluded from pre-2018 exposure
+AI,AI_GEN_TEXT,2020s,0,excluded from pre-2018 exposure
+AI,AI_OPTIMIZE_CONTROL,pre2020,0,
+AI,AI_PERCEPTION,pre2020,0,
+EQUIP,EQUIP_AGV,pre2020,1,guidepath-following; contrast ROB_AMR
+EQUIP,EQUIP_ASRS,pre2020,1,
+EQUIP,EQUIP_AUTO_TEST,pre2020,1,
+EQUIP,EQUIP_BMS,pre2020,1,
+EQUIP,EQUIP_CNC,pre2020,1,
+EQUIP,EQUIP_CONVEY_SORT,pre2020,1,
+EQUIP,EQUIP_FIXED_MACH,pre2020,1,
+EQUIP,EQUIP_LAB_AUTO,pre2020,1,
+EQUIP,EQUIP_PACK_LINE,pre2020,1,
+EQUIP,EQUIP_PROC_CTRL,pre2020,1,
+EQUIP,EQUIP_SELF_SERVICE,pre2020,1,near-duplicate concept: SOFT_SELF_SERVICE_TXN
+EQUIP,EQUIP_SENSOR_MON,pre2020,1,
+ROB,ROB_AMR,2020s,1,emerged in the 2020s; counted in past automation like the other robotics families
+ROB,ROB_FIXED_MANIP,pre2020,1,
+ROB,ROB_MOBILE_MANIP,2020s,1,emerged in the 2020s; counted in past automation like the other robotics families
+ROB,ROB_PROCEDURAL_SUPPORT,pre2020,1,
+ROB,ROB_SERVICE_CLEAN_INSPECT,pre2020,1,
+SOFT,SOFT_CAD_SIM,pre2020,1,
+SOFT,SOFT_DOC_TEMPLATE,pre2020,1,
+SOFT,SOFT_ESTIMATING_CONFIG,pre2020,1,
+SOFT,SOFT_IVR_ROUTE,pre2020,1,
+SOFT,SOFT_LOGISTICS_ADMIN,pre2020,1,
+SOFT,SOFT_RPA_RESIDUAL,pre2020,1,residual family
+SOFT,SOFT_RULES_ROUTING,pre2020,1,
+SOFT,SOFT_SELF_SERVICE_TXN,pre2020,1,near-duplicate concept: EQUIP_SELF_SERVICE
+SOFT,SOFT_STRUCTURED_CAPTURE,pre2020,1,deterministic capture; contrast AI_DOC_AI
+SOFT,SOFT_TXN_RECORD,pre2020,1,

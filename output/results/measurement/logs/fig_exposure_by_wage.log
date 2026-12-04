@@ -1,0 +1,45 @@
+checks: coreness = (K-rank)/(K-1) to 4.9e-13; has_any_automation = has_rob | has_equip | has_soft on every task
+checks: has_rob_equip: 306 occ1990dd, matches ExposureBuilder to 0.0e+00
+checks: has_soft: 306 occ1990dd, matches ExposureBuilder to 0.0e+00
+checks: has_any_automation: 306 occ1990dd, matches ExposureBuilder to 0.0e+00, release (306 occupations) to 4.4e-16
+checks: has_ai: 306 occ1990dd, matches ExposureBuilder to 0.0e+00, release (306 occupations) to 4.4e-16
+checks: current_plus_capability_tooling_ai: 306 occ1990dd, matches ExposureBuilder to 0.0e+00, release (306 occupations) to 4.4e-16
+wages: 4 O*NET occupations with an hourly mean only (H_MEAN x 2080)
+coverage: 921 of 923 O*NET occupations have a mean wage, 99.96% of 154.7 million workers; left out: 11-1031.00 Legislators (44,000); 45-3031.00 Fishing and Hunting Workers (22,000)
+bins: 20 with employment shares 0.045-0.055; 750 distinct wages among 921 occupations
+fig_wage_exposure_robeq:
+    percentile      10     25     50     75     90
+    core         0.333  0.305  0.197  0.064  0.037
+    peripheral   0.215  0.205  0.155  0.041  0.036
+    average      0.274  0.255  0.176  0.053  0.037
+    core peaks at p0.0 (0.418); with bandwidth 20, at p0.0
+    peripheral peaks at p0.0 (0.238); with bandwidth 20, at p0.0
+    core above at p0; curves cross at p90.5
+wrote output/figures/fig_wage_exposure_robeq.pdf
+fig_wage_exposure_soft:
+    percentile      10     25     50     75     90
+    core         0.175  0.235  0.250  0.201  0.143
+    peripheral   0.180  0.283  0.323  0.286  0.226
+    average      0.178  0.259  0.287  0.243  0.185
+    core peaks at p38.5 (0.303); with bandwidth 20, at p39.5
+    peripheral peaks at p39.5 (0.359); with bandwidth 20, at p45.5
+    core above at p0; curves cross at p9.2
+wrote output/figures/fig_wage_exposure_soft.pdf
+fig_wage_exposure_ai:
+    percentile      10     25     50     75     90
+    core         0.126  0.166  0.184  0.189  0.150
+    peripheral   0.091  0.128  0.150  0.158  0.185
+    average      0.108  0.147  0.167  0.174  0.168
+    core peaks at p38.0 (0.226); with bandwidth 20, at p47.0
+    peripheral peaks at p90.5 (0.185); with bandwidth 20, at p100.0
+    core above at p0; curves cross at p81.3
+wrote output/figures/fig_wage_exposure_ai.pdf
+fig_wage_exposure_ai_prospective:
+    percentile      10     25     50     75     90
+    core         0.211  0.263  0.358  0.561  0.590
+    peripheral   0.145  0.180  0.245  0.352  0.411
+    average      0.178  0.222  0.301  0.457  0.501
+    core peaks at p84.0 (0.610); with bandwidth 20, at p97.5
+    peripheral peaks at p88.5 (0.412); with bandwidth 20, at p100.0
+    core above at p0; curves cross at no point
+wrote output/figures/fig_wage_exposure_ai_prospective.pdf

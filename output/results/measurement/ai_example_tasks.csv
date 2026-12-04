@@ -1,0 +1,125 @@
+measure,onet_soc_code,title,rank,n_tasks,task_number,has_ai,prospective,task_description
+fable,11-3031.00,Financial Managers,1,17,T11,0,1,Develop or analyze information to assess the current or future financial status of firms.
+fable,11-3031.00,Financial Managers,2,17,T13,0,0,"Evaluate financial reporting systems, accounting or collection procedures, or investment activities and make recommendations for changes to procedures, operating systems, budgets, or other financial control functions."
+fable,11-3031.00,Financial Managers,3,17,T08,0,0,"Approve, reject, or coordinate the approval or rejection of lines of credit or commercial, real estate, or personal loans."
+fable,11-3031.00,Financial Managers,4,17,T02,0,0,"Plan, direct, or coordinate the activities of workers in branches, offices, or departments of establishments, such as branch banks, brokerage firms, risk and insurance departments, or credit departments."
+fable,11-3031.00,Financial Managers,5,17,T09,0,0,Oversee the flow of cash or financial instruments.
+fable,11-3031.00,Financial Managers,6,17,T05,0,1,Evaluate data pertaining to costs to plan budgets.
+fable,11-3031.00,Financial Managers,7,17,T16,0,0,"Establish procedures for custody or control of assets, records, loan collateral, or securities to ensure safekeeping."
+fable,11-3031.00,Financial Managers,8,17,T17,0,1,Review reports of securities transactions or price lists to analyze market conditions.
+fable,11-3031.00,Financial Managers,9,17,T10,0,1,"Prepare financial or regulatory reports required by laws, regulations, or boards of directors."
+fable,11-3031.00,Financial Managers,10,17,T07,1,1,"Examine, evaluate, or process loan applications."
+fable,11-3031.00,Financial Managers,11,17,T12,0,0,Communicate with stockholders or other investors to provide information or to raise capital.
+fable,11-3031.00,Financial Managers,12,17,T04,1,1,Prepare operational or risk reports for management analysis.
+fable,11-3031.00,Financial Managers,13,17,T01,0,0,Establish and maintain relationships with individual or business customers or provide assistance with problems these customers may encounter.
+fable,11-3031.00,Financial Managers,14,17,T14,0,0,Network within communities to find and attract new business.
+fable,11-3031.00,Financial Managers,15,17,T15,0,1,Review collection reports to determine the status of collections and the amounts of outstanding balances.
+fable,11-3031.00,Financial Managers,16,17,T06,0,0,Oversee training programs.
+fable,11-3031.00,Financial Managers,17,17,T03,0,0,Recruit staff members.
+fable,11-1011.00,Chief Executives,1,31,T04,0,0,"Direct, plan, or implement policies, objectives, or activities of organizations or businesses to ensure continuing operations, to maximize returns on investments, or to increase productivity."
+fable,11-1011.00,Chief Executives,2,31,T09,0,0,Appoint department heads or managers and assign or delegate responsibilities to them.
+fable,11-1011.00,Chief Executives,3,31,T03,0,1,"Analyze operations to evaluate performance of a company or its staff in meeting objectives or to determine areas of potential cost reduction, program improvement, or policy change."
+fable,11-1011.00,Chief Executives,4,31,T13,0,0,Establish departmental responsibilities and coordinate functions among departments and sites.
+fable,11-1011.00,Chief Executives,5,31,T10,0,0,"Direct human resources activities, including the approval of human resource plans or activities, the selection of directors or other high-level staff, or establishment or organization of major departments."
+fable,11-1011.00,Chief Executives,6,31,T01,0,0,"Direct or coordinate an organization's financial or budget activities to fund operations, maximize investments, or increase efficiency."
+fable,11-1011.00,Chief Executives,7,31,T06,0,0,"Direct or coordinate activities of businesses or departments concerned with production, pricing, sales, or distribution of products."
+fable,11-1011.00,Chief Executives,8,31,T14,0,0,Implement corrective action plans to solve organizational or departmental problems.
+fable,11-1011.00,Chief Executives,9,31,T07,0,0,"Negotiate or approve contracts or agreements with suppliers, distributors, federal or state agencies, or other organizational entities."
+fable,11-1011.00,Chief Executives,10,31,T02,0,0,"Confer with board members, organization officials, or staff members to discuss issues, coordinate activities, or resolve problems."
+fable,11-1011.00,Chief Executives,11,31,T24,0,0,Direct or coordinate activities of businesses involved with buying or selling investment products or financial services.
+fable,11-1011.00,Chief Executives,12,31,T11,0,0,"Preside over, or serve on, boards of directors, management committees, or other governing boards."
+fable,11-1011.00,Chief Executives,13,31,T16,0,0,"Direct non-merchandising departments, such as advertising, purchasing, credit, or accounting."
+fable,11-1011.00,Chief Executives,14,31,T08,0,0,Review reports submitted by staff members to recommend approval or to suggest changes.
+fable,11-1011.00,Chief Executives,15,31,T31,0,0,"Review and analyze legislation, laws, or public policy and recommend changes to promote or support interests of the general population or special groups."
+fable,11-1011.00,Chief Executives,16,31,T25,0,1,Direct or conduct studies or research on issues affecting areas of responsibility.
+fable,11-1011.00,Chief Executives,17,31,T15,0,0,"Coordinate the development or implementation of budgetary control systems, recordkeeping systems, or other administrative control processes."
+fable,11-1011.00,Chief Executives,18,31,T23,0,0,"Administer programs for selection of sites, construction of buildings, or provision of equipment or supplies."
+fable,11-1011.00,Chief Executives,19,31,T18,0,0,"Serve as liaisons between organizations, shareholders, and outside organizations."
+fable,11-1011.00,Chief Executives,20,31,T28,0,0,"Conduct or direct investigations or hearings to resolve complaints or violations of laws, or testify at such hearings."
+fable,11-1011.00,Chief Executives,21,31,T05,0,0,"Prepare budgets for approval, including those for funding or implementation of programs."
+fable,11-1011.00,Chief Executives,22,31,T27,0,0,Organize or approve promotional campaigns.
+fable,11-1011.00,Chief Executives,23,31,T21,0,0,"Make presentations to legislative or other government committees regarding policies, programs, or budgets."
+fable,11-1011.00,Chief Executives,24,31,T20,0,0,"Interpret and explain policies, rules, regulations, or laws to organizations, government or corporate officials, or individuals."
+fable,11-1011.00,Chief Executives,25,31,T17,1,1,"Deliver speeches, write articles, or present information at meetings or conventions to promote services, exchange ideas, or accomplish objectives."
+fable,11-1011.00,Chief Executives,26,31,T12,1,1,"Prepare or present reports concerning activities, expenses, budgets, government statutes or rulings, or other items affecting businesses or program services."
+fable,11-1011.00,Chief Executives,27,31,T29,0,0,"Represent organizations or promote their objectives at official functions, or delegate representatives to do so."
+fable,11-1011.00,Chief Executives,28,31,T30,1,1,"Prepare bylaws approved by elected officials, and ensure that bylaws are enforced."
+fable,11-1011.00,Chief Executives,29,31,T26,0,0,Attend and participate in meetings of municipal councils or council committees.
+fable,11-1011.00,Chief Executives,30,31,T22,0,0,Refer major policy matters to elected representatives for final decisions.
+fable,11-1011.00,Chief Executives,31,31,T19,0,0,Nominate citizens to boards or commissions.
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,1,26,T09,0,0,"Drive and maneuver equipment equipped with blades in successive passes over working areas to remove topsoil, vegetation, or rocks or to distribute and level earth or terrain."
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,2,26,T03,0,0,"Adjust handwheels and depress pedals to control attachments, such as blades, buckets, scrapers, or swing booms."
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,3,26,T07,0,0,"Align machines, cutterheads, or depth gauge makers with reference stakes and guidelines or ground or position equipment, following hand signals of other workers."
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,4,26,T11,0,0,"Operate tractors or bulldozers to perform such tasks as clearing land, mixing sludge, trimming backfills, or building roadways or parking lots."
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,5,26,T10,0,0,"Coordinate machine actions with other activities, positioning or moving loads in response to hand or audio signals from crew members."
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,6,26,T15,0,0,"Operate loaders to pull out stumps, rip asphalt or concrete, rough-grade properties, bury refuse, or perform general cleanup."
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,7,26,T02,0,0,"Take actions to avoid potential hazards or obstructions, such as utility lines, other equipment, other workers, or falling objects."
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,8,26,T08,0,0,"Load and move dirt, rocks, equipment, or other materials, using trucks, crawler tractors, power cranes, shovels, graders, or related equipment."
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,9,26,T04,0,0,"Start engines, move throttles, switches, or levers, or depress pedals to operate machines, such as bulldozers, trench excavators, road graders, or backhoes."
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,10,26,T26,0,0,"Operate equipment to demolish or remove debris or to remove snow from streets, roads, or parking lots."
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,11,26,T18,0,0,"Operate compactors, scrapers, or rollers to level, compact, or cover refuse at disposal grounds."
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,12,26,T19,0,1,"Talk to clients and study instructions, plans, or diagrams to establish work requirements."
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,13,26,T21,0,0,"Operate road watering, oiling, or rolling equipment, or street sealing equipment, such as chip spreaders."
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,14,26,T12,0,0,"Repair and maintain equipment, making emergency adjustments or assisting with major repairs as necessary."
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,15,26,T16,0,0,"Select and fasten bulldozer blades or other attachments to tractors, using hitches."
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,16,26,T05,0,0,"Locate underground services, such as pipes or wires, prior to beginning work."
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,17,26,T22,0,0,Push other equipment when extra traction or assistance is required.
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,18,26,T20,0,0,Signal operators to guide movement of tractor-drawn machines.
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,19,26,T24,0,0,Drive tractor-trailer trucks to move equipment from site to site.
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,20,26,T06,0,1,Monitor operations to ensure that health and safety standards are met.
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,21,26,T14,0,0,"Connect hydraulic hoses, belts, mechanical linkages, or power takeoff shafts to tractors."
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,22,26,T25,0,0,Turn valves to control air or water output of compressors or pumps.
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,23,26,T17,0,0,Test atmosphere for adequate oxygen or explosive conditions when working in confined spaces.
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,24,26,T01,0,0,Learn and follow safety regulations.
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,25,26,T13,0,0,Check fuel supplies at sites to ensure adequate availability.
+fable,47-2073.00,Operating Engineers and Other Construction Equipment Operators,26,26,T23,0,0,Keep records of material or equipment usage or problems encountered.
+fable,49-3023.00,Automotive Service Technicians and Mechanics,1,30,T07,0,0,"Troubleshoot fuel, ignition, and emissions control systems, using electronic testing equipment."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,2,30,T28,0,0,"Diagnose and replace or repair engine management systems or related sensors for flexible fuel vehicles (FFVs) with ignition timing, fuel rate, alcohol concentration, or air-to-fuel ratio malfunctions."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,3,30,T01,0,0,"Test drive vehicles and test components and systems, using equipment such as infrared engine analyzers, compression gauges, and computerized diagnostic devices."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,4,30,T10,0,0,Test electronic computer components in automobiles to ensure proper operation.
+fable,49-3023.00,Automotive Service Technicians and Mechanics,5,30,T29,0,0,Repair or rebuild transmissions.
+fable,49-3023.00,Automotive Service Technicians and Mechanics,6,30,T11,0,0,"Tear down, repair, and rebuild faulty assemblies, such as power systems, steering systems, and linkages."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,7,30,T19,0,0,"Repair and service air conditioning, heating, engine cooling, and electrical systems."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,8,30,T03,0,0,Test and adjust repaired systems to meet manufacturers' performance specifications.
+fable,49-3023.00,Automotive Service Technicians and Mechanics,9,30,T20,0,0,"Disassemble units and inspect parts for wear, using micrometers, calipers, and gauges."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,10,30,T17,0,0,Tune automobile engines to ensure proper and efficient functioning.
+fable,49-3023.00,Automotive Service Technicians and Mechanics,11,30,T26,0,0,"Rebuild parts, such as crankshafts and cylinder blocks."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,12,30,T23,0,0,"Repair or replace parts such as pistons, rods, gears, valves, and bearings."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,13,30,T24,0,0,"Rewire ignition systems, lights, and instrument panels."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,14,30,T14,0,1,"Plan work procedures, using charts, technical manuals, and experience."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,15,30,T22,0,0,"Overhaul or replace carburetors, blowers, generators, distributors, starters, and pumps."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,16,30,T18,0,0,"Repair, replace, or adjust defective fuel injectors, carburetor parts, and gasoline filters."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,17,30,T16,0,0,"Align wheels, axles, frames, torsion bars, and steering mechanisms of automobiles, using special alignment equipment and wheel-balancing machines."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,18,30,T04,0,0,"Repair, reline, replace, and adjust brakes."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,19,30,T25,0,0,"Install, adjust, or repair hydraulic or electromagnetic automatic lift mechanisms used to raise and lower automobile windows, seats, and tops."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,20,30,T09,0,0,Align vehicles' front ends.
+fable,49-3023.00,Automotive Service Technicians and Mechanics,21,30,T05,0,0,Estimate costs of vehicle repair.
+fable,49-3023.00,Automotive Service Technicians and Mechanics,22,30,T02,1,1,Inspect vehicles for damage and record findings so that necessary repairs can be made.
+fable,49-3023.00,Automotive Service Technicians and Mechanics,23,30,T08,0,0,Confer with customers to obtain descriptions of vehicle problems and to discuss work to be performed and future repair requirements.
+fable,49-3023.00,Automotive Service Technicians and Mechanics,24,30,T30,0,0,"Retrofit vehicle fuel systems with aftermarket products, such as vapor transfer devices, evaporation control devices, swirlers, lean burn devices, and friction reduction devices, to enhance combustion and fuel efficiency."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,25,30,T27,0,0,"Conduct visual inspections of compressed natural gas fuel systems to identify cracks, gouges, abrasions, discoloration, broken fibers, loose brackets, damaged gaskets, or other problems."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,26,30,T13,0,0,"Follow checklists to ensure all important parts are examined, including belts, hoses, steering systems, spark plugs, brake and fuel systems, wheel bearings, and other potentially troublesome areas."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,27,30,T12,0,0,"Perform routine and scheduled maintenance services, such as oil changes, lubrications, and tune-ups."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,28,30,T21,0,0,"Change spark plugs, fuel filters, air filters, and batteries in hybrid electric vehicles."
+fable,49-3023.00,Automotive Service Technicians and Mechanics,29,30,T06,0,0,Review work orders and discuss work with supervisors.
+fable,49-3023.00,Automotive Service Technicians and Mechanics,30,30,T15,0,0,Maintain cleanliness of work area.
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",1,20,T14,0,0,Assign patrons to tables suitable for their needs and according to rotation so that servers receive an appropriate number of seatings.
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",2,20,T02,0,0,Greet guests and seat them at tables or in waiting areas.
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",3,20,T04,0,0,"Maintain contact with kitchen staff, management, serving staff, and customers to ensure that dining details are handled properly and customers' concerns are addressed."
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",4,20,T15,0,0,"Speak with patrons to ensure satisfaction with food and service, to respond to complaints, or to make conversation."
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",5,20,T03,1,1,Receive and record patrons' dining reservations.
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",6,20,T09,0,0,Supervise and coordinate activities of dining room staff to ensure that patrons receive prompt and courteous service.
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",7,20,T16,1,1,Answer telephone calls and respond to inquiries or transfer calls.
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",8,20,T05,0,0,Inform patrons of establishment specialties and features.
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",9,20,T17,0,0,Inspect dining and serving areas to ensure cleanliness and proper setup.
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",10,20,T11,0,0,"Hire, train, and supervise food and beverage service staff."
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",11,20,T19,1,1,Take and prepare to-go orders.
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",12,20,T20,0,0,"Assist other restaurant workers by serving food and beverages, or by bussing tables."
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",13,20,T06,0,0,"Direct patrons to coatrooms and waiting areas, such as lounges."
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",14,20,T13,0,1,Perform marketing and advertising services.
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",15,20,T12,0,1,Confer with other staff to help plan establishments' menus.
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",16,20,T01,0,0,Provide guests with menus.
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",17,20,T07,0,0,Operate cash registers to accept payments for food and beverages.
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",18,20,T10,0,0,Order or requisition supplies and equipment for tables and serving stations.
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",19,20,T18,0,0,"Inspect restrooms for cleanliness and availability of supplies, and clean restrooms when necessary."
+fable,35-9031.00,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",20,20,T08,0,0,"Prepare cash receipts after establishments close, and make bank deposits."

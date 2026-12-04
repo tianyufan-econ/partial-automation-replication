@@ -1,0 +1,7 @@
+Importance                       pooled +0.305  within +0.366  share positive 0.904  occupations 894  tasks 17951
+Frequency                        pooled +0.159  within +0.242  share positive 0.800  occupations 894  tasks 17951
+Relevance (share performing)     pooled +0.155  within +0.197  share positive 0.763  occupations 892  tasks 17951
+O*NET core label                 pooled +0.146  within +0.182  share positive 0.780  occupations 763  tasks 17951
+Non-AI automation                pooled -0.098  within -0.114  share positive 0.336  occupations 892  tasks 18796
+AI                               pooled -0.008  within -0.021  share positive 0.466  occupations 697  tasks 18796
+core-label AUC: pooled 0.599, within 0.640

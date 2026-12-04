@@ -1,0 +1,64 @@
+% Figure 7: a typeset illustration of the coreness procedure described in the main text. The example lines
+% follow the baseline Claude Fable 5.2's answer for software developers
+% (measure/examples/coreness_answer_software_developers.md), which ranks correcting software 2nd and preparing
+% reports 16th of 17.
+\begin{tikzpicture}[x=1cm, y=1cm, font=\scriptsize]
+  \definecolor{navy}{RGB}{26,42,94}
+  \tikzset{
+    frame/.style={draw=black!45, line width=0.5pt},
+    body/.style={anchor=north west, align=left, inner sep=0pt,
+                 execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+    note/.style={anchor=north west, align=left, inner sep=0pt, font=\scriptsize\itshape,
+                 text=black!65,
+                 execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+    flow/.style={-{Stealth[length=6pt,width=5pt]}, line width=0.6pt, black!70},
+  }
+  \def\top{0} \def\hd{-0.55} \def\sep{-4.70} \def\bot{-7.00}
+
+  \newcommand{\boxat}[3]{%
+    \fill[black!7] (#1,\hd) rectangle (#2,\top);
+    \draw[frame] (#1,\bot) rectangle (#2,\top);
+    \draw[frame] (#1,\hd) -- (#2,\hd);
+    \draw[black!30, dash pattern=on 2pt off 1.5pt] (#1+0.15,\sep) -- (#2-0.15,\sep);
+    \node[anchor=base west, font=\fontsize{9}{11}\selectfont\bfseries] at (#1+0.15,-0.37) {#3};
+  }
+
+  % Inputs.
+  \boxat{0}{2.3}{Inputs}
+  \node[body, text width=2.0cm] at (0.15,-0.75) {Occupation title\par\smallskip
+    Description of the occupation\par\smallskip List of O*NET tasks};
+  \node[note, text width=2.0cm] at (0.15,-4.85) {Software developers: 17~tasks};
+
+  \boxat{2.8}{7.45}{1. Interpret the occupation}
+  \node[body, text width=4.35cm] at (2.95,-0.75) {What is the occupation's output, and what skill separates a more skilled worker, $a_H$,
+    from a less skilled one, $a_L$?};
+  \node[note, text width=4.35cm] at (2.95,-4.85) {Output: working software that meets user
+    needs. Skill: design judgment and technical construction under real constraints.};
+
+  % Step 2.
+  \boxat{7.95}{12.6}{2. Performance gaps by task}
+  \node[body, text width=4.35cm] at (8.10,-0.75) {For each task $x$, estimate how big the
+    performance gap is between top workers and the rest:\par\medskip
+    {\centering\textcolor{navy}{\footnotesize$\ln Z_j(x,a_H)-\ln Z_j(x,a_L)$}\par}};
+  \node[note, text width=4.35cm] at (8.10,-4.85) {Correct software: large gap, since diagnosing
+    defects sharply separates strong from weak developers.\par\smallskip
+    Prepare reports: small gap, since reporting transmits work done elsewhere and varies little with skill.};
+
+  % Step 3.
+  \boxat{13.1}{17.75}{3. Rank the tasks}
+  \node[body, text width=4.35cm] at (13.25,-0.75) {Larger gap, more core task.};
+  \foreach \len [count=\i from 0] in {2.4,1.95,1.5,1.0,0.5}{
+    \fill[navy!80] (13.40,{-1.15-0.27*\i}) rectangle ++(\len,-0.16);
+  }
+  \node[anchor=west, font=\scriptsize, text=navy] at (15.90,-1.23) {most core};
+  \node[anchor=west, font=\scriptsize, text=navy] at (14.00,-2.31) {most peripheral};
+  \node[body, text width=4.35cm] at (13.25,-2.50) {Not ranked higher for being important,
+    frequent, prestigious, or senior, nor lower for being routine.\par\smallskip
+    Output: a single ranking, with a reason for each task.};
+  \node[note, text width=4.35cm] at (13.25,-4.85) {Correcting and adapting software ranks 2nd
+    of 17, and preparing project reports ranks 16th.};
+
+  \draw[flow] (2.3,-2.4) -- (2.8,-2.4);
+  \draw[flow] (7.45,-2.4) -- (7.95,-2.4);
+  \draw[flow] (12.6,-2.4) -- (13.1,-2.4);
+\end{tikzpicture}

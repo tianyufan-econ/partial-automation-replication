@@ -1,0 +1,44 @@
+checks: coreness = (K-rank)/(K-1) to 4.9e-13; has_any_automation = has_rob | has_equip | has_soft on every task
+checks: has_rob_equip: 306 occ1990dd, matches ExposureBuilder to 0.0e+00
+checks: has_soft: 306 occ1990dd, matches ExposureBuilder to 0.0e+00
+checks: has_any_automation: 306 occ1990dd, matches ExposureBuilder to 0.0e+00, release (306 occupations) to 4.4e-16
+checks: has_ai: 306 occ1990dd, matches ExposureBuilder to 0.0e+00, release (306 occupations) to 4.4e-16
+checks: current_plus_capability_tooling_ai: 306 occ1990dd, matches ExposureBuilder to 0.0e+00, release (306 occupations) to 4.4e-16
+923 O*NET occupations, 154.7 million workers
+has_rob_equip: 923 occupations; C>P 368 (41.2% of employment); P>C 195 (22.4% of employment); C=P 360 (36.4% of employment); of which no exposed task 359 (36.4%)
+    Industrial Truck and Tractor Operators             C=1.29 P=0.64
+    Light Truck Drivers                                C=0.11 P=0.20
+    Laborers and Freight, Stock, and Material Movers,  C=0.77 P=0.25
+    Dishwashers                                        C=0.48 P=0.11
+    Fast Food and Counter Workers                      C=0.40 P=0.38
+    Postal Service Mail Carriers                       C=0.28 P=0.05
+    Laundry and Dry-Cleaning Workers                   C=0.29 P=0.83
+    Welders, Cutters, Solderers, and Brazers           C=0.50 P=0.39
+wrote output/figures/fig_core_periph_onet_robeq.pdf
+has_soft: 923 occupations; C>P 207 (24.1% of employment); P>C 598 (69.6% of employment); C=P 118 (6.3% of employment); of which no exposed task 110 (4.9%)
+    Cost Estimators                                    C=1.20 P=0.19
+    Cashiers                                           C=0.22 P=0.23
+    Computer User Support Specialists                  C=0.62 P=0.36
+    Bookkeeping, Accounting, and Auditing Clerks       C=0.64 P=1.07
+    Medical Assistants                                 C=0.43 P=0.62
+    Light Truck Drivers                                C=0.49 P=0.38
+wrote output/figures/fig_core_periph_onet_soft.pdf
+has_ai: 923 occupations; C>P 344 (41.6% of employment); P>C 352 (39.2% of employment); C=P 227 (19.2% of employment); of which no exposed task 226 (19.2%)
+    Software Developers                                C=0.58 P=0.11
+    Customer Service Representatives                   C=0.60 P=0.55
+    Paralegals and Legal Assistants                    C=1.12 P=0.22
+    Graphic Designers                                  C=0.98 P=0.36
+    Bookkeeping, Accounting, and Auditing Clerks       C=0.07 P=0.39
+    Management Analysts                                C=0.03 P=0.09
+    Financial Managers                                 C=0.06 P=0.08
+    Radiologists                                       C=0.53 P=0.24
+wrote output/figures/fig_core_periph_onet_ai.pdf
+current_plus_capability_tooling_ai: 923 occupations; C>P 694 (69.6% of employment); P>C 177 (26.3% of employment); C=P 52 (4.1% of employment); of which no exposed task 50 (4.1%)
+    Software Developers                                C=1.07 P=0.34
+    Customer Service Representatives                   C=0.89 P=0.66
+    Paralegals and Legal Assistants                    C=1.22 P=0.29
+    Graphic Designers                                  C=1.21 P=0.61
+    Bookkeeping, Accounting, and Auditing Clerks       C=0.14 P=0.45
+    Cashiers                                           C=0.15 P=0.34
+    Radiologists                                       C=0.72 P=0.47
+wrote output/figures/fig_core_periph_onet_ai_prospective.pdf

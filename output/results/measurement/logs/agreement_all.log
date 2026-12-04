@@ -1,0 +1,37 @@
+    a     b            measure  median  mean     n  share_alike  corr  share_a  share_b
+fable  opus      coreness_rank   0.967 0.960 923.0          NaN   NaN      NaN      NaN
+fable  opus          rob_equip     NaN   NaN   NaN        0.967 0.868    0.140    0.150
+fable  opus           has_soft     NaN   NaN   NaN        0.966 0.884    0.177    0.185
+fable  opus has_any_automation     NaN   NaN   NaN        0.941 0.867    0.312    0.330
+fable  opus             has_ai     NaN   NaN   NaN        0.963 0.816    0.115    0.115
+fable  opus     prospective_ai     NaN   NaN   NaN        0.933 0.855    0.350    0.372
+fable   sol      coreness_rank   0.940 0.928 923.0          NaN   NaN      NaN      NaN
+fable   sol          rob_equip     NaN   NaN   NaN        0.923 0.742    0.140    0.195
+fable   sol           has_soft     NaN   NaN   NaN        0.927 0.783    0.177    0.225
+fable   sol has_any_automation     NaN   NaN   NaN        0.866 0.731    0.312    0.412
+fable   sol             has_ai     NaN   NaN   NaN        0.935 0.698    0.115    0.128
+fable   sol     prospective_ai     NaN   NaN   NaN        0.899 0.781    0.350    0.366
+fable astra      coreness_rank   0.939 0.928 923.0          NaN   NaN      NaN      NaN
+fable astra          rob_equip     NaN   NaN   NaN        0.928 0.741    0.140    0.180
+fable astra           has_soft     NaN   NaN   NaN        0.946 0.815    0.177    0.181
+fable astra has_any_automation     NaN   NaN   NaN        0.889 0.754    0.312    0.357
+fable astra             has_ai     NaN   NaN   NaN        0.927 0.689    0.115    0.149
+fable astra     prospective_ai     NaN   NaN   NaN        0.886 0.756    0.350    0.377
+ opus   sol      coreness_rank   0.932 0.923 923.0          NaN   NaN      NaN      NaN
+ opus   sol          rob_equip     NaN   NaN   NaN        0.933 0.776    0.150    0.195
+ opus   sol           has_soft     NaN   NaN   NaN        0.931 0.796    0.185    0.225
+ opus   sol has_any_automation     NaN   NaN   NaN        0.882 0.760    0.330    0.412
+ opus   sol             has_ai     NaN   NaN   NaN        0.939 0.718    0.115    0.128
+ opus   sol     prospective_ai     NaN   NaN   NaN        0.886 0.756    0.372    0.366
+ opus astra      coreness_rank   0.930 0.919 923.0          NaN   NaN      NaN      NaN
+ opus astra          rob_equip     NaN   NaN   NaN        0.938 0.779    0.150    0.180
+ opus astra           has_soft     NaN   NaN   NaN        0.945 0.816    0.185    0.181
+ opus astra has_any_automation     NaN   NaN   NaN        0.898 0.776    0.330    0.357
+ opus astra             has_ai     NaN   NaN   NaN        0.929 0.700    0.115    0.149
+ opus astra     prospective_ai     NaN   NaN   NaN        0.876 0.735    0.372    0.377
+  sol astra      coreness_rank   0.967 0.960 923.0          NaN   NaN      NaN      NaN
+  sol astra          rob_equip     NaN   NaN   NaN        0.964 0.883    0.195    0.180
+  sol astra           has_soft     NaN   NaN   NaN        0.948 0.847    0.225    0.181
+  sol astra has_any_automation     NaN   NaN   NaN        0.923 0.844    0.412    0.357
+  sol astra             has_ai     NaN   NaN   NaN        0.945 0.772    0.128    0.149
+  sol astra     prospective_ai     NaN   NaN   NaN        0.919 0.827    0.366    0.377

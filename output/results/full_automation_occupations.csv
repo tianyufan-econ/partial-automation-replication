@@ -1,0 +1,21 @@
+occ1990dd_18,occ_title,avg_exposure_wp,ipums_pop_1980,named_example,work_now_done_by,technology
+315,Word processors and typists,0.743828626391955,785360.0,0,end users,Personal computers with word-processing software and office printers
+316,"Credit authorizers, checkers, and clerks",0.8002853571028348,156300.0,0,autonomous systems,Electronic card authorization networks and automated credit scoring
+318,Travel agents,0.7570167364905078,101480.0,1,end users,"Online travel booking websites, e-tickets, self-service check-in kiosks"
+326,Order clerks,0.6446195001320397,355040.0,0,end users,"Online ordering websites, electronic data interchange, automated order systems"
+335,File clerks,0.6629442567097408,334040.0,0,end users,"Electronic records, databases and document management systems"
+346,"Postal service mail sorters, processors, and processing machine operators",0.5649930558536583,7900.0,0,autonomous systems,Optical character readers and barcode mail sorting machines
+348,"Switchboard operators, including answering service",0.8561456097628043,388120.0,0,autonomous systems,"Electronic switching, direct inward dialing, automated attendants, voicemail"
+357,Couriers and messengers,0.544579917188123,92960.0,0,end users,"Fax machines, email and electronic document transmission"
+366,"Meter readers, utilities",0.9121976194782306,43200.0,1,autonomous systems,Automated meter reading and smart meters (AMR/AMI)
+383,Tellers,0.8557393296417256,556620.0,0,end users,"ATMs, then online and mobile banking and direct deposit"
+385,Data entry keyers,0.8189115021299019,416420.0,0,autonomous systems,"Barcode scanning, OCR, electronic data interchange, online self-entry forms"
+386,Statistical assistants,0.8507952021255806,146180.0,0,workers with other skills,"Spreadsheets, statistical packages, databases with automated reporting"
+488,"Graders and sorters, agricultural products",1.0,28800.0,0,autonomous systems,Optical and electronic sorting and grading machines with machine vision
+703,"Lathe and turning machine tool setters, operators, and tenders, metal and plastic",0.7414901050608635,198460.0,0,workers with other skills,CNC lathes and turning centers programmed through CAD/CAM
+736,Prepress technicians and workers,0.8391664580041577,428840.0,0,workers with other skills,"Desktop publishing software, digital imagesetters and computer-to-plate systems"
+774,Photographic process workers and processing machine operators,0.7655811287476741,93920.0,1,a substitute product,Digital cameras and digital imaging replacing film
+783,"Welding, soldering, and brazing workers",0.4802993700472165,792160.0,1,autonomous systems,Industrial welding robots and automated soldering machines
+813,Parking lot attendants,0.5484145687683157,35620.0,0,end users,"Automated parking gates, ticket dispensers and self-pay stations"
+878,Machine feeders and offbearers,0.9255391011492166,119160.0,0,autonomous systems,"Automatic feeders, conveyors, machine-tending robots and palletizers"
+887,Automotive and watercraft service attendants,0.45470834254233994,499440.0,0,end users,Self-service fuel pumps with remote authorization and pay-at-the-pump

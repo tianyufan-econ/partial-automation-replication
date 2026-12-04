@@ -1,0 +1,30 @@
+onet_soc_code,title,ux,uy,match_1,match_2,match_3,score_1,score_2,score_3,employment
+11-1031.00,Legislators,6.96782227897644,4.153921604156494,Emergency Management Directors,"Education Administrators, Postsecondary",Medical and Health Services Managers,0.367,0.3,0.291,44000.0
+11-2032.00,Public Relations Managers,10.466055079122937,3.1880898537651343,Advertising and Promotions Managers,Fundraising Managers,Marketing Managers,0.571,0.567,0.486,74850.0
+13-1082.00,Project Management Specialists,8.278294694240335,4.518886547527891,Information Technology Project Managers,Management Analysts,Information Security Engineers,0.701,0.329,0.293,1066670.0
+13-2051.00,Financial and Investment Analysts,11.658714576647819,5.166207723606702,Financial Quantitative Analysts,Credit Analysts,Budget Analysts,0.726,0.6,0.517,361980.0
+13-2054.00,Financial Risk Specialists,6.704157147588168,4.105549817561698,Security Management Specialists,Business Continuity Planners,Credit Analysts,0.633,0.562,0.435,63850.0
+15-1255.00,Web and Digital Interface Designers,10.790826437208192,7.944740215247139,Web Developers,Web Administrators,Computer Programmers,0.888,0.564,0.479,56665.0
+15-1299.04,Penetration Testers,10.59634740104531,8.489333753405234,Software Quality Assurance Analysts and Testers,Neuropsychologists,Business Intelligence Analysts,0.392,0.324,0.29,48374.444444444445
+15-1299.06,Digital Forensics Analysts,10.846732421035671,2.8529487078293623,Intelligence Analysts,Detectives and Criminal Investigators,Private Detectives and Investigators,0.73,0.432,0.291,48374.444444444445
+15-1299.07,Blockchain Engineers,9.91616118244207,9.141483844632447,Computer Systems Engineers/Architects,Information Security Engineers,Data Warehousing Specialists,0.442,0.421,0.42,48374.444444444445
+15-2051.00,Data Scientists,11.33354254322341,5.60476644348142,Statisticians,Clinical Data Managers,Mathematicians,0.574,0.553,0.533,87480.0
+17-3028.00,Calibration Technologists and Technicians,2.5727879379428127,9.883005545690228,Electro-Mechanical and Mechatronics Technologists and Technicians,Industrial Engineering Technologists and Technicians,Environmental Engineering Technologists and Technicians,0.653,0.568,0.53,16540.0
+19-4044.00,Hydrologic Technicians,0.018690748132543254,5.871206172242335,"Geological Technicians, Except Hydrologic Technicians",Remote Sensing Technicians,Hydrologists,0.652,0.389,0.354,2840.0
+25-2055.00,"Special Education Teachers, Kindergarten",7.781852429672658,1.3848087967554363,"Kindergarten Teachers, Except Special Education","Special Education Teachers, Middle School","Special Education Teachers, Secondary School",1.188,1.124,1.108,130435.0
+27-2091.00,"Disc Jockeys, Except Radio",11.480554969868647,2.7307429528991713,Broadcast Announcers and Radio Disc Jockeys,Gambling Dealers,Gambling and Sports Book Writers and Runners,0.41,0.374,0.344,24470.0
+27-4015.00,Lighting Technicians,2.921061941601127,9.618285234601899,Audio and Video Technicians,Photographers,Sound Engineering Technicians,0.437,0.419,0.399,8900.0
+29-1212.00,Cardiologists,7.265440050926813,-1.2968066117349752,Family Medicine Physicians,Obstetricians and Gynecologists,Emergency Medicine Physicians,0.65,0.639,0.625,17290.0
+29-1242.00,"Orthopedic Surgeons, Except Pediatric",4.848982257354849,-1.8202509560745228,Sports Medicine Physicians,Dermatologists,Nurse Practitioners,0.646,0.639,0.611,28723.514851485146
+29-1243.00,Pediatric Surgeons,4.804299859858224,-1.8355274281733143,Sports Medicine Physicians,General Internal Medicine Physicians,"Pediatricians, General",0.587,0.576,0.575,2424.1831683168316
+29-2042.00,Emergency Medical Technicians,5.410110662558509,0.9379719468012534,Psychiatric Technicians,"Ambulance Drivers and Attendants, Except Emergency Medical Technicians",Emergency Medicine Physicians,0.544,0.465,0.423,180510.0
+29-2043.00,Paramedics,4.423950800939957,-1.6492180244296613,Nurse Anesthetists,Anesthesiologists,Psychiatric Technicians,0.412,0.367,0.346,100610.0
+29-2072.00,Medical Records Specialists,3.170875204575086,-0.12396146346424597,Pharmacy Technicians,Pharmacy Aides,Medical Transcriptionists,0.599,0.562,0.423,194720.0
+29-9021.00,Health Information Technologists and Medical Registrars,10.620687703209743,8.287047709486172,Database Architects,Geographic Information Systems Technologists and Technicians,Pharmacy Technicians,0.33,0.308,0.288,38100.0
+33-9094.00,School Bus Monitors,-0.09916081561645548,1.8127594202380024,Passenger Attendants,Flight Attendants,"Bus Drivers, School",0.627,0.613,0.522,78420.0
+39-1014.00,"First-Line Supervisors of Entertainment and Recreation Workers, Except Gambling Services",7.377259450399736,2.5128856201473684,First-Line Supervisors of Personal Service Workers,First-Line Supervisors of Gambling Services Workers,First-Line Supervisors of Correctional Officers,0.944,0.715,0.494,103190.0
+39-4012.00,Crematory Operators,1.2284522136975555,4.281747309723629,Embalmers,Food Cooking Machine Operators and Tenders,Conveyor Operators and Tenders,0.356,0.328,0.32,2970.0
+41-3091.00,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",11.258156553350467,1.6530660900460834,"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products","Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",Advertising Sales Agents,0.853,0.811,0.69,1256010.0
+53-1044.00,First-Line Supervisors of Passenger Attendants,7.394697107795181,2.526973976836698,First-Line Supervisors of Personal Service Workers,First-Line Supervisors of Material-Moving Machine and Vehicle Operators,First-Line Supervisors of Correctional Officers,0.748,0.62,0.507,155910.0
+53-3054.00,Taxi Drivers,1.1684102904289846,5.424671886170134,Shuttle Drivers and Chauffeurs,"Bus Drivers, Transit and Intercity","Bus Drivers, School",0.957,0.918,0.809,41050.0
+53-6032.00,Aircraft Service Attendants,-0.865261092852714,9.139452233819192,Automotive and Watercraft Service Attendants,Cleaners of Vehicles and Equipment,"Ambulance Drivers and Attendants, Except Emergency Medical Technicians",0.708,0.688,0.479,31300.0

@@ -1,0 +1,14 @@
+# code/exposure: occupation exposure and the full-automation list
+
+Step `exposure` of `run_all.sh`.
+
+- `occupation_exposure.py` writes the OEWS wage-bill weights (`data/crosswalks/onet_oews_weights.csv`), each model's
+  occupation exposure files (`measure/models/<model>/data/occupation_exposure_*.csv`, and the long table in
+  `normalized/` that Table A7 reads), and exposure to past automation under each combination of the models'
+  coreness and technology measures (`data/exposure/occ_exposure_models.dta`, Table A9). It stops if the
+  task-count-weighted file, which does not depend on the OEWS weights, differs from the one in the folder.
+- `full_automation_screen.py` finds the candidates for full automation under the baseline measure (137 occupations
+  whose average exposure to past automation exceeds 0.4), checks the input the model received for each and its
+  answers in `measure/full_automation/`, and writes `output/results/full_automation_screen.csv` (both passes, every
+  candidate) and `output/results/full_automation_occupations.csv` (the list Table 3 and Table A10 use: the 20
+  occupations coded DIRECT DISPLACEMENT in both passes, 5.7 percent of 1980 wage earners).

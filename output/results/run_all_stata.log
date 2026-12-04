@@ -1,0 +1,2111 @@
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  outpu
+> t/results/run_all_stata.log
+  log type:  text
+ opened on:   3 Dec 2026, 20:43:08
+
+. do code/stata/0_exposure.do
+
+. *============================================================================
+> =*
+. *  0_exposure.do -- occupation exposure from the task-level measures
+. *
+. *  Rebuilds core, peripheral and average exposure for the three technology de
+> finitions from the
+. *  baseline's task files (measure/tasks/), and checks the result against the 
+> baseline's occupation
+. *  exposure files, which the analysis reads
+. *  (measure/models/<baseline>/data/occupation_exposure_*_oews.csv, with the
+. *  baseline named in code/baseline_model.txt); it stops if the two differ by 
+> 1e-9 or more.
+. *
+. *  Within an O*NET occupation o, with task weight w = task time x task value,
+>  exposure flag d,
+. *  and coreness c in [0, 1]:
+. *      C_o = 2 sum(w d c) / sum(w),   P_o = 2 sum(w d (1 - c)) / sum(w),   A_
+> o = sum(w d) / sum(w)
+. *  so A_o = (C_o + P_o) / 2. Census occupations average their O*NET occupatio
+> ns with weights
+. *  = the O*NET occupation's wage bill in the May 2025 OEWS (employment x mean
+>  annual wage, split
+. *  equally among O*NET occupations that share an OEWS code) x 1/(number of Ce
+> nsus occupations the
+. *  O*NET occupation maps to).
+. *  Flags: has_any_automation (past automation: robotics, dedicated equipment,
+>  specialized
+. *         software), has_ai (AI), prospective_ai (AI, or capability as the ma
+> in bottleneck).
+. *  See docs/DATA_CONSTRUCTION.md, sections 1-4.
+. *  Output: output/results/exposure_rebuilt.csv
+. *============================================================================
+> =*
+. 
+. if "$PKG" == "" global PKG "`c(pwd)'"
+
+. cd "$PKG"
+.
+
+. cap mkdir output/results
+
+. import delimited using data/crosswalks/onet_oews_weights.csv, clear varnames(
+> 1) ///
+>     stringcols(1) asdouble
+(encoding automatically selected: ISO-8859-1)
+(2 vars, 923 obs)
+
+. tempfile oews
+
+. save `oews'
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000001 saved
+    as .dta format
+
+. import delimited using data/crosswalks/onet_to_occ1990dd.csv, clear varnames(
+> 1) ///
+>     stringcols(1) asdouble
+(encoding automatically selected: ISO-8859-1)
+(3 vars, 947 obs)
+
+. tempfile crosswalk
+
+. save `crosswalk'
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000002 saved
+    as .dta format
+
+. 
+. import delimited using measure/tasks/coreness_tasks.csv, clear varnames(1) st
+> ringcols(1 3) asdouble
+(encoding automatically selected: ISO-8859-1)
+(26 vars, 18,796 obs)
+
+. keep onet_soc_code task_number coreness task_weight
+
+. tempfile core
+
+. save `core'
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000003 saved
+    as .dta format
+
+. import delimited using measure/tasks/technology_tasks.csv, clear varnames(1) 
+> stringcols(1 3) asdouble
+(encoding automatically selected: ISO-8859-1)
+(22 vars, 18,796 obs)
+
+. keep onet_soc_code task_number has_any_automation has_ai prospective_ai
+
+. merge 1:1 onet_soc_code task_number using `core', assert(3) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            18,796  
+    -----------------------------------------
+
+. assert _N == 18796
+
+. tempfile tasks
+
+. save `tasks'
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000004 saved
+    as .dta format
+
+. 
+. local file_has_any_automation "occupation_exposure_oews.csv"
+
+. local file_has_ai             "occupation_exposure_current_ai_oews.csv"
+
+. local file_prospective_ai     "occupation_exposure_current_plus_capability_to
+> oling_ai_oews.csv"
+
+. * the baseline measure: the one word of code/baseline_model.txt that is not a
+>  comment
+. local BASE ""
+
+. tempname bl
+
+. file open `bl' using code/baseline_model.txt, read text
+
+. file read `bl' line
+
+. while r(eof) == 0 {
+  2.     local line = strtrim(`"`macval(line)'"')
+  3.     if `"`line'"' != "" & substr(`"`line'"', 1, 1) != "#" & "`BASE'" == ""
+>  local BASE "`line'"
+  4.     file read `bl' line
+  5. }
+
+. file close `bl'
+
+. assert inlist("`BASE'", "opus", "fable", "sol", "astra")
+
+. global BASELINE "`BASE'"
+
+. display as text "baseline measure: " as result "`BASE'"
+baseline measure: fable
+
+. local REL "measure/models/`BASE'/data"  // the baseline's occupation exposure
+>  files
+
+. 
+. tempfile all
+
+. local first 1
+
+. foreach f in has_any_automation has_ai prospective_ai {
+  2.     use `tasks', clear
+  3.     gen double nc = 2 * `f' * coreness * task_weight
+  4.     gen double np = 2 * `f' * (1 - coreness) * task_weight
+  5.     gen double na = `f' * task_weight
+  6.     collapse (sum) nc np na w = task_weight, by(onet_soc_code)
+  7.     gen double core = nc / w
+  8.     gen double peri = np / w
+  9.     gen double avg  = na / w
+ 10.     merge 1:1 onet_soc_code using `oews', keep(1 3) nogenerate
+ 11.     joinby onet_soc_code using `crosswalk'
+ 12.     gen double w2 = oews_weight * afac2
+ 13.     keep if !missing(w2) & w2 > 0
+ 14.     collapse (mean) core peri avg [aw = w2], by(occ1990dd_18)
+ 15.     gen str20 technology = "`f'"
+ 16. 
+.     * check against the exposure file the analysis reads
+.     preserve
+ 17.     import delimited using "`REL'/`file_`f''", clear varnames(1) asdouble
+ 18.     keep occ1990dd_18 inner_core_wp inner_peri_wp avg_exposure_wp
+ 19.     tempfile rel
+ 20.     save `rel'
+ 21.     restore
+ 22.     merge 1:1 occ1990dd_18 using `rel', assert(3) nogenerate
+ 23.     foreach p in core peri avg {
+ 24.         local r = cond("`p'" == "core", "inner_core_wp", cond("`p'" == "pe
+> ri", "inner_peri_wp", "avg_exposure_wp"))
+ 25.         gen double d = abs(`p' - `r')
+ 26.         quietly summarize d
+ 27.         display as text "`f' `p': max |rebuilt - exposure file| = " as res
+> ult r(max)
+ 28.         assert r(max) < 1e-9
+ 29.         drop d
+ 30.     }
+ 31.     drop inner_core_wp inner_peri_wp avg_exposure_wp
+ 32.     if `first' == 0 append using `all'
+ 33.     save `all', replace
+ 34.     local first 0
+ 35. }
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               923  
+    -----------------------------------------
+(0 observations deleted)
+(encoding automatically selected: ISO-8859-1)
+(17 vars, 306 obs)
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000007 saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+has_any_automation core: max |rebuilt - exposure file| = 4.441e-16
+has_any_automation peri: max |rebuilt - exposure file| = 6.661e-16
+has_any_automation avg: max |rebuilt - exposure file| = 5.551e-16
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000005 not
+    found)
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000005 saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               923  
+    -----------------------------------------
+(0 observations deleted)
+(encoding automatically selected: ISO-8859-1)
+(17 vars, 306 obs)
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000009 saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+has_ai core: max |rebuilt - exposure file| = 2.220e-16
+has_ai peri: max |rebuilt - exposure file| = 2.220e-16
+has_ai avg: max |rebuilt - exposure file| = 2.220e-16
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000005 saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               923  
+    -----------------------------------------
+(0 observations deleted)
+(encoding automatically selected: ISO-8859-1)
+(17 vars, 306 obs)
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000b saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+prospective_ai core: max |rebuilt - exposure file| = 4.441e-16
+prospective_ai peri: max |rebuilt - exposure file| = 3.331e-16
+prospective_ai avg: max |rebuilt - exposure file| = 4.441e-16
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000005 saved
+    as .dta format
+
+. use `all', clear
+
+. order technology occ1990dd_18 core peri avg
+
+. sort technology occ1990dd_18
+
+. export delimited using output/results/exposure_rebuilt.csv, replace
+file output/results/exposure_rebuilt.csv saved
+
+. display as result "exposure rebuilt from the task files matches the exposure 
+> files for all three technologies"
+exposure rebuilt from the task files matches the exposure files for all three t
+> echnologies
+
+. 
+end of do-file
+
+. global PANEL "main"
+
+. do code/stata/outcomes_table.do
+
+. *============================================================================
+> =*
+. *  outcomes_table.do -- Table 2: core and peripheral exposure and the change 
+> in
+. *  occupation outcomes, 1980 to the endpoint of the panel
+. *
+. *  One table, five panels, the same four columns in every panel:
+. *    Panel A (panel1)  change in the variance of log wages, occupations
+. *    Panel B (panel2)  change in the variance of log wages, occupation x grou
+> p cells
+. *    Panel C (panel3)  change in the log mean wage, cells
+. *    Panel D (panel4)  change in the log 75th-percentile wage, cells
+. *    Panel E (panel5)  change in log employment, cells
+. *
+. *  Occupations (Panel A): WLS weighted by the occupation's 1980 wage earners
+. *  (ipums_pop_1980), robust (HC1) standard errors, normal p-values.
+. *
+. *  Cells (Panels B-E): each cell is weighted by its own 1980 wage earners (ip
+> ums_pop_1980
+. *  in occ_group); every column absorbs the four group fixed effects; standard
+>  errors are
+. *  clustered by occupation, with t p-values on the regression's residual degr
+> ees of
+. *  freedom. Sample: cells with 1980 wage earners > 0.
+. *
+. *  Columns, identical across panels (controls are occupation-level throughout
+> ):
+. *    (1) none
+. *    (2) + sectoral demand shifter (icoh_bea21_vadded_87_16)
+. *    (3) + Chinese import competition (trade_shock_1980)
+. *    (4) + 1980 manufacturing and high-skill-service shares
+. *  No column has demographic shares or broad occupation effects; in the cells
+>  the group
+. *  fixed effects absorb demographic composition.
+. *
+. *  $PANEL (set by 00_run_all.do): "main", the default, reads data/panel/occ_l
+> evel.dta and
+. *  data/panel/occ_group.dta (1980 to the pooled 2017-19 ACS).
+. *
+. *  Output: output/results/outcomes_table_$PANEL.csv
+. *          output/tables/out_panel<1-5>.tex  (panel bodies)
+. *  Needs:  reghdfe (ssc install reghdfe; ssc install ftools)
+. *============================================================================
+> =*
+. 
+. if "$PKG" == "" global PKG "`c(pwd)'"
+
+. cd "$PKG"
+.
+
+. do code/stata/programs.do
+
+. *============================================================================
+> =*
+. *  programs.do -- helpers shared by the do-files (loaded by each of them)
+. *
+. *  pkg_star p             returns r(s), empty (the paper reports no significa
+> nce stars)
+. *  pkg_num x              returns r(s), x formatted to three decimals
+. *  pkg_rows using f, ...  writes the core and peripheral rows of one table pa
+> nel
+. *                         from a results dataset in memory
+. *============================================================================
+> =*
+. 
+. capture program drop pkg_star
+
+. program define pkg_star, rclass
+  1.     args p
+  2.     * The paper reports no significance stars, so this returns an empty st
+> ring.
+.     local s ""
+  3.     return local s "`s'"
+  4. end
+
+. 
+. capture program drop pkg_num
+
+. program define pkg_num, rclass
+  1.     args x
+  2.     return local s = strtrim(string(`x', "%9.3f"))
+  3. end
+
+. 
+. * pkg_rows: the dataset in memory holds one row per column of the panel, alre
+> ady sorted, with
+. * variables b_core se_core p_core b_peri se_peri p_peri n (and r2 when the r2
+>  option is given).
+. * Writes:  Core exposure & b ... \\ & (se) ... \\ Peripheral exposure ... [R^
+> 2] Observations.
+. capture program drop pkg_rows
+
+. program define pkg_rows
+  1.     syntax using/ [, r2 noobs]
+  2.     local D = char(36)
+  3.     tempname fh
+  4.     file open `fh' using `"`using'"', write replace
+  5.     foreach t in core peri {
+  6.         local lab = cond("`t'" == "core", "Core exposure", "Peripheral exp
+> osure")
+  7.         local top "`lab'"
+  8.         local bot ""
+  9.         forvalues i = 1/`=_N' {
+ 10.             pkg_star `=p_`t'[`i']'
+ 11.             local st "`r(s)'"
+ 12.             pkg_num `=b_`t'[`i']'
+ 13.             local top "`top' & `D'`r(s)'`st'`D'"
+ 14.             pkg_num `=se_`t'[`i']'
+ 15.             local bot "`bot' & (`r(s)')"
+ 16.         }
+ 17.         file write `fh' "`top' \\" _n "`bot' \\" _n
+ 18.     }
+ 19.     if "`r2'" != "" {
+ 20.         local row "\(R^2\)"
+ 21.         forvalues i = 1/`=_N' {
+ 22.             local row "`row' & `=strtrim(string(r2[`i'], "%9.2f"))'"
+ 23.         }
+ 24.         file write `fh' "`row' \\" _n
+ 25.     }
+ 26.     if "`obs'" != "noobs" {
+ 27.         local row "Observations"
+ 28.         forvalues i = 1/`=_N' {
+ 29.             local row "`row' & `=strtrim(string(n[`i'], "%9.0fc"))'"
+ 30.         }
+ 31.         file write `fh' "`row' \\" _n
+ 32.     }
+ 33.     file close `fh'
+ 34. end
+
+. 
+end of do-file
+
+. cap mkdir output/results
+
+. * panel: "main" (1980 to the pooled 2017-19 ACS).
+. if "$PANEL" == "" global PANEL "main"
+
+. cap mkdir output/tables
+
+. local TABLES "output/tables"
+
+. if "$PANEL" == "main" local S ""
+
+. else {
+.     display as error "PANEL must be main"
+.     exit 198
+. }
+
+. 
+. local C1 ""
+
+. local C2 "icoh_bea21_vadded_87_16"
+
+. local C3 "`C2' trade_shock_1980"
+
+. local C4 "`C3' ipums_sector_manufacturing_1980 high_skill_service_1980"
+
+. 
+. tempname pf
+
+. tempfile res
+
+. postfile `pf' str10 panel str24 outcome str2 spec double(b_core se_core p_cor
+> e b_peri se_peri p_peri r2) ///
+>     long n using `res', replace
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000001 not
+    found)
+
+. 
+. *--- Panel 1: occupation level ----------------------------------------------
+> --*
+. use data/panel/occ_level`S'.dta, clear
+
+. encode broad_category, gen(bcodes)
+
+. foreach k in 1 2 3 4 {
+  2.     quietly reg change_var_lnwage inner_core_wp inner_peri_wp `C`k'' [aw =
+>  ipums_pop_1980], vce(robust)
+  3.     local bc = _b[inner_core_wp]
+  4.     local sc = _se[inner_core_wp]
+  5.     local bp = _b[inner_peri_wp]
+  6.     local sp = _se[inner_peri_wp]
+  7.     post `pf' ("occ_var") ("change_var_lnwage") ("C`k'") (`bc') (`sc') (2 
+> * normal(-abs(`bc' / `sc'))) ///
+>         (`bp') (`sp') (2 * normal(-abs(`bp' / `sp'))) (e(r2)) (e(N))
+  8. }
+
+. 
+. *--- Panels 2-5: occupation x group cells -----------------------------------
+> ---*
+. use data/panel/occ_group`S'.dta, clear
+
+. encode broad_category, gen(bcodes)
+
+. encode mgroup, gen(mg)
+
+. foreach y in change_var_lnwage change_wage change_cell_p75 change_occ_pop {
+  2.     foreach k in 1 2 3 4 {
+  3.         quietly reghdfe `y' inner_core_wp inner_peri_wp `C`k'' if ipums_po
+> p_1980 > 0 ///
+>             [aw = ipums_pop_1980], absorb(mg) vce(cluster occ1990dd_18)
+  4.         local df = e(df_r)
+  5.         post `pf' ("grp") ("`y'") ("C`k'") ///
+>             (_b[inner_core_wp]) (_se[inner_core_wp]) (2 * ttail(`df', abs(_b[
+> inner_core_wp] / _se[inner_core_wp]))) ///
+>             (_b[inner_peri_wp]) (_se[inner_peri_wp]) (2 * ttail(`df', abs(_b[
+> inner_peri_wp] / _se[inner_peri_wp]))) ///
+>             (e(r2)) (e(N))
+  6.     }
+  7. }
+
+. postclose `pf'
+
+. 
+. use `res', clear
+
+. export delimited using output/results/outcomes_table_$PANEL.csv, replace
+file output/results/outcomes_table_main.csv saved
+
+. local i = 0
+
+. foreach p in "occ_var change_var_lnwage" "grp change_var_lnwage" "grp change_
+> wage" ///
+>              "grp change_cell_p75" "grp change_occ_pop" {
+  2.     local ++i
+  3.     gettoken lev y : p
+  4.     local y = strtrim("`y'")
+  5.     preserve
+  6.     keep if panel == "`lev'" & outcome == "`y'"
+  7.     sort spec
+  8.     assert _N == 4
+  9.     pkg_rows using `TABLES'/out_panel`i'.tex
+ 10.     restore
+ 11. }
+(16 observations deleted)
+(16 observations deleted)
+(16 observations deleted)
+(16 observations deleted)
+(16 observations deleted)
+
+. list panel outcome spec b_core se_core b_peri se_peri n, noobs sepby(panel ou
+> tcome)
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  | occ_var | change_var_lnwage |   C1 | -.11181301 | .03970712 |  .15451554 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |               .04493728               |                306               |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  | occ_var | change_var_lnwage |   C2 | -.10646885 | .04242161 |  .15308284 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |               .04557331               |                306               |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  | occ_var | change_var_lnwage |   C3 | -.10814013 | .04102754 |  .15192872 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |               .04698112               |                306               |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  | occ_var | change_var_lnwage |   C4 | -.09853986 | .04004788 |  .15790713 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |               .04744574               |                306               |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  |     grp | change_var_lnwage |   C1 | -.07530766 |  .0277082 |   .1096312 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |               .03295678               |               1187               |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  |     grp | change_var_lnwage |   C2 | -.07562467 | .02897781 |  .10966959 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |               .03301944               |               1187               |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  |     grp | change_var_lnwage |   C3 | -.07884456 | .02839006 |  .10789739 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |               .03334955               |               1187               |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  |     grp | change_var_lnwage |   C4 | -.07677927 | .02733708 |  .11203911 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |               .03315102               |               1187               |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  |     grp |       change_wage |   C1 |  -.2351304 | .04502639 |  .15765275 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |               .06258241               |               1196               |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  |     grp |       change_wage |   C2 | -.22151567 | .04597612 |  .15600407 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |               .06189731               |               1196               |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  |     grp |       change_wage |   C3 | -.22569284 | .04640845 |  .15370501 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |                .0612579               |               1196               |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  |     grp |       change_wage |   C4 | -.21528634 | .04850007 |  .16065408 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |               .06058218               |               1196               |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  |     grp |   change_cell_p75 |   C1 | -.27248983 | .05679832 |  .18088165 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |               .07588846               |               1196               |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  |     grp |   change_cell_p75 |   C2 | -.25659905 | .05813902 |  .17895735 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |               .07491154               |               1196               |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  |     grp |   change_cell_p75 |   C3 | -.26144524 |  .0589807 |  .17629007 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |               .07365307               |               1196               |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  |     grp |   change_cell_p75 |   C4 | -.24521769 |  .0617863 |  .18750529 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |               .07259191               |               1196               |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  |     grp |    change_occ_pop |   C1 | -.46909878 | .22291118 |  -.7607567 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |               .29572114               |               1169               |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  |     grp |    change_occ_pop |   C2 | -.15292146 | .21477429 | -.76829026 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |               .30155669               |               1169               |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  |     grp |    change_occ_pop |   C3 | -.13292505 |  .2145852 | -.76017356 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |               .29877703               |               1169               |
+  +--------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------+
+  |   panel |           outcome | spec |     b_core |   se_core |     b_peri |
+  |     grp |    change_occ_pop |   C4 | -.12744252 | .21697727 | -.70772385 |
+  |--------------------------------------------------------------------------|
+  |                 se_peri               |                  n               |
+  |               .29035415               |               1169               |
+  +--------------------------------------------------------------------------+
+
+. 
+end of do-file
+
+. do code/stata/outcomes_table_fr.do
+
+. *============================================================================
+> =*
+. *  outcomes_table_fr.do -- Table 3: Table 2 with an indicator for fully autom
+> ated
+. *  occupations in every specification
+. *
+. *  Same data, panels, columns, weights and standard errors as outcomes_table.
+> do.
+. *  Each regression replaces core and peripheral exposure with
+. *        FR_j,   (1 - FR_j) x core_j,   (1 - FR_j) x peripheral_j
+. *  so the core and peripheral coefficients are identified from occupations th
+> at are
+. *  exposed but not fully automated. FR_j is occupation-level; in the cell pan
+> els every
+. *  cell of the occupation gets it.
+. *
+. *  FR_j = 1 for the occupations on the list of output/results/full_automation
+> _screen.csv (full_both == 1; 20
+. *  occupations, 5.7% of 1980 wage earners; Appendix Table A10). The candidate
+> s are the occupations whose average
+. *  exposure to past automation (avg_exposure_wp) exceeds 0.4 under the baseli
+> ne (137 under the Claude Fable 5.2
+. *  measure). Claude Fable 5.2 coded every candidate in two independent passes
+>  (measure/prompts/full_automation_screen.md),
+. *  and an occupation is on the list if both passes code it DIRECT DISPLACEMEN
+> T: a sizable share of its jobs
+. *  experienced direct competition from automated systems that do not require,
+>  to a large degree, the skills of
+. *  its workers. There is no manual review. code/exposure/full_automation_scre
+> en.py writes the results file.
+. *
+. *  The script also reruns the table three ways, for the appendix:
+. *    either   FR_j = 1 if at least one pass codes the occupation DIRECT DISPL
+> ACEMENT
+. *    sec      secretaries and administrative assistants (313), the largest oc
+> cupation near the margin, coded the
+. *             other way
+. *    xnamed   without the candidates that the prompt's examples name (measure
+> /full_automation/examples_named.csv)
+. *
+. *  $PANEL: "main" (1980 to the pooled 2017-19 ACS).
+. *  Output: output/results/outcomes_table_fr_$PANEL.csv (the list) and output/
+> results/outcomes_table_fr_checks_$PANEL.csv
+. *          (either, sec, xnamed)
+. *          output/tables/out_fr_panel<1-5>.tex  (rows: full automation, core,
+. *          peripheral, observations; Table 3)
+. *  Needs:  reghdfe
+. *============================================================================
+> =*
+. 
+. if "$PKG" == "" global PKG "`c(pwd)'"
+
+. cd "$PKG"
+.
+
+. do code/stata/programs.do
+
+. *============================================================================
+> =*
+. *  programs.do -- helpers shared by the do-files (loaded by each of them)
+. *
+. *  pkg_star p             returns r(s), empty (the paper reports no significa
+> nce stars)
+. *  pkg_num x              returns r(s), x formatted to three decimals
+. *  pkg_rows using f, ...  writes the core and peripheral rows of one table pa
+> nel
+. *                         from a results dataset in memory
+. *============================================================================
+> =*
+. 
+. capture program drop pkg_star
+
+. program define pkg_star, rclass
+  1.     args p
+  2.     * The paper reports no significance stars, so this returns an empty st
+> ring.
+.     local s ""
+  3.     return local s "`s'"
+  4. end
+
+. 
+. capture program drop pkg_num
+
+. program define pkg_num, rclass
+  1.     args x
+  2.     return local s = strtrim(string(`x', "%9.3f"))
+  3. end
+
+. 
+. * pkg_rows: the dataset in memory holds one row per column of the panel, alre
+> ady sorted, with
+. * variables b_core se_core p_core b_peri se_peri p_peri n (and r2 when the r2
+>  option is given).
+. * Writes:  Core exposure & b ... \\ & (se) ... \\ Peripheral exposure ... [R^
+> 2] Observations.
+. capture program drop pkg_rows
+
+. program define pkg_rows
+  1.     syntax using/ [, r2 noobs]
+  2.     local D = char(36)
+  3.     tempname fh
+  4.     file open `fh' using `"`using'"', write replace
+  5.     foreach t in core peri {
+  6.         local lab = cond("`t'" == "core", "Core exposure", "Peripheral exp
+> osure")
+  7.         local top "`lab'"
+  8.         local bot ""
+  9.         forvalues i = 1/`=_N' {
+ 10.             pkg_star `=p_`t'[`i']'
+ 11.             local st "`r(s)'"
+ 12.             pkg_num `=b_`t'[`i']'
+ 13.             local top "`top' & `D'`r(s)'`st'`D'"
+ 14.             pkg_num `=se_`t'[`i']'
+ 15.             local bot "`bot' & (`r(s)')"
+ 16.         }
+ 17.         file write `fh' "`top' \\" _n "`bot' \\" _n
+ 18.     }
+ 19.     if "`r2'" != "" {
+ 20.         local row "\(R^2\)"
+ 21.         forvalues i = 1/`=_N' {
+ 22.             local row "`row' & `=strtrim(string(r2[`i'], "%9.2f"))'"
+ 23.         }
+ 24.         file write `fh' "`row' \\" _n
+ 25.     }
+ 26.     if "`obs'" != "noobs" {
+ 27.         local row "Observations"
+ 28.         forvalues i = 1/`=_N' {
+ 29.             local row "`row' & `=strtrim(string(n[`i'], "%9.0fc"))'"
+ 30.         }
+ 31.         file write `fh' "`row' \\" _n
+ 32.     }
+ 33.     file close `fh'
+ 34. end
+
+. 
+end of do-file
+
+. cap mkdir output/results
+
+. * panel: "main" (1980 to the pooled 2017-19 ACS).
+. if "$PANEL" == "" global PANEL "main"
+
+. cap mkdir output/tables
+
+. local TABLES "output/tables"
+
+. if "$PANEL" == "main" local S ""
+
+. else {
+.     display as error "PANEL must be main"
+.     exit 198
+. }
+
+. 
+. *--- Fully automated occupations: the list, and the three variants ----------
+> ------------------*
+. preserve
+
+. import delimited using output/results/full_automation_screen.csv, clear varna
+> mes(1)
+(encoding automatically selected: ISO-8859-1)
+(9 vars, 137 obs)
+
+. quietly levelsof occ1990dd_18 if full_both == 1, local(FR_main)
+
+. assert r(r) == 20
+
+. quietly levelsof occ1990dd_18 if full_both == 1 | full_one == 1, local(FR_eit
+> her)
+
+. local FR_xnamed "`FR_main'"
+
+. local sec "313"
+
+. local hassec : list sec in FR_main
+
+. if `hassec' local FR_sec : list FR_main - sec
+
+. else local FR_sec "`FR_main' 313"
+
+. import delimited using measure/full_automation/examples_named.csv, clear varn
+> ames(1)
+(encoding automatically selected: ISO-8859-1)
+(3 vars, 8 obs)
+
+. quietly levelsof occ1990dd_18, local(NAMED) separate(,)
+
+. restore
+
+. 
+. local C1 ""
+
+. local C2 "icoh_bea21_vadded_87_16"
+
+. local C3 "`C2' trade_shock_1980"
+
+. local C4 "`C3' ipums_sector_manufacturing_1980 high_skill_service_1980"
+
+. 
+. capture program drop mk_fr
+
+. program define mk_fr
+  1.     syntax , list(string)
+  2.     gen byte fr = 0
+  3.     foreach o of local list {
+  4.         quietly count if occ1990dd_18 == `o'
+  5.         if r(N) == 0 {
+  6.             display as error "occupation `o' not in data"
+  7.             exit 459
+  8.         }
+  9.         quietly replace fr = 1 if occ1990dd_18 == `o'
+ 10.     }
+ 11.     capture confirm variable avg_exposure_wp
+ 12.     if !_rc assert avg_exposure_wp > 0.4 if fr
+ 13.     gen double core_p = (1 - fr) * inner_core_wp
+ 14.     gen double peri_p = (1 - fr) * inner_peri_wp
+ 15. end
+
+. 
+. tempname pf
+
+. tempfile res
+
+. postfile `pf' str6 list int n_full double share_full str10 panel str24 outcom
+> e str2 spec double(b_fr se_fr p_fr b_core se_core p_core ///
+>     b_peri se_peri p_peri) long n using `res', replace
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000002 not
+    found)
+
+. 
+. foreach L in main either sec xnamed {
+  2.     *--- Panel 1: occupation level ---------------------------------------
+> -----*
+.     use data/panel/occ_level`S'.dta, clear
+  3.     mk_fr, list(`FR_`L'')
+  4.     if "`L'" == "xnamed" drop if inlist(occ1990dd_18, `NAMED')
+  5.     quietly count if fr
+  6.     local nf = r(N)
+  7.     display "`L' list: " r(N) " fully automated occupations"
+  8.     quietly summarize ipums_pop_1980
+  9.     local tot = r(sum)
+ 10.     quietly summarize ipums_pop_1980 if fr
+ 11.     local sh = 100 * r(sum) / `tot'
+ 12.     display "share of 1980 wage earners: " %5.3f r(sum) / `tot'
+ 13.     foreach k in 1 2 3 4 {
+ 14.         quietly reg change_var_lnwage fr core_p peri_p `C`k'' [aw = ipums_
+> pop_1980], vce(robust)
+ 15.         local v ""
+ 16.         foreach x in fr core_p peri_p {
+ 17.             local v "`v' (_b[`x']) (_se[`x']) (2 * normal(-abs(_b[`x'] / _
+> se[`x'])))"
+ 18.         }
+ 19.         post `pf' ("`L'") (`nf') (`sh') ("occ_var") ("change_var_lnwage") 
+> ("C`k'") `v' (e(N))
+ 20.     }
+ 21. 
+.     *--- Panels 2-5: occupation x group cells -------------------------------
+> ---*
+.     use data/panel/occ_group`S'.dta, clear
+ 22.     encode mgroup, gen(mg)
+ 23.     mk_fr, list(`FR_`L'')
+ 24.     if "`L'" == "xnamed" drop if inlist(occ1990dd_18, `NAMED')
+ 25.     foreach y in change_var_lnwage change_wage change_cell_p75 change_occ_
+> pop {
+ 26.         foreach k in 1 2 3 4 {
+ 27.             quietly reghdfe `y' fr core_p peri_p `C`k'' if ipums_pop_1980 
+> > 0 ///
+>                 [aw = ipums_pop_1980], absorb(mg) vce(cluster occ1990dd_18)
+ 28.             local df = e(df_r)
+ 29.             local v ""
+ 30.             foreach x in fr core_p peri_p {
+ 31.                 local v "`v' (_b[`x']) (_se[`x']) (2 * ttail(`df', abs(_b[
+> `x'] / _se[`x'])))"
+ 32.             }
+ 33.             post `pf' ("`L'") (`nf') (`sh') ("grp") ("`y'") ("C`k'") `v' (
+> e(N))
+ 34.         }
+ 35.     }
+ 36. }
+main list: 20 fully automated occupations
+share of 1980 wage earners: 0.057
+either list: 21 fully automated occupations
+share of 1980 wage earners: 0.059
+sec list: 21 fully automated occupations
+share of 1980 wage earners: 0.100
+(8 observations deleted)
+xnamed list: 16 fully automated occupations
+share of 1980 wage earners: 0.047
+(32 observations deleted)
+
+. postclose `pf'
+
+. 
+. use `res', clear
+
+. preserve
+
+. keep if list != "main"
+(20 observations deleted)
+
+. export delimited using output/results/outcomes_table_fr_checks_$PANEL.csv, re
+> place
+file output/results/outcomes_table_fr_checks_main.csv saved
+
+. restore
+
+. keep if list == "main"
+(60 observations deleted)
+
+. drop list n_full share_full
+
+. export delimited using output/results/outcomes_table_fr_$PANEL.csv, replace
+file output/results/outcomes_table_fr_main.csv saved
+
+. local D = char(36)
+
+. local i = 0
+
+. foreach p in "occ_var change_var_lnwage" "grp change_var_lnwage" "grp change_
+> wage" ///
+>              "grp change_cell_p75" "grp change_occ_pop" {
+  2.     local ++i
+  3.     gettoken lev y : p
+  4.     local y = strtrim("`y'")
+  5.     preserve
+  6.     keep if panel == "`lev'" & outcome == "`y'"
+  7.     sort spec
+  8.     assert _N == 4
+  9.     tempname fh
+ 10.     file open `fh' using `TABLES'/out_fr_panel`i'.tex, write replace
+ 11.     foreach t in fr core peri {
+ 12.         local lab = cond("`t'" == "fr", "Full automation", cond("`t'" == "
+> core", "Core exposure", "Peripheral exposure"))
+ 13.         local top "`lab'"
+ 14.         local bot ""
+ 15.         forvalues r = 1/4 {
+ 16.             pkg_star `=p_`t'[`r']'
+ 17.             local st "`r(s)'"
+ 18.             pkg_num `=b_`t'[`r']'
+ 19.             local top "`top' & `D'`r(s)'`st'`D'"
+ 20.             pkg_num `=se_`t'[`r']'
+ 21.             local bot "`bot' & (`r(s)')"
+ 22.         }
+ 23.         file write `fh' "`top' \\" _n "`bot' \\" _n
+ 24.     }
+ 25.     local row "Observations"
+ 26.     forvalues r = 1/4 {
+ 27.         local row "`row' & `=strtrim(string(n[`r'], "%12.0fc"))'"
+ 28.     }
+ 29.     file write `fh' "`row' \\" _n
+ 30.     file close `fh'
+ 31.     restore
+ 32. }
+(16 observations deleted)
+(16 observations deleted)
+(16 observations deleted)
+(16 observations deleted)
+(16 observations deleted)
+
+. format b_* se_* %6.3f
+
+. list panel outcome spec b_fr se_fr b_core se_core b_peri se_peri n, noobs sep
+> by(panel outcome) abbreviate(10)
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  | occ_var | change_var_lnwage |   C1 |  0.026 | 0.027 | -0.116 |   0.043 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |         0.149         |           0.051         |          306         |
+  +------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  | occ_var | change_var_lnwage |   C2 |  0.028 | 0.027 | -0.111 |   0.046 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |         0.149         |           0.051         |          306         |
+  +------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  | occ_var | change_var_lnwage |   C3 |  0.026 | 0.026 | -0.113 |   0.045 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |         0.147         |           0.052         |          306         |
+  +------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  | occ_var | change_var_lnwage |   C4 |  0.043 | 0.025 | -0.105 |   0.043 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |         0.156         |           0.052         |          306         |
+  +------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  |     grp | change_var_lnwage |   C1 |  0.014 | 0.017 | -0.079 |   0.030 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |         0.111         |           0.037         |         1187         |
+  +------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  |     grp | change_var_lnwage |   C2 |  0.014 | 0.018 | -0.080 |   0.031 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |         0.111         |           0.037         |         1187         |
+  +------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  |     grp | change_var_lnwage |   C3 |  0.011 | 0.017 | -0.084 |   0.031 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |         0.109         |           0.037         |         1187         |
+  +------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  |     grp | change_var_lnwage |   C4 |  0.020 | 0.016 | -0.082 |   0.029 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |         0.114         |           0.037         |         1187         |
+  +------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  |     grp |       change_wage |   C1 | -0.080 | 0.041 | -0.230 |   0.050 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |         0.151         |           0.069         |         1196         |
+  +------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  |     grp |       change_wage |   C2 | -0.074 | 0.040 | -0.215 |   0.051 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |         0.151         |           0.068         |         1196         |
+  +------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  |     grp |       change_wage |   C3 | -0.077 | 0.040 | -0.220 |   0.052 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |         0.149         |           0.067         |         1196         |
+  +------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  |     grp |       change_wage |   C4 | -0.059 | 0.040 | -0.210 |   0.053 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |         0.159         |           0.066         |         1196         |
+  +------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  |     grp |   change_cell_p75 |   C1 | -0.095 | 0.047 | -0.268 |   0.063 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |         0.175         |           0.084         |         1196         |
+  +------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  |     grp |   change_cell_p75 |   C2 | -0.088 | 0.046 | -0.251 |   0.064 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |         0.175         |           0.082         |         1196         |
+  +------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  |     grp |   change_cell_p75 |   C3 | -0.092 | 0.046 | -0.256 |   0.066 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |         0.172         |           0.081         |         1196         |
+  +------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  |     grp |   change_cell_p75 |   C4 | -0.065 | 0.047 | -0.241 |   0.067 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |         0.187         |           0.080         |         1196         |
+  +------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  |     grp |    change_occ_pop |   C1 | -1.356 | 0.230 | -0.400 |   0.220 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |        -0.610         |           0.299         |         1169         |
+  +------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  |     grp |    change_occ_pop |   C2 | -1.194 | 0.239 | -0.048 |   0.194 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |        -0.577         |           0.324         |         1169         |
+  +------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  |     grp |    change_occ_pop |   C3 | -1.177 | 0.238 | -0.014 |   0.190 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |        -0.569         |           0.323         |         1169         |
+  +------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------+
+  |   panel |           outcome | spec |   b_fr | se_fr | b_core | se_core |
+  |     grp |    change_occ_pop |   C4 | -1.092 | 0.256 | -0.022 |   0.192 |
+  |------------------------------------------------------------------------|
+  |        b_peri         |         se_peri         |            n         |
+  |        -0.525         |           0.319         |         1169         |
+  +------------------------------------------------------------------------+
+
+. 
+end of do-file
+
+. do code/stata/quantile.do
+
+. *============================================================================
+> =*
+. *  quantile.do -- core and peripheral exposure and the change in wages along 
+> each
+. *  occupation's wage distribution (Figures 13 and 14)
+. *
+. *  For each percentile q = 5, 10, ..., 95 of an occupation's hourly-wage dist
+> ribution:
+. *      the change in the log wage at q, 1980 to the pooled 2017-19 ACS,
+. *  regressed on core and peripheral exposure jointly, one regression per perc
+> entile and
+. *  specification C1-C4 (Figure 13: C1, without covariates; Figure 14: C1 to C
+> 4). 306 occupations, WLS by 1980 wage earners,
+. *  robust (HC1) standard errors, 95% intervals = b +/- 1.96 se, p-values from
+>  the normal.
+. *  $PANEL: "main" (default) reads data/panel/occ_level.dta (1980 to the poole
+> d 2017-19 ACS);
+. *          output/results/quantile_coefficients<SFX>.csv  (code/paper/fig_wag
+> e_profiles.py
+. *                                                           draws Figures 13 
+> and 14 from the csv)
+. *============================================================================
+> =*
+. 
+. if "$PKG" == "" global PKG "`c(pwd)'"
+
+. cd "$PKG"
+.
+
+. do code/stata/programs.do
+
+. *============================================================================
+> =*
+. *  programs.do -- helpers shared by the do-files (loaded by each of them)
+. *
+. *  pkg_star p             returns r(s), empty (the paper reports no significa
+> nce stars)
+. *  pkg_num x              returns r(s), x formatted to three decimals
+. *  pkg_rows using f, ...  writes the core and peripheral rows of one table pa
+> nel
+. *                         from a results dataset in memory
+. *============================================================================
+> =*
+. 
+. capture program drop pkg_star
+
+. program define pkg_star, rclass
+  1.     args p
+  2.     * The paper reports no significance stars, so this returns an empty st
+> ring.
+.     local s ""
+  3.     return local s "`s'"
+  4. end
+
+. 
+. capture program drop pkg_num
+
+. program define pkg_num, rclass
+  1.     args x
+  2.     return local s = strtrim(string(`x', "%9.3f"))
+  3. end
+
+. 
+. * pkg_rows: the dataset in memory holds one row per column of the panel, alre
+> ady sorted, with
+. * variables b_core se_core p_core b_peri se_peri p_peri n (and r2 when the r2
+>  option is given).
+. * Writes:  Core exposure & b ... \\ & (se) ... \\ Peripheral exposure ... [R^
+> 2] Observations.
+. capture program drop pkg_rows
+
+. program define pkg_rows
+  1.     syntax using/ [, r2 noobs]
+  2.     local D = char(36)
+  3.     tempname fh
+  4.     file open `fh' using `"`using'"', write replace
+  5.     foreach t in core peri {
+  6.         local lab = cond("`t'" == "core", "Core exposure", "Peripheral exp
+> osure")
+  7.         local top "`lab'"
+  8.         local bot ""
+  9.         forvalues i = 1/`=_N' {
+ 10.             pkg_star `=p_`t'[`i']'
+ 11.             local st "`r(s)'"
+ 12.             pkg_num `=b_`t'[`i']'
+ 13.             local top "`top' & `D'`r(s)'`st'`D'"
+ 14.             pkg_num `=se_`t'[`i']'
+ 15.             local bot "`bot' & (`r(s)')"
+ 16.         }
+ 17.         file write `fh' "`top' \\" _n "`bot' \\" _n
+ 18.     }
+ 19.     if "`r2'" != "" {
+ 20.         local row "\(R^2\)"
+ 21.         forvalues i = 1/`=_N' {
+ 22.             local row "`row' & `=strtrim(string(r2[`i'], "%9.2f"))'"
+ 23.         }
+ 24.         file write `fh' "`row' \\" _n
+ 25.     }
+ 26.     if "`obs'" != "noobs" {
+ 27.         local row "Observations"
+ 28.         forvalues i = 1/`=_N' {
+ 29.             local row "`row' & `=strtrim(string(n[`i'], "%9.0fc"))'"
+ 30.         }
+ 31.         file write `fh' "`row' \\" _n
+ 32.     }
+ 33.     file close `fh'
+ 34. end
+
+. 
+end of do-file
+
+. cap mkdir output/results
+
+. 
+. * panel: "main" (1980 to the pooled 2017-19 ACS) is the default; outputs carr
+> y the panel name.
+. if "$PANEL" == "" global PANEL "main"
+
+. if "$PANEL" == "main" {
+.     use data/panel/occ_level.dta, clear
+.     local SFX "_main"
+. }
+
+. else {
+.     display as error "PANEL must be main"
+.     exit 198
+. }
+
+. local C1 ""
+
+. local C2 "icoh_bea21_vadded_87_16"
+
+. local C3 "`C2' trade_shock_1980"
+
+. local C4 "`C3' ipums_sector_manufacturing_1980 high_skill_service_1980"
+
+. 
+. tempname pf
+
+. tempfile res
+
+. postfile `pf' str4 profile str2 spec int percentile double(b_core se_core p_c
+> ore b_peri se_peri p_peri) long n using `res', replace
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000001 not
+    found)
+
+. foreach prof in lev {
+  2.     forvalues q = 5(5)95 {
+  3.         foreach s in C1 C2 C3 C4 {    // C2 and C3 for the profiles with c
+> ontrols (Figure 14)
+  4.             quietly reg change_`prof'_p`q' inner_core_wp inner_peri_wp ``s
+> '' [aw = ipums_pop_1980], vce(robust)
+  5.             local bc = _b[inner_core_wp]
+  6.             local sc = _se[inner_core_wp]
+  7.             local bp = _b[inner_peri_wp]
+  8.             local sp = _se[inner_peri_wp]
+  9.             local nn = e(N)
+ 10.             post `pf' ("`prof'") ("`s'") (`q') ///
+>                 (`bc') (`sc') (2 * normal(-abs(`bc' / `sc'))) (`bp') (`sp') (
+> 2 * normal(-abs(`bp' / `sp'))) (`nn')
+ 11.         }
+ 12.     }
+ 13. }
+
+. postclose `pf'
+
+. use `res', clear
+
+. sort profile spec percentile
+
+. export delimited using output/results/quantile_coefficients`SFX'.csv, replace
+file output/results/quantile_coefficients_main.csv saved
+
+. 
+. 
+end of do-file
+
+. do code/stata/avg_exposure.do
+
+. *============================================================================
+> =*
+. *  avg_exposure.do -- Table A15: average exposure entered alone, in the speci
+> fication of outcomes_table.do
+. *  (columns C1-C4): occupations (variance, mean wage, p75, employment) and ce
+> lls (variance, mean wage, p75,
+. *  employment). The cells take the occupation's average exposure. Panel set b
+> y $PANEL (main). Output: output/results/avg_exposure_$PANEL.csv
+. *============================================================================
+> =*
+. if "$PKG" == "" global PKG "`c(pwd)'"
+
+. cd "$PKG"
+.
+
+. cap mkdir output/results
+
+. if "$PANEL" == "" global PANEL "main"
+
+. if "$PANEL" == "main" local S ""
+
+. local C1 ""
+
+. local C2 "icoh_bea21_vadded_87_16"
+
+. local C3 "`C2' trade_shock_1980"
+
+. local C4 "`C3' ipums_sector_manufacturing_1980 high_skill_service_1980"
+
+. tempname pf
+
+. tempfile res
+
+. postfile `pf' str10 panel str24 outcome str2 spec double(b_avg se_avg p_avg) 
+> long n using `res', replace
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000001 not
+    found)
+
+. use data/panel/occ_level`S'.dta, clear
+
+. foreach y in change_var_lnwage change_wage change_lev_p75 change_occ_pop {
+  2.     foreach k in 1 2 3 4 {
+  3.         quietly reg `y' avg_exposure_wp `C`k'' [aw = ipums_pop_1980], vce(
+> robust)
+  4.         post `pf' ("occ") ("`y'") ("C`k'") (_b[avg_exposure_wp]) (_se[avg_
+> exposure_wp]) ///
+>             (2 * normal(-abs(_b[avg_exposure_wp] / _se[avg_exposure_wp]))) (e
+> (N))
+  5.     }
+  6. }
+
+. keep occ1990dd_18 avg_exposure_wp
+
+. tempfile av
+
+. save `av'
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000002 saved
+    as .dta format
+
+. use data/panel/occ_group`S'.dta, clear
+
+. capture drop avg_exposure_wp
+
+. merge m:1 occ1990dd_18 using `av', keep(master match) assert(2 3) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             1,223  
+    -----------------------------------------
+
+. encode mgroup, gen(mg)
+
+. foreach y in change_var_lnwage change_wage change_cell_p75 change_occ_pop {
+  2.     foreach k in 1 2 3 4 {
+  3.         quietly reghdfe `y' avg_exposure_wp `C`k'' if ipums_pop_1980 > 0 [
+> aw = ipums_pop_1980], ///
+>             absorb(mg) vce(cluster occ1990dd_18)
+  4.         local df = e(df_r)
+  5.         post `pf' ("grp") ("`y'") ("C`k'") (_b[avg_exposure_wp]) (_se[avg_
+> exposure_wp]) ///
+>             (2 * ttail(`df', abs(_b[avg_exposure_wp] / _se[avg_exposure_wp]))
+> ) (e(N))
+  6.     }
+  7. }
+
+. postclose `pf'
+
+. use `res', clear
+
+. export delimited using output/results/avg_exposure_$PANEL.csv, replace
+file output/results/avg_exposure_main.csv saved
+
+. 
+end of do-file
+
+. do code/stata/gap_p95_p5.do
+
+. *============================================================================
+> =*
+. *  gap_p95_p5.do -- the change in the 95th minus the 5th percentile of log wa
+> ges on core and peripheral
+. *  exposure, no controls (C1) and column (4) (C4); occupations, 1980 wage-ear
+> ner weights, robust SEs.
+. *  The text quotes it with Figure 13. Panel set by $PANEL (main).
+. *  Output: output/results/gap_p95_p5_$PANEL.csv
+. *============================================================================
+> =*
+. if "$PKG" == "" global PKG "`c(pwd)'"
+
+. cd "$PKG"
+.
+
+. cap mkdir output/results
+
+. if "$PANEL" == "" global PANEL "main"
+
+. if "$PANEL" == "main" local S ""
+
+. local C4 "icoh_bea21_vadded_87_16 trade_shock_1980 ipums_sector_manufacturing
+> _1980 high_skill_service_1980"
+
+. use data/panel/occ_level`S'.dta, clear
+
+. gen double gap = change_lev_p95 - change_lev_p5
+
+. tempname pf
+
+. tempfile res
+
+. postfile `pf' str2 spec double(b_core se_core p_core b_peri se_peri p_peri) l
+> ong n using `res', replace
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000001 not
+    found)
+
+. foreach k in C1 C4 {
+  2.     local cv = cond("`k'" == "C1", "", "`C4'")
+  3.     quietly reg gap inner_core_wp inner_peri_wp `cv' [aw = ipums_pop_1980]
+> , vce(robust)
+  4.     post `pf' ("`k'") (_b[inner_core_wp]) (_se[inner_core_wp]) (2 * normal
+> (-abs(_b[inner_core_wp] / _se[inner_core_wp]))) ///
+>         (_b[inner_peri_wp]) (_se[inner_peri_wp]) (2 * normal(-abs(_b[inner_pe
+> ri_wp] / _se[inner_peri_wp]))) (e(N))
+  5. }
+
+. postclose `pf'
+
+. use `res', clear
+
+. export delimited using output/results/gap_p95_p5_$PANEL.csv, replace
+file output/results/gap_p95_p5_main.csv saved
+
+. 
+end of do-file
+
+. do code/stata/finer16.do
+
+. *============================================================================
+> =*
+. *  finer16.do -- Table A12: Table 2, Panels B-E (cells), on 16 cells: men or 
+> women x college or not x white or non-white x
+. *  age 16-45 or 46-65; 16 group fixed effects, cell weights = 1980 wage earne
+> rs, SEs clustered by occupation,
+. *  columns C1-C4 (the specification of outcomes_table.do). Panel set by $PANE
+> L (main).
+. *  Output: output/results/finer16_$PANEL.csv
+. *============================================================================
+> =*
+. if "$PKG" == "" global PKG "`c(pwd)'"
+
+. cd "$PKG"
+.
+
+. cap mkdir output/results
+
+. if "$PANEL" == "" global PANEL "main"
+
+. if "$PANEL" == "main" local S ""
+
+. else {
+.     display as error "finer16.do: PANEL must be main"
+.     exit 198
+. }
+
+. local C1 ""
+
+. local C2 "icoh_bea21_vadded_87_16"
+
+. local C3 "`C2' trade_shock_1980"
+
+. local C4 "`C3' ipums_sector_manufacturing_1980 high_skill_service_1980"
+
+. use data/panel/occ_group16`S'.dta, clear
+
+. encode mgroup, gen(mg)
+
+. tempname pf
+
+. tempfile res
+
+. postfile `pf' str24 outcome str2 spec double(b_core se_core p_core b_peri se_
+> peri p_peri) long n using `res', replace
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000001 not
+    found)
+
+. foreach y in change_var_lnwage change_wage change_cell_p75 change_occ_pop {
+  2.     foreach k in 1 2 3 4 {
+  3.         quietly reghdfe `y' inner_core_wp inner_peri_wp `C`k'' if ipums_po
+> p_1980 > 0 [aw = ipums_pop_1980], ///
+>             absorb(mg) vce(cluster occ1990dd_18)
+  4.         local df = e(df_r)
+  5.         post `pf' ("`y'") ("C`k'") ///
+>             (_b[inner_core_wp]) (_se[inner_core_wp]) (2 * ttail(`df', abs(_b[
+> inner_core_wp] / _se[inner_core_wp]))) ///
+>             (_b[inner_peri_wp]) (_se[inner_peri_wp]) (2 * ttail(`df', abs(_b[
+> inner_peri_wp] / _se[inner_peri_wp]))) (e(N))
+  6.     }
+  7. }
+
+. postclose `pf'
+
+. use `res', clear
+
+. export delimited using output/results/finer16_$PANEL.csv, replace
+file output/results/finer16_main.csv saved
+
+. 
+end of do-file
+
+. do code/stata/alt_outcomes.do
+
+. *============================================================================
+> =*
+. *  alt_outcomes.do -- Tables A13 (alternative outcomes) and A14 (job composit
+> ion), in the specification of
+. *  outcomes_table.do (columns C1-C4; core and peripheral exposure entered joi
+> ntly)
+. *
+. *  Table A13 (rows "A1" of the output), occupation x group cells, as Table 2'
+> s Panels B-E: group fixed effects,
+. *  1980 wage-earner weights, standard errors clustered by occupation, t p-val
+> ues.
+. *     employment: change_occ_pop (Table 2's, private wage and salary), change
+> _emppaid (private plus public),
+. *                 change_empraw (all employed but unpaid family workers), cha
+> nge_hours (log hours); also
+. *                 change_participation (employed / (employed + unemployed + n
+> ot in the labor force); people are
+. *                 counted in the occupation of their current or last job, whi
+> ch IPUMS reports for those who
+. *                 worked in about the last five years), estimated here but no
+> t reported in the table
+. *     wages:      change_var_lnwage (Table 2's), change_var_lnwage_res (resid
+> ual variance), change_wage_res
+. *                 (log mean residual wage), change_wage_ft and change_var_lnw
+> age_ft (full-time full-year workers:
+. *                 35+ usual hours, 40+ weeks; log mean and variance), change_
+> wkwage (log mean weekly wage)
+. *  Table A14 (rows "A2" of the output), occupations, as Table 2's Panel A: 19
+> 80 wage-earner weights, robust standard
+. *     errors, normal p-values. change_college_share and change_grad_share: th
+> e changes in the college and
+. *     graduate-degree shares of the occupation's hours. The 16-34 and female 
+> shares and mean years of schooling are
+. *     in data/panel/occ_level but not used in the paper.
+. *  Panel set by $PANEL (main). Output: output/results/alt_outcomes_$PANEL.csv
+. *============================================================================
+> =*
+. if "$PKG" == "" global PKG "`c(pwd)'"
+
+. cd "$PKG"
+.
+
+. cap mkdir output/results
+
+. if "$PANEL" == "" global PANEL "main"
+
+. if "$PANEL" == "main" local S ""
+
+. else {
+.     display as error "alt_outcomes.do: PANEL must be main"
+.     exit 198
+. }
+
+. local C1 ""
+
+. local C2 "icoh_bea21_vadded_87_16"
+
+. local C3 "`C2' trade_shock_1980"
+
+. local C4 "`C3' ipums_sector_manufacturing_1980 high_skill_service_1980"
+
+. tempname pf
+
+. tempfile res
+
+. postfile `pf' str10 table str4 level str24 outcome str2 spec double(b_core se
+> _core p_core b_peri se_peri p_peri) ///
+>     long n using `res', replace
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000001 not
+    found)
+
+. 
+. *--- Table A13: cells -------------------------------------------------------
+> ----------------------------------*
+. use data/panel/occ_group`S'.dta, clear
+
+. encode mgroup, gen(mg)
+
+. foreach y in change_occ_pop change_emppaid change_empraw change_hours change_
+> participation ///
+>              change_var_lnwage change_var_lnwage_res change_wage_res change_w
+> age_ft change_var_lnwage_ft change_wkwage {
+  2.     foreach k in 1 2 3 4 {
+  3.         quietly reghdfe `y' inner_core_wp inner_peri_wp `C`k'' if ipums_po
+> p_1980 > 0 ///
+>             [aw = ipums_pop_1980], absorb(mg) vce(cluster occ1990dd_18)
+  4.         local df = e(df_r)
+  5.         post `pf' ("A1") ("grp") ("`y'") ("C`k'") ///
+>             (_b[inner_core_wp]) (_se[inner_core_wp]) (2 * ttail(`df', abs(_b[
+> inner_core_wp] / _se[inner_core_wp]))) ///
+>             (_b[inner_peri_wp]) (_se[inner_peri_wp]) (2 * ttail(`df', abs(_b[
+> inner_peri_wp] / _se[inner_peri_wp]))) ///
+>             (e(N))
+  6.     }
+  7. }
+
+. 
+. *--- Table A14: occupations -------------------------------------------------
+> ----------------------------------*
+. use data/panel/occ_level`S'.dta, clear
+
+. foreach y in change_college_share change_grad_share {
+  2.     foreach k in 1 2 3 4 {
+  3.         quietly reg `y' inner_core_wp inner_peri_wp `C`k'' [aw = ipums_pop
+> _1980], vce(robust)
+  4.         post `pf' ("A2") ("occ") ("`y'") ("C`k'") ///
+>             (_b[inner_core_wp]) (_se[inner_core_wp]) (2 * normal(-abs(_b[inne
+> r_core_wp] / _se[inner_core_wp]))) ///
+>             (_b[inner_peri_wp]) (_se[inner_peri_wp]) (2 * normal(-abs(_b[inne
+> r_peri_wp] / _se[inner_peri_wp]))) ///
+>             (e(N))
+  5.     }
+  6. }
+
+. postclose `pf'
+
+. use `res', clear
+
+. export delimited using output/results/alt_outcomes_$PANEL.csv, replace
+file output/results/alt_outcomes_main.csv saved
+
+. 
+end of do-file
+
+. do code/stata/models_by_measure.do
+
+. *============================================================================
+> =*
+. *  models_by_measure.do -- the main results under each model's measure (Table
+>  A9)
+. *
+. *  For each version in data/exposure/occ_exposure_models.dta (code/exposure/o
+> ccupation_exposure.py), replace
+. *  core, peripheral and average exposure in the 2017-19 files and rerun Table
+>  2's column (4) (outcomes_table.do's
+. *  specification). Every model answered the same two prompts (measure/prompts
+> /). With the baseline of
+. *  code/baseline_model.txt (Claude Fable 5.2) and each alternative model <m> 
+> (opus Claude Opus 5.5, sol GPT-6.2
+. *  Sol, astra GPT-6 Astra):
+. *      baseline          the baseline's coreness and technology
+. *      coreness_<m>      <m>'s coreness with the baseline's technology
+. *      technology_<m>    the baseline's coreness with <m>'s technology
+. *      both_<m>          <m>'s coreness and technology
+. *  Table A9 (code/paper/tab_app_models.py) reports the baseline and the both_
+> <m> rows. Also the correlation of each
+. *  version's core and peripheral exposure with the baseline, across the 306 o
+> ccupations weighted by 1980 wage earners.
+. *  Output: output/results/models_by_measure.csv
+. *============================================================================
+> =*
+. if "$PKG" == "" global PKG "`c(pwd)'"
+
+. cd "$PKG"
+.
+
+. cap mkdir output/results
+
+. local C4 "icoh_bea21_vadded_87_16 trade_shock_1980 ipums_sector_manufacturing
+> _1980 high_skill_service_1980"
+
+. use data/exposure/occ_exposure_models.dta, clear
+
+. quietly levelsof version if version != "baseline", local(OTHERS) clean
+
+. local VERSIONS "baseline `OTHERS'"
+
+. keep if version == "baseline"
+(2,754 observations deleted)
+
+. keep occ1990dd_18 inner_core_wp inner_peri_wp
+
+. rename (inner_core_wp inner_peri_wp) (base_core base_peri)
+
+. tempfile base
+
+. save `base'
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000001 saved
+    as .dta format
+
+. tempname pf
+
+. tempfile res
+
+. postfile `pf' str20 version str10 panel str24 outcome double(b_core se_core p
+> _core b_peri se_peri p_peri ///
+>     corr_core corr_peri) long n using `res', replace
+(file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000002 not
+    found)
+
+. foreach v of local VERSIONS {
+  2.     use data/exposure/occ_exposure_models.dta, clear
+  3.     keep if version == "`v'"
+  4.     drop version
+  5.     tempfile ex
+  6.     save `ex'
+  7.     use data/panel/occ_level.dta, clear
+  8.     drop inner_core_wp inner_peri_wp avg_exposure_wp
+  9.     merge 1:1 occ1990dd_18 using `ex', assert(3) nogenerate
+ 10.     merge 1:1 occ1990dd_18 using `base', assert(3) nogenerate
+ 11.     quietly corr inner_core_wp base_core [aw = ipums_pop_1980]
+ 12.     local rc = r(rho)
+ 13.     quietly corr inner_peri_wp base_peri [aw = ipums_pop_1980]
+ 14.     local rp = r(rho)
+ 15.     quietly reg change_var_lnwage inner_core_wp inner_peri_wp `C4' [aw = i
+> pums_pop_1980], vce(robust)
+ 16.     post `pf' ("`v'") ("occ_var") ("change_var_lnwage") (_b[inner_core_wp]
+> ) (_se[inner_core_wp]) ///
+>         (2 * normal(-abs(_b[inner_core_wp] / _se[inner_core_wp]))) (_b[inner_
+> peri_wp]) (_se[inner_peri_wp]) ///
+>         (2 * normal(-abs(_b[inner_peri_wp] / _se[inner_peri_wp]))) (`rc') (`r
+> p') (e(N))
+ 17.     keep occ1990dd_18 inner_core_wp inner_peri_wp
+ 18.     tempfile ex2
+ 19.     save `ex2'
+ 20.     use data/panel/occ_group.dta, clear
+ 21.     drop inner_core_wp inner_peri_wp
+ 22.     merge m:1 occ1990dd_18 using `ex2', keep(master match) assert(2 3) nog
+> enerate
+ 23.     encode mgroup, gen(mg)
+ 24.     foreach y in change_var_lnwage change_wage change_cell_p75 change_occ_
+> pop {
+ 25.         quietly reghdfe `y' inner_core_wp inner_peri_wp `C4' if ipums_pop_
+> 1980 > 0 [aw = ipums_pop_1980], ///
+>             absorb(mg) vce(cluster occ1990dd_18)
+ 26.         local df = e(df_r)
+ 27.         post `pf' ("`v'") ("grp") ("`y'") (_b[inner_core_wp]) (_se[inner_c
+> ore_wp]) ///
+>             (2 * ttail(`df', abs(_b[inner_core_wp] / _se[inner_core_wp]))) (_
+> b[inner_peri_wp]) (_se[inner_peri_wp]) ///
+>             (2 * ttail(`df', abs(_b[inner_peri_wp] / _se[inner_peri_wp]))) (`
+> rc') (`rp') (e(N))
+ 28.     }
+ 29. }
+(2,754 observations deleted)
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000003 saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000004 saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             1,223  
+    -----------------------------------------
+(2,754 observations deleted)
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000005 saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000006 saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             1,223  
+    -----------------------------------------
+(2,754 observations deleted)
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000007 saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000008 saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             1,223  
+    -----------------------------------------
+(2,754 observations deleted)
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.000009 saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000a saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             1,223  
+    -----------------------------------------
+(2,754 observations deleted)
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000b saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000c saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             1,223  
+    -----------------------------------------
+(2,754 observations deleted)
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000d saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000e saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             1,223  
+    -----------------------------------------
+(2,754 observations deleted)
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000f saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000g saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             1,223  
+    -----------------------------------------
+(2,754 observations deleted)
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000h saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000i saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             1,223  
+    -----------------------------------------
+(2,754 observations deleted)
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000j saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000k saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             1,223  
+    -----------------------------------------
+(2,754 observations deleted)
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000l saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               306  
+    -----------------------------------------
+file /var/folders/kp/c6gbjd7d70v7ds7_57js_krr0000gn/T//St14462.00000m saved
+    as .dta format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             1,223  
+    -----------------------------------------
+
+. postclose `pf'
+
+. use `res', clear
+
+. export delimited using output/results/models_by_measure.csv, replace
+file output/results/models_by_measure.csv saved
+
+. 
+end of do-file
+
+. log close
+      name:  <unnamed>
+       log:  outpu
+> t/results/run_all_stata.log
+  log type:  text
+ closed on:   3 Dec 2026, 20:43:10
+-------------------------------------------------------------------------------

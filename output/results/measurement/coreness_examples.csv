@@ -1,0 +1,33 @@
+occupation,onet_soc_code,n_tasks,measure,rank,task_number,task_description
+Economists,19-3011.00,14,fable,1,T03,"Compile, analyze, and report data to explain economic phenomena and forecast market trends, applying mathematical models and statistical techniques."
+Economists,19-3011.00,14,fable,2,T12,"Conduct research on economic issues, and disseminate research findings through technical reports or scientific articles in journals."
+Economists,19-3011.00,14,fable,13,T13,Explain economic impact of policies to the public.
+Economists,19-3011.00,14,fable,14,T09,"Teach theories, principles, and methods of economics."
+Lawyers,23-1011.00,22,fable,1,T05,Evaluate findings and develop strategies and arguments in preparation for presentation of cases.
+Lawyers,23-1011.00,22,fable,2,T01,"Advise clients concerning business transactions, claim liability, advisability of prosecuting or defending lawsuits, or legal rights and obligations."
+Lawyers,23-1011.00,22,fable,21,T16,Supervise legal assistants.
+Lawyers,23-1011.00,22,fable,22,T17,Perform administrative and management functions related to the practice of law.
+Accountants and auditors,13-2011.00,29,fable,1,T10,"Prepare, examine, or analyze accounting records, financial statements, or other financial reports to assess accuracy, completeness, and conformance to reporting and procedural standards."
+Accountants and auditors,13-2011.00,29,fable,2,T03,"Collect and analyze data to detect deficient controls, duplicated effort, extravagance, fraud, or non-compliance with laws, regulations, and management policies."
+Accountants and auditors,13-2011.00,29,fable,28,T24,"Direct activities of personnel engaged in filing, recording, compiling, and transmitting financial records."
+Accountants and auditors,13-2011.00,29,fable,29,T28,Process invoices for payment.
+Writers and authors,27-3043.00,20,fable,1,T19,"Write fiction or nonfiction prose, such as short stories, novels, biographies, articles, descriptive or critical analyses, and essays."
+Writers and authors,27-3043.00,20,fable,2,T18,"Write advertising material for use by publication, broadcast, or internet media to promote the sale of goods and services."
+Writers and authors,27-3043.00,20,fable,19,T15,"Prepare works in appropriate format for publication, and send them to publishers or producers."
+Writers and authors,27-3043.00,20,fable,20,T13,Follow appropriate procedures to get copyrights for completed work.
+Secondary school teachers,25-2031.00,32,fable,1,T02,"Instruct through lectures, discussions, and demonstrations in one or more subjects, such as English, mathematics, or social studies."
+Secondary school teachers,25-2031.00,32,fable,2,T06,Adapt teaching methods and instructional materials to meet students' varying needs and interests.
+Secondary school teachers,25-2031.00,32,fable,31,T30,"Attend staff meetings and serve on committees, as required."
+Secondary school teachers,25-2031.00,32,fable,32,T31,"Perform administrative duties, such as school library assistance, hall and cafeteria monitoring, and bus loading and unloading."
+Electricians,47-2111.00,21,fable,1,T02,"Diagnose malfunctioning systems, apparatus, or components, using test equipment and hand tools to locate the cause of a breakdown and correct the problem."
+Electricians,47-2111.00,21,fable,2,T08,"Plan layout and installation of electrical wiring, equipment, or fixtures, based on job specifications and local codes."
+Electricians,47-2111.00,21,fable,20,T18,"Perform physically demanding tasks, such as digging trenches to lay conduit or moving or lifting heavy objects."
+Electricians,47-2111.00,21,fable,21,T07,Maintain current electrician's license or identification card to meet governmental regulations.
+Truck drivers,53-3032.00,29,fable,1,T06,"Drive trucks with capacities greater than 13 tons, including tractor-trailer combinations, to transport and deliver products, livestock, or other materials."
+Truck drivers,53-3032.00,29,fable,2,T05,"Maneuver trucks into loading or unloading positions, following signals from loading crew and checking that vehicle and loading equipment are properly positioned."
+Truck drivers,53-3032.00,29,fable,28,T14,Crank trailer landing gear up or down to safely secure vehicles.
+Truck drivers,53-3032.00,29,fable,29,T17,Remove debris from loaded trailers.
+Cashiers,41-2011.00,28,fable,1,T05,"Establish or identify prices of goods, services, or admission, and tabulate bills, using calculators, cash registers, or optical price scanners."
+Cashiers,41-2011.00,28,fable,2,T01,"Receive payment by cash, check, credit cards, vouchers, or automatic debits."
+Cashiers,41-2011.00,28,fable,27,T28,"Stock shelves, sort and reshelve returned items, and mark prices on items and shelves."
+Cashiers,41-2011.00,28,fable,28,T23,"Maintain clean and orderly checkout areas, and complete other general cleaning duties, such as mopping floors and emptying trash cans."
