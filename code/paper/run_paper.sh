@@ -15,6 +15,6 @@ $PY tab_app_models.py           # A8, A9
 $PY tab_app_examples.py         # A3, A4, A5
 $PY fig_wage_profiles.py        # Figures 13, 14
 $PY text_numbers.py            # numbers in the text that no table shows (output/results/text_numbers.csv)
-$PY tab_app_val_onet.py         # A6 (without the Autor-Thompson panel; see README.md)
+$PY tab_app_val_onet.py         # A6 (without the Autor-Thompson panel; see docs/EXHIBITS.md)
 mkdir -p ../../output/figures
 cp ../../measure/examples/fig_coreness_reasoning_edited.tex ../../output/figures/   # Figure 7

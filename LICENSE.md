@@ -7,6 +7,22 @@ https://creativecommons.org/licenses/by/4.0/. Please cite the paper (see `CITATI
 **Third-party files** in `data/raw/` keep their own terms: `data/raw/README.md` lists each file's source and terms, and
 `data/raw/external/LICENSE-GPTs-are-GPTs.txt` is the MIT notice of the two files from OpenAI's repository.
 
+**Notices.**
+
+- This package includes information from the O\*NET 30.2 Database by the U.S. Department of Labor, Employment and
+  Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O\*NET® is a trademark of USDOL/ETA. The
+  authors have modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these
+  modifications.
+- Occupational Employment and Wage Statistics: U.S. Bureau of Labor Statistics, May 2025 national estimates,
+  https://www.bls.gov/oes/.
+- `data/raw/external/full_labelset.tsv` and `data/raw/external/brynjolfsson_sml_2018/autoScores.csv` come from
+  https://github.com/openai/GPTs-are-GPTs under the MIT License, Copyright (c) 2024 OpenAI; the full notice is in
+  `data/raw/external/LICENSE-GPTs-are-GPTs.txt`.
+- The other third-party files belong to the papers listed in `data/raw/README.md`. Please cite them when you use them.
+- The panels in `data/panel/` are aggregates of IPUMS USA: Steven Ruggles, Sarah Flood, Matthew Sobek, Daniel Backman,
+  Grace Cooper, Julia A. Rivera Drew, Stephanie Richards, Renae Rodgers, Jonathan Schroeder, and Kari C.W. Williams.
+  IPUMS USA: Version 16.0 [dataset]. Minneapolis, MN: IPUMS, 2025. https://doi.org/10.18128/D010.V16.0
+
 **Code** (everything in `code/`, and `run_all.sh`): MIT License.
 
 Copyright (c) 2026 Tianyu Fan and Pascual Restrepo
