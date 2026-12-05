@@ -4,6 +4,8 @@
 `output/`): Creative Commons Attribution 4.0 International (CC BY 4.0),
 https://creativecommons.org/licenses/by/4.0/. Please cite the paper (see `CITATION.cff`).
 
+**The paper** (`paper.pdf`): copyright the authors, included for reference; the licenses in this file do not cover it.
+
 **Third-party files** in `data/raw/` keep their own terms: `data/raw/README.md` lists each file's source and terms, and
 `data/raw/external/LICENSE-GPTs-are-GPTs.txt` is the MIT notice of the two files from OpenAI's repository.
 

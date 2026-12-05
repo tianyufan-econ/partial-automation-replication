@@ -4,7 +4,8 @@ Tianyu Fan (Princeton University) and Pascual Restrepo (Yale University).
 **A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All?**
 
 This package reproduces the tables, figures and numbers of the paper's empirical sections (Sections 2 and 3) and its
-empirical appendix (Appendix B). Website: https://partialautomation.org.
+empirical appendix (Appendix B). The paper: `paper.pdf` (version of 5 December 2026). Website:
+https://partialautomation.org.
 
 ## What the package does
 
