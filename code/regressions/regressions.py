@@ -4,7 +4,7 @@
 
 Reads data/panel/occ_level.dta, occ_group.dta, occ_group16.dta, data/exposure/occ_exposure_models.dta and
 output/results/full_automation_screen.csv (the full-automation list and the occupations named in the prompt's examples,
-named_example, written from measure/full_automation/examples_named.csv by the exposure step). Writes
+named_example, written from measure/full_automation.csv by the exposure step). Writes
 
   output/results/outcomes_table_main.csv            Table 2
   output/results/outcomes_table_fr_main.csv         Table 3
