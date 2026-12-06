@@ -10,5 +10,7 @@ here, in the same format as the baseline's:
   the exposure step (`code/exposure/occupation_exposure.py`).
 
 They enter two appendix tables: the agreement between the models (Table B8, `code/measurement/agreement_all.py`) and
-Table 2 under each model's measure (Table B14, through `data/exposure/occ_exposure_models.dta`). To run every exhibit
-on one of them instead of the baseline, name it in `code/baseline_model.txt`.
+Table 2 under each model's measure (Table B14, through `data/exposure/occ_exposure_models.dta`). Naming one of them in
+`code/baseline_model.txt` switches the measurement exhibits (task measures, occupation exposure, and the figures
+and tables built on them) to that model. The regression tables read the occupation panels in `data/panel/`, which
+carry Claude Fable 5.2's exposure, and the full-automation coding of Table 3 is Claude Fable 5.2's only.

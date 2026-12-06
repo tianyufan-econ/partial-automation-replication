@@ -8,7 +8,7 @@ then Claude Opus 5.5, GPT-6.2 Sol, GPT-6 Astra; each answered the same two promp
 baseline has it as measure a. The definitions:
   coreness       median and mean within-occupation Spearman correlation of the ranks (occupations with 2+ tasks);
   technology     share of tasks with the same flag, and the correlation of the flags, for robotics and equipment
-                 (ROB or EQUIP), software, any non-AI, AI and prospective AI.
+                 (ROB or EQUIP), software, past automation, AI and prospective AI.
 Writes agreement_all_pairs.csv.
 """
 import itertools

@@ -4,7 +4,7 @@
 
 For each task of the three O*NET occupations, from the baseline's task measures and the task weights (code/baseline.py): the
 O*NET task weight (time x value, as the builder uses it) and its share of the occupation's total, the coreness rank and
-score, the technology coding (Tier 1 classes and Tier 2 families), the non-AI and AI flags, and each task's
+score, the technology coding (Tier 1 classes and Tier 2 families), the past-automation and AI flags, and each task's
 contribution to core and peripheral exposure,
     C_j = 2 sum_t s_t d_t c_t,    P_j = 2 sum_t s_t d_t (1 - c_t),     s_t = w_t / sum_t w_t.
 The contributions sum to the O*NET-level exposure of fig_core_periph_onet.py's onet_measures(), which the script checks.
@@ -41,4 +41,4 @@ t = t.sort_values(["onet_soc_code", "coreness_rank"])
 t.to_csv(OUT, index=False)
 for c, n in OCCS.items():
     x = t[t.onet_soc_code == c]
-    print(f"{n}: {len(x)} tasks; non-AI C {x.to_core.sum():.3f} P {x.to_peri.sum():.3f}; AI C {x.to_core_ai.sum():.3f} P {x.to_peri_ai.sum():.3f}")
+    print(f"{n}: {len(x)} tasks; past automation C {x.to_core.sum():.3f} P {x.to_peri.sum():.3f}; AI C {x.to_core_ai.sum():.3f} P {x.to_peri_ai.sum():.3f}")

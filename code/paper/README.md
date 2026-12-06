@@ -3,7 +3,7 @@
 Step `paper` of `run_all.sh`: `run_paper.sh` runs the scripts below in order, after the exposure, regressions
 and measurement steps. Each writes the file the manuscript reads, under the same name, to `output/tables/` or
 `output/figures/`. The tables are bodies only (captions and notes are in the manuscript); most column heads are in the manuscript
-too, while B2, B9 and the panels of Tables 2 and 3 carry their own.
+too, while B2, B4 and B9 carry their own.
 
 | Script | Exhibits | Reads |
 |---|---|---|

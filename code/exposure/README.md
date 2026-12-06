@@ -8,7 +8,8 @@ Step `exposure` of `run_all.sh`.
   exposure to past automation under each combination of the models' coreness and technology measures
   (`data/exposure/occ_exposure_models.dta`, Table B14). It stops if the task-count-weighted file, which does not depend
   on the OEWS weights, differs from the one in the folder.
-- `full_automation_screen.py` finds the candidates for full automation under the baseline measure (137 occupations
+- `full_automation_screen.py` finds the candidates for full automation under Claude Fable 5.2's measure, whatever the
+  baseline (137 occupations
   whose average exposure to past automation exceeds 0.4), checks them against the coding in
   `measure/full_automation.csv`, and writes `output/results/full_automation_screen.csv` (both passes, every
   candidate) and `output/results/full_automation_occupations.csv` (the list Table 3 and Table B11 use: the 20

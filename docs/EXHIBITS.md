@@ -68,7 +68,7 @@ measure/                         the paper's measure, Claude Fable 5.2, and the 
   onet_tasks.csv                   the 18,796 O*NET tasks: text and task weights
   task_measures.csv                coreness and technology flags, one row per task
   occupation_exposure_*_oews.csv   occupation exposure (past automation, AI, prospective AI), written by the exposure step
-  occupation_exposure_ntasks.csv   the same with equal task weights (a check of the exposure step)
+  occupation_exposure_ntasks.csv   the same with O*NET occupations weighted by task count, not wage bill (a check)
   descriptive_occupations_c.csv    the three exposure measures in one long table (Table B4)
   full_automation.csv              the full-automation coding: one row per candidate, the decision of each pass
   codebook/                        the technology families' dates
